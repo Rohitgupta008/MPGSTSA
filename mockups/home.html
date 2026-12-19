@@ -80,7 +80,7 @@
   .more{color:var(--saffron);font-weight:700;font-size:.9rem}
 
   /* tiles */
-  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-40px;position:relative;z-index:2}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:2}
   .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 18px rgba(27,42,138,.06);transition:.15s}
   .tile:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 24px rgba(27,42,138,.12)}
   .tile .ic{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:#eef0fb;color:var(--navy);flex-shrink:0}
@@ -129,6 +129,7 @@
   .date{display:inline-block;background:var(--saffron);color:#fff;border-radius:6px;padding:2px 7px;font-size:.72rem;font-weight:700;margin-right:6px}
 
   /* gallery */
+  .gallery-sec{padding:36px 0 28px}
   .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
   .gallery div{aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#dfe3f7,#f3e2d3);display:grid;place-items:end start;padding:8px;font-size:.72rem;color:var(--navy);font-weight:600}
 
@@ -206,7 +207,7 @@
     .fee{text-align:center;font-size:.78rem}
 
     /* tiles: compact 2-column list */
-    .tiles{grid-template-columns:1fr 1fr;gap:10px;margin-top:-30px}
+    .tiles{grid-template-columns:1fr 1fr;gap:10px}
     .tile{padding:12px 10px;gap:10px;border-radius:10px}
     .tile .ic{width:36px;height:36px;border-radius:8px}
     .tile .ic svg{width:20px;height:20px}
@@ -234,6 +235,7 @@
 
     .cols{grid-template-columns:1fr;gap:14px}
     .col li{font-size:.86rem;padding:9px 0}
+    .gallery-sec{padding:24px 0 18px}
     .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
     .gallery div{flex:0 0 42%;scroll-snap-align:start}
     .links{gap:8px}
@@ -347,6 +349,14 @@
   </div>
 </div>
 
+<!-- GALLERY -->
+<section class="gallery-sec">
+  <div class="wrap">
+    <div class="sec-head"><h2><small data-en="फ़ोटो गैलरी" data-hi="Photo Gallery">फ़ोटो गैलरी</small><span data-en="Photo Gallery" data-hi="फ़ोटो गैलरी">Photo Gallery</span></h2><a class="more" href="#" data-en="View gallery →" data-hi="गैलरी देखें →">View gallery →</a></div>
+    <div class="gallery"><div>Photo 1</div><div>Photo 2</div><div>Photo 3</div><div>Photo 4</div><div>Photo 5</div><div>Photo 6</div></div>
+  </div>
+</section>
+
 <!-- QUICK TILES -->
 <div class="wrap">
   <div class="tiles">
@@ -442,14 +452,6 @@
       </ul>
       <div class="foot"><a class="more" href="#" data-en="All activities →" data-hi="सभी गतिविधियाँ →">All activities →</a></div>
     </div>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head"><h2><small data-en="फ़ोटो गैलरी" data-hi="Photo Gallery">फ़ोटो गैलरी</small><span data-en="Photo Gallery" data-hi="फ़ोटो गैलरी">Photo Gallery</span></h2><a class="more" href="#" data-en="View gallery →" data-hi="गैलरी देखें →">View gallery →</a></div>
-    <div class="gallery"><div>Photo 1</div><div>Photo 2</div><div>Photo 3</div><div>Photo 4</div><div>Photo 5</div><div>Photo 6</div></div>
   </div>
 </section>
 
