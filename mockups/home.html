@@ -158,26 +158,97 @@
     header.main .wrap{position:relative}
     .issues,.tiles{grid-template-columns:repeat(2,1fr)}
   }
+  /* mobile-only elements (hidden on desktop) */
+  .m-only{display:none}
+  .swipe-hint{display:none}
+  .bottomnav{display:none}
+
   @media (max-width:760px){
-    .hero .wrap{grid-template-columns:1fr;padding-top:32px;text-align:left}
-    .hero .logo-big{display:none}
-    .hero h1{font-size:1.65rem}
-    .vm{grid-template-columns:1fr}
-    .btn{flex:1;justify-content:center}
-    .tiles{grid-template-columns:1fr 1fr;gap:10px;margin-top:-28px}
-    .tile{flex-direction:column;text-align:center;padding:14px 10px;gap:8px}
-    .tile span{display:none}
-    .issues{grid-template-columns:1fr}
-    .stats .grid{grid-template-columns:1fr 1fr}
-    .pres{grid-template-columns:1fr;text-align:center}
-    .ph{margin:0 auto;width:150px;height:170px}
-    .cols{grid-template-columns:1fr}
-    .gallery{grid-template-columns:repeat(3,1fr)}
-    footer .grid{grid-template-columns:1fr 1fr}
-    .brand img{width:52px;height:52px}
-    .brand .hi{font-size:.88rem}
+    body{padding-bottom:64px}
+    .wrap{padding:0 16px}
+    .mock-note{font-size:.7rem;padding:4px 10px}
+    section{padding:36px 0}
+    .sec-head{margin-bottom:16px}
+    .sec-head h2{font-size:1.3rem}
+
+    /* top bar: one compact row */
+    .topbar .contact,.topbar .login{display:none}
+    .topbar .wrap{justify-content:center;min-height:34px}
+    .topbar button{padding:1px 7px;font-size:.78rem}
+
+    /* header: let the name shrink so the menu button stays on screen */
+    header.main .wrap{min-height:64px;gap:10px}
+    .brand{min-width:0;flex:1}
+    .brand img{width:44px;height:44px}
+    .brand .hi{font-size:.84rem;line-height:1.3}
     .brand .en{display:none}
-    .topbar .contact{display:none}
+    .burger{flex-shrink:0;padding:6px 10px}
+    nav.menu.open a{padding:12px 8px;font-size:.95rem;border-bottom:1px solid #f0eee7;border-radius:0}
+    .m-only{display:block}
+    nav.menu .m-only a{color:var(--saffron)}
+
+    .ticker .lbl{font-size:.75rem;padding:8px 10px}
+    .ticker .items{font-size:.8rem}
+
+    /* hero: small logo on top, compact vision/mission, stacked buttons */
+    .hero .wrap{grid-template-columns:1fr;gap:0;padding-top:24px;padding-bottom:52px}
+    .hero .wrap > div:last-child{order:-1;display:flex;justify-content:center;margin-bottom:12px}
+    .hero .logo-big{width:110px}
+    .motto{display:none}
+    .hero .kicker{text-align:center}
+    .hero h1{font-size:1.45rem;text-align:center}
+    .hero .sub{font-size:.92rem;text-align:center;margin-bottom:16px}
+    .vm{grid-template-columns:1fr;gap:10px;margin-bottom:18px}
+    .vm div{padding:10px 12px}
+    .vm p{font-size:.84rem}
+    .cta{flex-direction:column;gap:10px}
+    .btn{justify-content:center;padding:13px 16px}
+    .fee{text-align:center;font-size:.78rem}
+
+    /* tiles: compact 2-column list */
+    .tiles{grid-template-columns:1fr 1fr;gap:10px;margin-top:-30px}
+    .tile{padding:12px 10px;gap:10px;border-radius:10px}
+    .tile .ic{width:36px;height:36px;border-radius:8px}
+    .tile .ic svg{width:20px;height:20px}
+    .tile b{font-size:.82rem;line-height:1.3}
+    .tile span{display:none}
+    .tile .lock{display:inline;font-size:.66rem}
+    .tile .lock span{display:none}
+
+    /* key issues: swipe sideways instead of a long list */
+    .legend{display:none}
+    .swipe-hint{display:block;font-size:.78rem;color:var(--muted);margin:-8px 0 10px}
+    .issues{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none}
+    .issues::-webkit-scrollbar{display:none}
+    .issue{flex:0 0 78%;scroll-snap-align:start}
+
+    .stats .grid{grid-template-columns:1fr 1fr;gap:18px}
+    .stat b{font-size:1.9rem}
+    .stat span{font-size:.8rem}
+
+    /* president: photo beside text */
+    .pres{grid-template-columns:84px 1fr;gap:14px;padding:16px;align-items:start}
+    .ph{width:84px;height:96px;font-size:.65rem}
+    .pres blockquote{font-size:.9rem}
+    .pres .sec-head h2{font-size:1.1rem}
+
+    .cols{grid-template-columns:1fr;gap:14px}
+    .col li{font-size:.86rem;padding:9px 0}
+    .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+    .gallery div{flex:0 0 42%;scroll-snap-align:start}
+    .links{gap:8px}
+    .links a{padding:8px 12px;font-size:.8rem}
+
+    footer .grid{grid-template-columns:1fr 1fr;gap:20px;padding:30px 16px 20px}
+    footer .grid > div:first-child{grid-column:1 / -1}
+    footer .bottom{flex-direction:column;text-align:center;padding:14px 16px}
+
+    /* app-style bottom bar */
+    .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.07);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+    .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;font-weight:600;color:var(--muted);padding:2px 0}
+    .bottomnav svg{width:22px;height:22px}
+    .bottomnav a.on{color:var(--navy)}
+    .bottomnav a.join{color:#fff;background:var(--saffron);border-radius:10px;margin:0 2px}
   }
 </style>
 </head>
@@ -228,6 +299,8 @@
         <li><a href="#issues" data-en="Key Issues" data-hi="प्रमुख मुद्दे">Key Issues</a></li>
         <li><a href="#" data-en="Activities" data-hi="गतिविधियाँ">Activities</a></li>
         <li><a href="#" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+        <li class="m-only"><a href="#" data-en="Join the Association →" data-hi="संघ से जुड़ें →">Join the Association →</a></li>
+        <li class="m-only"><a href="#" data-en="Member Login" data-hi="सदस्य लॉगिन">Member Login</a></li>
       </ul>
     </nav>
   </div>
@@ -297,6 +370,7 @@
         <span class="chip s-raised">Raised</span><span class="chip s-memo">Memorandum Submitted</span><span class="chip s-govt">Under Govt Consideration</span><span class="chip s-part">Partially Achieved</span><span class="chip s-done">Achieved</span>
       </div>
     </div>
+    <div class="swipe-hint" data-en="Swipe to see all issues →" data-hi="सभी मुद्दे देखने हेतु स्वाइप करें →">Swipe to see all issues →</div>
     <div class="issues">
       <a class="issue s3" href="#"><h3>Cadre Restructuring<small>कैडर पुनर्गठन</small></h3><span class="chip s-govt">Under Govt Consideration</span><div class="progress"><i style="width:60%"></i></div><div class="upd">[Sample] Updated 12 Dec 2026 →</div></a>
       <a class="issue s2" href="#"><h3>Pay Scale Upgradation<small>वेतनमान उन्नयन</small></h3><span class="chip s-memo">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd">[Sample] Updated 28 Nov 2026 →</div></a>
@@ -417,6 +491,15 @@
   </div>
 </footer>
 
+<!-- MOBILE BOTTOM BAR -->
+<nav class="bottomnav" aria-label="Quick navigation">
+  <a href="#" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-en="Home" data-hi="मुखपृष्ठ">Home</span></a>
+  <a href="#issues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span data-en="Issues" data-hi="मुद्दे">Issues</span></a>
+  <a href="#" class="join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg><span data-en="Join" data-hi="जुड़ें">Join</span></a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-en="Grievance" data-hi="शिकायत">Grievance</span></a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Login" data-hi="लॉगिन">Login</span></a>
+</nav>
+
 <script>
   // language toggle
   document.querySelectorAll('.lang').forEach(b => b.addEventListener('click', () => {
@@ -432,7 +515,9 @@
   document.getElementById('fs-dn').onclick = () => setFs(fs - 1);
   document.getElementById('fs-0').onclick = () => setFs(16);
   // mobile menu
-  document.getElementById('burger').onclick = () => document.getElementById('menu').classList.toggle('open');
+  const menu = document.getElementById('menu'), burger = document.getElementById('burger');
+  burger.onclick = () => { const o = menu.classList.toggle('open'); burger.textContent = o ? '✕' : '☰'; burger.setAttribute('aria-expanded', o); };
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.textContent = '☰'; }));
 </script>
 </body>
 </html>
