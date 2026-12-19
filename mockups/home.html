@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPGSTSA – Home (mock-up)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A8A; --navy-d:#121d66; --saffron:#F26A1B; --saffron-d:#d4560c;
+    --gold:#E8B23A; --green:#138808; --bg:#FAF8F3; --ink:#1d2133; --muted:#5b6175;
+    --line:#e6e2d6; --card:#fff; --fs:16px;
+  }
+  *{box-sizing:border-box}
+  html{font-size:var(--fs)}
+  body{margin:0;font-family:"Noto Sans","Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  .mock-note{background:#fff4d6;color:#6b4e00;font-size:.8rem;text-align:center;padding:6px 12px;border-bottom:1px solid #f0d98a}
+
+  /* top bar */
+  .topbar{background:var(--navy-d);color:#dfe3ff;font-size:.82rem}
+  .topbar .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;min-height:38px;flex-wrap:wrap}
+  .topbar .left,.topbar .right{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .topbar button{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:4px;padding:2px 8px;font:inherit;cursor:pointer}
+  .topbar button.on{background:var(--saffron);border-color:var(--saffron)}
+  .topbar .login{background:var(--saffron);color:#fff;padding:4px 12px;border-radius:4px;font-weight:600}
+
+  /* header */
+  header.main{background:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  header.main .wrap{display:flex;align-items:center;gap:16px;min-height:84px}
+  .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+  .brand img{width:64px;height:64px;border-radius:50%;object-fit:cover;clip-path:circle(46%)}
+  .brand .hi{font-weight:700;color:var(--navy);font-size:1rem;line-height:1.25}
+  .brand .en{font-size:.76rem;color:var(--muted);letter-spacing:.02em;text-transform:uppercase;line-height:1.3}
+  nav.menu{margin-left:auto}
+  nav.menu ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+  nav.menu a{display:block;padding:10px 11px;font-weight:600;font-size:.88rem;color:var(--navy);border-radius:6px;white-space:nowrap}
+  nav.menu a:hover,nav.menu a.active{background:#eef0fb}
+  .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:1.1rem;cursor:pointer}
+
+  /* ticker */
+  .ticker{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:stretch;overflow:hidden}
+  .ticker .lbl{background:var(--saffron);color:#fff;font-weight:700;font-size:.85rem;padding:9px 16px;white-space:nowrap;flex-shrink:0}
+  .ticker .track{overflow:hidden;flex:1;display:flex;align-items:center}
+  .ticker .items{display:flex;gap:48px;white-space:nowrap;animation:scroll 40s linear infinite;padding-left:24px;font-size:.88rem}
+  .ticker:hover .items{animation-play-state:paused}
+  .ticker .items a::before{content:"●";color:var(--saffron);margin-right:8px;font-size:.6rem;vertical-align:middle}
+  .new{background:var(--green);color:#fff;font-size:.65rem;font-weight:700;padding:1px 5px;border-radius:3px;margin-left:6px;vertical-align:middle}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* hero */
+  .hero{background:linear-gradient(120deg,var(--navy) 0%,#24359f 55%,#2f43b8 100%);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--saffron) 33%,#fff 33% 66%,var(--green) 66%)}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+  .hero .kicker{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:.78rem;text-transform:uppercase}
+  .hero h1{font-size:2.2rem;line-height:1.2;margin:10px 0 6px}
+  .hero .sub{font-size:1.05rem;opacity:.9;margin:0 0 22px}
+  .vm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+  .vm div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:14px 16px}
+  .vm b{display:block;color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+  .vm p{margin:0;font-size:.9rem;opacity:.95}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:8px;font-weight:700;font-size:1rem;border:2px solid transparent}
+  .btn.primary{background:var(--saffron);color:#fff}
+  .btn.primary:hover{background:var(--saffron-d)}
+  .btn.ghost{border-color:#fff;color:#fff}
+  .btn.ghost:hover{background:#fff;color:var(--navy)}
+  .fee{font-size:.82rem;opacity:.85;margin-top:12px}
+  .hero .logo-big{justify-self:center;width:min(320px,100%);aspect-ratio:1;border-radius:50%;object-fit:cover;clip-path:circle(46%);filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+  .motto{text-align:center;color:var(--gold);font-weight:700;letter-spacing:.15em;margin-top:8px;font-size:.85rem}
+
+  /* sections */
+  section{padding:56px 0}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+  .sec-head h2{margin:0;font-size:1.6rem;color:var(--navy)}
+  .sec-head h2 small{display:block;font-size:.82rem;color:var(--saffron);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .more{color:var(--saffron);font-weight:700;font-size:.9rem}
+
+  /* tiles */
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-40px;position:relative;z-index:2}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 18px rgba(27,42,138,.06);transition:.15s}
+  .tile:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 24px rgba(27,42,138,.12)}
+  .tile .ic{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:#eef0fb;color:var(--navy);flex-shrink:0}
+  .tile .ic svg{width:24px;height:24px}
+  .tile b{display:block;color:var(--navy);font-size:.95rem}
+  .tile span{font-size:.8rem;color:var(--muted)}
+  .lock{font-size:.68rem;color:var(--saffron);font-weight:700}
+
+  /* issues */
+  .issues{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .issue{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--navy)}
+  .issue h3{margin:0;font-size:1rem;color:var(--ink)}
+  .issue h3 small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+  .chip{align-self:flex-start;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+  .s-raised{background:#eef0fb;color:var(--navy)} .issue.s1{border-top-color:var(--navy)}
+  .s-memo{background:#fff0e6;color:var(--saffron-d)} .issue.s2{border-top-color:var(--saffron)}
+  .s-govt{background:#fff6dc;color:#8a6300} .issue.s3{border-top-color:var(--gold)}
+  .s-part{background:#e7f4e5;color:var(--green)} .issue.s4{border-top-color:#6fbf5f}
+  .s-done{background:var(--green);color:#fff} .issue.s5{border-top-color:var(--green)}
+  .progress{height:6px;background:#eee;border-radius:9px;overflow:hidden}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--saffron),var(--green))}
+  .issue .upd{font-size:.78rem;color:var(--muted);margin-top:auto}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;font-size:.75rem}
+
+  /* stats */
+  .stats{background:var(--navy);color:#fff}
+  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .stat b{display:block;font-size:2.3rem;color:var(--gold);line-height:1.1}
+  .stat span{font-size:.9rem;opacity:.9}
+
+  /* president */
+  .pres{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;border-left:6px solid var(--saffron)}
+  .ph{width:200px;height:220px;border-radius:12px;background:repeating-linear-gradient(45deg,#eef0fb,#eef0fb 10px,#e3e6f7 10px,#e3e6f7 20px);display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center}
+  .pres blockquote{margin:0 0 12px;font-size:1.05rem;color:var(--ink)}
+  .pres .who b{color:var(--navy)} .pres .who span{color:var(--muted);font-size:.88rem}
+
+  /* columns */
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .col{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .col h3{margin:0;background:#eef0fb;color:var(--navy);padding:12px 16px;font-size:1rem;border-bottom:2px solid var(--gold)}
+  .col ul{list-style:none;margin:0;padding:6px 16px;flex:1}
+  .col li{padding:11px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+  .col li:last-child{border-bottom:none}
+  .col li small{display:block;color:var(--muted);font-size:.76rem}
+  .col .foot{padding:10px 16px;border-top:1px solid var(--line);text-align:right}
+  .date{display:inline-block;background:var(--saffron);color:#fff;border-radius:6px;padding:2px 7px;font-size:.72rem;font-weight:700;margin-right:6px}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+  .gallery div{aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#dfe3f7,#f3e2d3);display:grid;place-items:end start;padding:8px;font-size:.72rem;color:var(--navy);font-weight:600}
+
+  /* links */
+  .links{display:flex;flex-wrap:wrap;gap:12px}
+  .links a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-size:.86rem;font-weight:600;color:var(--navy)}
+  .links a:hover{border-color:var(--saffron)}
+
+  /* footer */
+  footer{background:#0f1650;color:#c9cdf0;font-size:.88rem;margin-top:20px}
+  footer::before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--saffron) 33%,#fff 33% 66%,var(--green) 66%)}
+  footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:44px 20px 28px}
+  footer h4{color:#fff;margin:0 0 12px;font-size:.95rem}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer li{margin:6px 0}
+  footer a:hover{color:var(--gold)}
+  footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding:16px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.78rem}
+  .social{display:flex;gap:8px;margin-top:12px}
+  .social a{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:.75rem;font-weight:700}
+
+  /* responsive */
+  @media (max-width:1080px){
+    nav.menu{display:none}
+    .burger{display:block}
+    nav.menu.open{display:block;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:3px solid var(--gold);box-shadow:0 10px 20px rgba(0,0,0,.08)}
+    nav.menu.open ul{flex-direction:column;padding:8px 20px 14px}
+    header.main .wrap{position:relative}
+    .issues,.tiles{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:760px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:32px;text-align:left}
+    .hero .logo-big{display:none}
+    .hero h1{font-size:1.65rem}
+    .vm{grid-template-columns:1fr}
+    .btn{flex:1;justify-content:center}
+    .tiles{grid-template-columns:1fr 1fr;gap:10px;margin-top:-28px}
+    .tile{flex-direction:column;text-align:center;padding:14px 10px;gap:8px}
+    .tile span{display:none}
+    .issues{grid-template-columns:1fr}
+    .stats .grid{grid-template-columns:1fr 1fr}
+    .pres{grid-template-columns:1fr;text-align:center}
+    .ph{margin:0 auto;width:150px;height:170px}
+    .cols{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(3,1fr)}
+    footer .grid{grid-template-columns:1fr 1fr}
+    .brand img{width:52px;height:52px}
+    .brand .hi{font-size:.88rem}
+    .brand .en{display:none}
+    .topbar .contact{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="mock-note" data-en="Design mock-up for review. Names, figures and statuses are placeholders." data-hi="समीक्षा हेतु डिज़ाइन मॉक-अप — नाम, आँकड़े एवं स्थिति केवल उदाहरण हैं।">Design mock-up for review. Names, figures and statuses are placeholders.</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="left contact">
+      <span>☎ +91 00000 00000</span>
+      <span>✉ info@mpgstsa.org</span>
+    </div>
+    <div class="right">
+      <span>
+        <button id="fs-dn" aria-label="Decrease text size">A-</button>
+        <button id="fs-0" aria-label="Normal text size">A</button>
+        <button id="fs-up" aria-label="Increase text size">A+</button>
+      </span>
+      <span>
+        <button class="lang on" data-lang="en">English</button>
+        <button class="lang" data-lang="hi">हिंदी</button>
+      </span>
+      <a href="#" class="login" data-en="Member Login" data-hi="सदस्य लॉगिन">Member Login</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="main">
+  <div class="wrap">
+    <a href="#" class="brand">
+      <img src="assets/logo.jpeg" alt="MPGSTSA logo">
+      <div>
+        <div class="hi">मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ</div>
+        <div class="en">Madhya Pradesh GST &amp; State Taxation Service Association</div>
+      </div>
+    </a>
+    <button class="burger" aria-label="Open menu" id="burger">☰</button>
+    <nav class="menu" id="menu">
+      <ul>
+        <li><a href="#" class="active" data-en="Home" data-hi="मुखपृष्ठ">Home</a></li>
+        <li><a href="#" data-en="About Us" data-hi="हमारे बारे में">About Us</a></li>
+        <li><a href="#" data-en="Leadership" data-hi="नेतृत्व">Leadership</a></li>
+        <li><a href="#" data-en="Officers' Corner" data-hi="अधिकारी कोना">Officers' Corner</a></li>
+        <li><a href="#" data-en="Knowledge Centre" data-hi="ज्ञान केंद्र">Knowledge Centre</a></li>
+        <li><a href="#issues" data-en="Key Issues" data-hi="प्रमुख मुद्दे">Key Issues</a></li>
+        <li><a href="#" data-en="Activities" data-hi="गतिविधियाँ">Activities</a></li>
+        <li><a href="#" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="lbl" data-en="Latest Updates" data-hi="नवीनतम सूचनाएँ">Latest Updates</div>
+  <div class="track">
+    <div class="items">
+      <a href="#">[Sample] Revised DA order for State Government officers<span class="new">NEW</span></a>
+      <a href="#">[Sample] Provisional seniority list of Assistant Commissioners published</a>
+      <a href="#">[Sample] State executive meeting, Indore: minutes available to members</a>
+      <a href="#">[Sample] Memorandum on cadre restructuring submitted to the Commissioner</a>
+      <a href="#">[Sample] Revised DA order for State Government officers<span class="new">NEW</span></a>
+      <a href="#">[Sample] Provisional seniority list of Assistant Commissioners published</a>
+      <a href="#">[Sample] State executive meeting, Indore: minutes available to members</a>
+      <a href="#">[Sample] Memorandum on cadre restructuring submitted to the Commissioner</a>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker" data-en="Welfare · Unity · Service" data-hi="कल्याण · एकता · सेवा">Welfare · Unity · Service</div>
+      <h1 data-en="Together for the officers of MP GST &amp; State Taxation" data-hi="मध्यप्रदेश जीएसटी एवं राज्य कराधान अधिकारियों के हित में — एक साथ">Together for the officers of MP GST &amp; State Taxation</h1>
+      <p class="sub" data-en="The official association of State GST and State Tax gazetted officers of Madhya Pradesh." data-hi="मध्यप्रदेश के राज्य जीएसटी एवं राज्य कर राजपत्रित अधिकारियों का संघ।">The official association of State GST and State Tax gazetted officers of Madhya Pradesh.</p>
+      <div class="vm">
+        <div><b data-en="Our Vision" data-hi="हमारा विज़न">Our Vision</b><p data-en="[Draft] A respected, well-structured and motivated State Taxation service that serves the state with integrity." data-hi="[प्रारूप] एक सम्मानित, सुव्यवस्थित एवं प्रेरित राज्य कराधान सेवा जो निष्ठा से राज्य की सेवा करे।">[Draft] A respected, well-structured and motivated State Taxation service that serves the state with integrity.</p></div>
+        <div><b data-en="Our Mission" data-hi="हमारा मिशन">Our Mission</b><p data-en="[Draft] To represent officers' interests, resolve service matters, and support members' welfare and growth." data-hi="[प्रारूप] अधिकारियों के हितों का प्रतिनिधित्व, सेवा संबंधी विषयों का समाधान तथा सदस्यों का कल्याण एवं विकास।">[Draft] To represent officers' interests, resolve service matters, and support members' welfare and growth.</p></div>
+      </div>
+      <div class="cta">
+        <a href="#" class="btn primary" data-en="Join the Association →" data-hi="संघ से जुड़ें →">Join the Association →</a>
+        <a href="#" class="btn ghost" data-en="Member Login" data-hi="सदस्य लॉगिन">Member Login</a>
+      </div>
+      <div class="fee" data-en="Open to all State GST / State Tax gazetted officers of MP · Membership fee ₹800" data-hi="मध्यप्रदेश के सभी राज्य जीएसटी / राज्य कर राजपत्रित अधिकारियों हेतु · सदस्यता शुल्क ₹800">Open to all State GST / State Tax gazetted officers of MP · Membership fee ₹800</div>
+    </div>
+    <div>
+      <img class="logo-big" src="assets/logo.jpeg" alt="">
+      <div class="motto">I · YOU · WE · FOR · US</div>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK TILES -->
+<div class="wrap">
+  <div class="tiles">
+    <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><div><b data-en="Officers' Corner" data-hi="अधिकारी कोना">Officers' Corner</b><span data-en="Pay scale, leave rules, cadre" data-hi="वेतनमान, अवकाश नियम, कैडर">Pay scale, leave rules, cadre</span></div></a>
+    <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><div><b data-en="Knowledge Centre" data-hi="ज्ञान केंद्र">Knowledge Centre</b><span data-en="Acts, rules, bye-laws" data-hi="अधिनियम, नियम, उपनियम">Acts, rules, bye-laws</span></div></a>
+    <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h12M3 18h7"/></svg></div><div><b data-en="Seniority List" data-hi="वरिष्ठता सूची">Seniority List</b><span class="lock">🔒 <span data-en="Members only" data-hi="केवल सदस्य">Members only</span></span></div></a>
+    <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b data-en="Grievance &amp; Suggestion" data-hi="शिकायत एवं सुझाव">Grievance &amp; Suggestion</b><span class="lock">🔒 <span data-en="Members only" data-hi="केवल सदस्य">Members only</span></span></div></a>
+    <a class="tile" href="#issues"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b data-en="Key Issues" data-hi="प्रमुख मुद्दे">Key Issues</b><span data-en="Status of our demands" data-hi="हमारी माँगों की स्थिति">Status of our demands</span></div></a>
+    <a class="tile" href="#dash"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div><div><b data-en="Performance Dashboard" data-hi="प्रदर्शन डैशबोर्ड">Performance Dashboard</b><span data-en="What we've achieved" data-hi="हमारी उपलब्धियाँ">What we've achieved</span></div></a>
+    <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div><div><b data-en="Activities &amp; Gallery" data-hi="गतिविधियाँ एवं गैलरी">Activities &amp; Gallery</b><span data-en="Meetings, events, photos" data-hi="बैठकें, कार्यक्रम, फ़ोटो">Meetings, events, photos</span></div></a>
+    <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b data-en="Office Bearers" data-hi="पदाधिकारी">Office Bearers</b><span data-en="Leadership &amp; contact" data-hi="नेतृत्व एवं संपर्क">Leadership &amp; contact</span></div></a>
+  </div>
+</div>
+
+<!-- KEY ISSUES -->
+<section id="issues">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><small data-en="हमारे प्रमुख मुद्दे एवं संकल्प" data-hi="Our Key Issues &amp; Resolutions">हमारे प्रमुख मुद्दे एवं संकल्प</small><span data-en="Our Key Issues &amp; Resolutions" data-hi="हमारे प्रमुख मुद्दे एवं संकल्प">Our Key Issues &amp; Resolutions</span></h2>
+      <div class="legend">
+        <span class="chip s-raised">Raised</span><span class="chip s-memo">Memorandum Submitted</span><span class="chip s-govt">Under Govt Consideration</span><span class="chip s-part">Partially Achieved</span><span class="chip s-done">Achieved</span>
+      </div>
+    </div>
+    <div class="issues">
+      <a class="issue s3" href="#"><h3>Cadre Restructuring<small>कैडर पुनर्गठन</small></h3><span class="chip s-govt">Under Govt Consideration</span><div class="progress"><i style="width:60%"></i></div><div class="upd">[Sample] Updated 12 Dec 2026 →</div></a>
+      <a class="issue s2" href="#"><h3>Pay Scale Upgradation<small>वेतनमान उन्नयन</small></h3><span class="chip s-memo">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd">[Sample] Updated 28 Nov 2026 →</div></a>
+      <a class="issue s4" href="#"><h3>Promotion<small>पदोन्नति</small></h3><span class="chip s-part">Partially Achieved</span><div class="progress"><i style="width:75%"></i></div><div class="upd">[Sample] Updated 05 Dec 2026 →</div></a>
+      <a class="issue s1" href="#"><h3>Housing Facilities<small>आवास सुविधा</small></h3><span class="chip s-raised">Raised</span><div class="progress"><i style="width:20%"></i></div><div class="upd">[Sample] Updated 20 Oct 2026 →</div></a>
+      <a class="issue s3" href="#"><h3>Infrastructure<small>अधोसंरचना</small></h3><span class="chip s-govt">Under Govt Consideration</span><div class="progress"><i style="width:55%"></i></div><div class="upd">[Sample] Updated 01 Dec 2026 →</div></a>
+      <a class="issue s5" href="#"><h3>Training<small>प्रशिक्षण</small></h3><span class="chip s-done">Achieved</span><div class="progress"><i style="width:100%"></i></div><div class="upd">[Sample] Updated 15 Nov 2026 →</div></a>
+      <a class="issue s2" href="#"><h3>Deputation<small>प्रतिनियुक्ति</small></h3><span class="chip s-memo">Memorandum Submitted</span><div class="progress"><i style="width:35%"></i></div><div class="upd">[Sample] Updated 09 Dec 2026 →</div></a>
+      <a class="issue" href="#" style="border-style:dashed;border-top-style:solid;justify-content:center;align-items:center;text-align:center;color:var(--saffron);font-weight:700" data-en="View all issues &amp; timelines →" data-hi="सभी मुद्दे एवं समय-रेखा देखें →">View all issues &amp; timelines →</a>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD STATS -->
+<section class="stats" id="dash">
+  <div class="wrap">
+    <div class="sec-head"><h2 style="color:#fff"><small data-en="संघ प्रदर्शन डैशबोर्ड" data-hi="Performance Dashboard">संघ प्रदर्शन डैशबोर्ड</small><span data-en="Performance Dashboard" data-hi="संघ प्रदर्शन डैशबोर्ड">Performance Dashboard</span></h2><a class="more" href="#" style="color:var(--gold)" data-en="Full dashboard →" data-hi="पूर्ण डैशबोर्ड →">Full dashboard →</a></div>
+    <div class="grid">
+      <div class="stat"><b>000</b><span data-en="Members" data-hi="सदस्य">Members</span></div>
+      <div class="stat"><b>00</b><span data-en="Meetings held (2026)" data-hi="बैठकें (2026)">Meetings held (2026)</span></div>
+      <div class="stat"><b>00</b><span data-en="Memoranda submitted" data-hi="ज्ञापन प्रस्तुत">Memoranda submitted</span></div>
+      <div class="stat"><b>00</b><span data-en="Grievances resolved" data-hi="शिकायतों का निराकरण">Grievances resolved</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESIDENT -->
+<section>
+  <div class="wrap">
+    <div class="pres">
+      <div class="ph">President's<br>photo</div>
+      <div>
+        <div class="sec-head" style="margin-bottom:12px"><h2><small data-en="अध्यक्ष का संदेश" data-hi="President's Message">अध्यक्ष का संदेश</small><span data-en="President's Message" data-hi="अध्यक्ष का संदेश">President's Message</span></h2></div>
+        <blockquote>“[Placeholder] A short message from the President on the association's priorities and an invitation to every officer to join and participate.”</blockquote>
+        <div class="who"><b>[Name]</b><br><span data-en="President, MPGSTSA" data-hi="अध्यक्ष, MPGSTSA">President, MPGSTSA</span></div>
+        <p style="margin:14px 0 0"><a class="more" href="#" data-en="Read full message →" data-hi="पूरा संदेश पढ़ें →">Read full message →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THREE COLUMNS -->
+<section style="padding-top:0">
+  <div class="wrap cols">
+    <div class="col">
+      <h3 data-en="Latest Orders &amp; Circulars" data-hi="नवीनतम आदेश एवं परिपत्र">Latest Orders &amp; Circulars</h3>
+      <ul>
+        <li>[Sample] Order on time-scale pay (समयमान वेतनमान)<span class="new">NEW</span><small>Finance Dept · 14 Dec 2026 · PDF</small></li>
+        <li>[Sample] Revised leave rules clarification<small>GAD · 02 Dec 2026 · PDF</small></li>
+        <li>[Sample] Transfer policy 2026–27<small>Commercial Tax Dept · 21 Nov 2026 · PDF</small></li>
+      </ul>
+      <div class="foot"><a class="more" href="#" data-en="All orders →" data-hi="सभी आदेश →">All orders →</a></div>
+    </div>
+    <div class="col">
+      <h3 data-en="Upcoming Meetings &amp; Events" data-hi="आगामी बैठकें एवं कार्यक्रम">Upcoming Meetings &amp; Events</h3>
+      <ul>
+        <li><span class="date">10 JAN</span>[Sample] State Executive Meeting<small>Indore</small></li>
+        <li><span class="date">26 JAN</span>[Sample] Republic Day get-together<small>Bhopal</small></li>
+        <li><span class="date">15 FEB</span>[Sample] Annual General Meeting<small>Bhopal</small></li>
+      </ul>
+      <div class="foot"><a class="more" href="#" data-en="All events →" data-hi="सभी कार्यक्रम →">All events →</a></div>
+    </div>
+    <div class="col">
+      <h3 data-en="Recent Activities" data-hi="हाल की गतिविधियाँ">Recent Activities</h3>
+      <ul>
+        <li>[Sample] Meeting at Chetak Chambers, Indore on website &amp; key issues<small>19 Dec 2026</small></li>
+        <li>[Sample] Delegation met the Commissioner on cadre review<small>12 Dec 2026</small></li>
+        <li>[Sample] Felicitation of newly promoted officers<small>30 Nov 2026</small></li>
+      </ul>
+      <div class="foot"><a class="more" href="#" data-en="All activities →" data-hi="सभी गतिविधियाँ →">All activities →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2><small data-en="फ़ोटो गैलरी" data-hi="Photo Gallery">फ़ोटो गैलरी</small><span data-en="Photo Gallery" data-hi="फ़ोटो गैलरी">Photo Gallery</span></h2><a class="more" href="#" data-en="View gallery →" data-hi="गैलरी देखें →">View gallery →</a></div>
+    <div class="gallery"><div>Photo 1</div><div>Photo 2</div><div>Photo 3</div><div>Photo 4</div><div>Photo 5</div><div>Photo 6</div></div>
+  </div>
+</section>
+
+<!-- USEFUL LINKS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2><small data-en="उपयोगी लिंक" data-hi="Useful Links">उपयोगी लिंक</small><span data-en="Useful Links" data-hi="उपयोगी लिंक">Useful Links</span></h2></div>
+    <div class="links">
+      <a href="#">MP Commercial Tax Dept</a><a href="#">GST Portal</a><a href="#">GST Council</a><a href="#">CBIC</a><a href="#">MP Finance Dept</a><a href="#">MP GAD</a><a href="#">IFMIS MP</a><a href="#">MP Govt Portal</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap grid">
+    <div>
+      <h4>MPGSTSA</h4>
+      <p style="margin:0">मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ<br>Madhya Pradesh GST &amp; State Taxation Service Association</p>
+      <p>[Registered office address]<br>Reg. No. [—]</p>
+      <div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">X</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="WhatsApp">W</a></div>
+    </div>
+    <div>
+      <h4 data-en="Association" data-hi="संघ">Association</h4>
+      <ul><li><a href="#">About Us</a></li><li><a href="#">Constitution</a></li><li><a href="#">Office Bearers</a></li><li><a href="#">Join the Association</a></li></ul>
+    </div>
+    <div>
+      <h4 data-en="For Officers" data-hi="अधिकारियों हेतु">For Officers</h4>
+      <ul><li><a href="#">Officers' Corner</a></li><li><a href="#">Knowledge Centre</a></li><li><a href="#">Grievance Portal</a></li><li><a href="#">Key Issues</a></li></ul>
+    </div>
+    <div>
+      <h4 data-en="Contact" data-hi="संपर्क">Contact</h4>
+      <ul><li>☎ +91 00000 00000</li><li>✉ info@mpgstsa.org</li><li><a href="#">Contact form</a></li><li><a href="#">Location map</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <span>© 2026 MPGSTSA. All rights reserved.</span>
+    <span><a href="#">Disclaimer</a> · <a href="#">Privacy Policy</a> · <a href="#">Sitemap</a> · Last updated: 19 Dec 2026</span>
+  </div>
+</footer>
+
+<script>
+  // language toggle
+  document.querySelectorAll('.lang').forEach(b => b.addEventListener('click', () => {
+    const l = b.dataset.lang;
+    document.querySelectorAll('.lang').forEach(x => x.classList.toggle('on', x === b));
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-' + l + ']').forEach(el => { el.innerHTML = el.dataset[l]; });
+  }));
+  // text size
+  let fs = 16;
+  const setFs = v => { fs = Math.min(20, Math.max(14, v)); document.documentElement.style.setProperty('--fs', fs + 'px'); };
+  document.getElementById('fs-up').onclick = () => setFs(fs + 1);
+  document.getElementById('fs-dn').onclick = () => setFs(fs - 1);
+  document.getElementById('fs-0').onclick = () => setFs(16);
+  // mobile menu
+  document.getElementById('burger').onclick = () => document.getElementById('menu').classList.toggle('open');
+</script>
+</body>
+</html>
