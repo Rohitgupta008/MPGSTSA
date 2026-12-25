@@ -9,19 +9,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#1B2A8A; --navy-d:#121d66; --saffron:#F26A1B; --saffron-d:#d4560c;
-    --gold:#E8B23A; --green:#138808; --bg:#FAF8F3; --ink:#1d2133; --muted:#5b6175;
+    --sky:#35D3FC; --deep:#075A7D; --deep-d:#05405B; --saffron:#F26A1B; --saffron-d:#d4560c;
+    --gold:#E8B23A; --green:#138808; --bg:#FAF8F3; --ink:#17303B; --muted:#4F6670;
     --line:#e6e2d6; --card:#fff; --fs:16px;
   }
   *{box-sizing:border-box}
   html{font-size:var(--fs)}
   body{margin:0;font-family:"Noto Sans","Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  .wrap{padding:0 24px} /* full width; 24px lines up with the side-panel icons */
   .mock-note{background:#fff4d6;color:#6b4e00;font-size:.8rem;text-align:center;padding:6px 12px;border-bottom:1px solid #f0d98a}
 
   /* top bar */
-  .topbar{background:var(--navy-d);color:#dfe3ff;font-size:.82rem}
+  .topbar{background:var(--deep-d);color:#D9F4FE;font-size:.82rem}
   .topbar .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;min-height:38px;flex-wrap:wrap}
   .topbar .left,.topbar .right{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
   .topbar button{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:4px;padding:2px 8px;font:inherit;cursor:pointer}
@@ -32,13 +32,13 @@
   header.main{background:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.04)}
   header.main .wrap{display:flex;align-items:center;gap:16px;min-height:84px}
   .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-  .brand img{width:64px;height:64px;border-radius:50%;object-fit:cover;clip-path:circle(46%)}
-  .brand .hi{font-weight:700;color:var(--navy);font-size:1rem;line-height:1.25}
+  .brand img{width:64px;height:64px}
+  .brand .hi{font-weight:700;color:var(--deep);font-size:1rem;line-height:1.25}
   .brand .en{font-size:.76rem;color:var(--muted);letter-spacing:.02em;text-transform:uppercase;line-height:1.3}
   nav.menu{margin-left:auto}
   nav.menu ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
-  nav.menu a{display:block;padding:10px 11px;font-weight:600;font-size:.88rem;color:var(--navy);border-radius:6px;white-space:nowrap}
-  nav.menu a:hover,nav.menu a.active{background:#eef0fb}
+  nav.menu a{display:block;padding:10px 9px;font-weight:600;font-size:.88rem;color:var(--deep);border-radius:6px;white-space:nowrap}
+  nav.menu a:hover,nav.menu a.active{background:#E4F7FE}
   .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:1.1rem;cursor:pointer}
 
   /* ticker */
@@ -52,72 +52,87 @@
   @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* hero */
-  .hero{background:linear-gradient(120deg,var(--navy) 0%,#24359f 55%,#2f43b8 100%);color:#fff;position:relative;overflow:hidden}
+  .hero{background:var(--sky);color:var(--deep-d);position:relative;z-index:3} /* same blue as the logo file */
   .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--saffron) 33%,#fff 33% 66%,var(--green) 66%)}
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,380px) minmax(0,1fr);gap:40px;align-items:center;padding-top:40px;padding-bottom:48px}
+  .hero .wrap{display:grid;grid-template-columns:310px minmax(0,1fr) 310px;padding:0 0 6px;min-height:470px}
+  .h-logo{align-self:center;justify-self:center;width:min(380px,100%);padding:28px 16px}
+  /* right panel mirrors the left one; its rows line up with the last two on the left */
+  .h-members{background:var(--deep);display:grid;grid-template-rows:5fr 2fr}
+  .m-top{align-self:center;padding:24px}
+  .h-members .side{border-top:1px solid rgba(255,255,255,.1)}
+  .two{display:grid;line-height:1.35}
+  .two small{font-weight:500;font-size:.78rem;color:#C9EFFD}
+  .bar .lk{margin-left:auto;width:17px;height:17px}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .h-members{align-self:start}
-  .stack{display:grid;gap:10px}
-  .hero .tile{padding:11px 14px}
-  .hero .tile .ic{width:42px;height:42px}
+  /* left side panel: flush to the page edge, part of the hero; sub-menu opens to the right */
+  .side,.sub{list-style:none;margin:0;padding:0}
+  .side{background:var(--deep);display:grid;grid-auto-rows:1fr}
+  .side > li{position:relative;display:grid}
+  .side > li + li{border-top:1px solid rgba(255,255,255,.1)}
+  .bar{width:100%;display:flex;align-items:center;gap:14px;background:none;color:#fff;border:0;padding:14px 18px 14px 24px;font:inherit;font-weight:600;font-size:1rem;text-align:left;cursor:pointer;transition:background .15s,box-shadow .15s}
+  .bar svg{width:22px;height:22px;flex-shrink:0;color:var(--gold)}
+  .bar:hover,.has-sub.open > .bar{background:rgba(255,255,255,.1);box-shadow:inset 4px 0 0 var(--saffron)}
+  .bar:focus-visible,.sub a:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+  .chev{margin-left:auto;width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);flex-shrink:0;opacity:.6}
+  .sub{display:none;position:absolute;left:100%;top:0;width:280px;z-index:10;background:var(--deep-d);box-shadow:10px 12px 30px rgba(0,0,0,.35)}
+  .has-sub.open > .sub{display:block}
+  .sub a{display:block;padding:12px 20px;color:#fff;font-weight:500;font-size:.92rem;border-bottom:1px solid rgba(255,255,255,.1)}
+  .sub li:last-child a{border-bottom:0}
+  .sub a:hover{background:rgba(255,255,255,.1);color:var(--gold)}
   .cta{display:grid;gap:12px}
   .btn{display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;padding:13px 24px;border-radius:8px;font-weight:700;font-size:1rem;border:2px solid transparent}
   .btn.primary{background:var(--saffron);color:#fff}
   .btn.primary:hover{background:var(--saffron-d)}
   .btn.ghost{border-color:#fff;color:#fff}
-  .btn.ghost:hover{background:#fff;color:var(--navy)}
-  .fee{font-size:.82rem;opacity:.85;margin:12px 0 22px;text-align:center}
-  .hero .logo-big{display:block;margin:0 auto;width:100%;aspect-ratio:1;object-fit:cover;clip-path:circle(47.2% at 49.5% 49.9%)}
-  .motto{text-align:center;color:var(--gold);font-weight:700;letter-spacing:.15em;margin-top:8px;font-size:.85rem}
+  .btn.ghost:hover{background:#fff;color:var(--deep)}
+  .fee{font-size:.85rem;font-weight:600;color:#fff;margin:14px 0 0;text-align:center}
+  .hero .logo-big{display:block;margin:0 auto;width:100%;height:auto}
 
   /* sections */
-  section{padding:56px 0}
+  section{padding:44px 0}
+  .band-white{background:#fff}
+  .band-pale{background:#E4F7FE}
   .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
-  .sec-head h2{margin:0;font-size:1.6rem;color:var(--navy)}
+  .sec-head h2{margin:0;font-size:1.6rem;color:var(--deep)}
   .sec-head h2 small{display:block;font-size:.82rem;color:var(--saffron);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
   .more{color:var(--saffron);font-weight:700;font-size:.9rem}
 
-  /* tiles */
-  .tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 18px rgba(27,42,138,.06);transition:.15s}
-  .tile:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 24px rgba(27,42,138,.12)}
-  .tile .ic{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:#eef0fb;color:var(--navy);flex-shrink:0}
-  .tile .ic svg{width:24px;height:24px}
-  .tile b{display:block;color:var(--navy);font-size:.95rem}
-  .tile span{font-size:.8rem;color:var(--muted)}
-  .lock{font-size:.68rem;color:var(--saffron);font-weight:700}
 
   /* issues */
   .issues{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .issue{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--navy)}
+  .issue{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--deep)}
   .issue h3{margin:0;font-size:1rem;color:var(--ink)}
   .issue h3 small{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
   .chip{align-self:flex-start;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
-  .s-raised{background:#eef0fb;color:var(--navy)} .issue.s1{border-top-color:var(--navy)}
+  .s-raised{background:#E4F7FE;color:var(--deep)} .issue.s1{border-top-color:var(--deep)}
   .s-memo{background:#fff0e6;color:var(--saffron-d)} .issue.s2{border-top-color:var(--saffron)}
   .s-govt{background:#fff6dc;color:#8a6300} .issue.s3{border-top-color:var(--gold)}
   .s-part{background:#e7f4e5;color:var(--green)} .issue.s4{border-top-color:#6fbf5f}
   .s-done{background:var(--green);color:#fff} .issue.s5{border-top-color:var(--green)}
+  .s-wait{background:#EEF1F2;color:var(--muted)} .issue.s0{border-top-color:#B9C6CB}
+  .issue.all{grid-column:span 3}
   .progress{height:6px;background:#eee;border-radius:9px;overflow:hidden}
   .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--saffron),var(--green))}
   .issue .upd{font-size:.78rem;color:var(--muted);margin-top:auto}
   .legend{display:flex;gap:8px;flex-wrap:wrap;font-size:.75rem}
 
   /* stats */
-  .stats{background:var(--navy);color:#fff}
+  .stats{background:var(--deep);color:#fff}
   .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+  .stats .sec-head small{color:#C9EFFD}
   .stat b{display:block;font-size:2.3rem;color:var(--gold);line-height:1.1}
   .stat span{font-size:.9rem;opacity:.9}
 
   /* president */
-  .pres{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;border-left:6px solid var(--saffron)}
-  .ph{width:200px;height:220px;border-radius:12px;background:repeating-linear-gradient(45deg,#eef0fb,#eef0fb 10px,#e3e6f7 10px,#e3e6f7 20px);display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center}
+  .pres{display:grid;grid-template-columns:200px minmax(0,90ch);gap:32px;align-items:center}
+  .ph{width:200px;height:220px;border-radius:12px;background:repeating-linear-gradient(45deg,#E4F7FE,#E4F7FE 10px,#D2F1FD 10px,#D2F1FD 20px);display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center;object-fit:cover}
   .pres blockquote{margin:0 0 12px;font-size:1.05rem;color:var(--ink)}
-  .pres .who b{color:var(--navy)} .pres .who span{color:var(--muted);font-size:.88rem}
+  .pres .who b{color:var(--deep)} .pres .who span{color:var(--muted);font-size:.88rem}
 
   /* columns */
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .col{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-  .col h3{margin:0;background:#eef0fb;color:var(--navy);padding:12px 16px;font-size:1rem;border-bottom:2px solid var(--gold)}
+  .col h3{margin:0;background:#E4F7FE;color:var(--deep);padding:12px 16px;font-size:1rem;border-bottom:2px solid var(--gold)}
   .col ul{list-style:none;margin:0;padding:6px 16px;flex:1}
   .col li{padding:11px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
   .col li:last-child{border-bottom:none}
@@ -126,24 +141,42 @@
   .date{display:inline-block;background:var(--saffron);color:#fff;border-radius:6px;padding:2px 7px;font-size:.72rem;font-weight:700;margin-right:6px}
 
   /* gallery */
-  .gallery-sec{padding:36px 0 28px}
   .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-  .gallery div{aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#dfe3f7,#f3e2d3);display:grid;place-items:end start;padding:8px;font-size:.72rem;color:var(--navy);font-weight:600}
+  .gallery figure{margin:0}
+  .gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+  .gallery figcaption{margin-top:6px;font-size:.8rem;line-height:1.35;color:var(--deep);font-weight:600}
+
+  /* office bearers */
+  .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .people li{display:flex;align-items:center;gap:14px;min-width:0}
+  .people li > div{min-width:0}
+  .pic{width:84px;height:84px;border-radius:50%;object-fit:cover;flex-shrink:0;background:#E4F7FE;color:var(--deep);display:grid;place-items:center}
+  .pic svg{width:44px;height:44px}
+  .people .role{display:block;color:var(--saffron-d);font-weight:700;font-size:.8rem}
+  .people b{display:block;color:var(--deep);line-height:1.3}
+  .people small{color:var(--muted);font-size:.8rem}
+  .council{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+  .council + .council{margin-top:14px}
+  .council summary{cursor:pointer;color:var(--deep);font-weight:700;padding:4px 0}
+  .council summary:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+  .council .people{padding:14px 0 6px}
+  .soon{margin:16px 0 0;color:var(--muted);font-size:.88rem}
+  [id]{scroll-margin-top:100px}
 
   /* links */
   .links{display:flex;flex-wrap:wrap;gap:12px}
-  .links a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-size:.86rem;font-weight:600;color:var(--navy)}
+  .links a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;font-size:.86rem;font-weight:600;color:var(--deep)}
   .links a:hover{border-color:var(--saffron)}
 
   /* footer */
-  footer{background:#0f1650;color:#c9cdf0;font-size:.88rem;margin-top:20px}
+  footer{background:#043349;color:#C3E4F0;font-size:.88rem;}
   footer::before{content:"";display:block;height:5px;background:linear-gradient(90deg,var(--saffron) 33%,#fff 33% 66%,var(--green) 66%)}
-  footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:44px 20px 28px}
+  footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:44px 24px 28px}
   footer h4{color:#fff;margin:0 0 12px;font-size:.95rem}
   footer ul{list-style:none;margin:0;padding:0}
   footer li{margin:6px 0}
   footer a:hover{color:var(--gold)}
-  footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding:16px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.78rem}
+  footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding:16px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.78rem}
   .social{display:flex;gap:8px;margin-top:12px}
   .social a{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:.75rem;font-weight:700}
 
@@ -155,7 +188,12 @@
     nav.menu.open ul{flex-direction:column;padding:8px 20px 14px}
     header.main .wrap{position:relative}
     .issues{grid-template-columns:repeat(2,1fr)}
-    .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:20px}
+    .issue.all{grid-column:auto}
+    .people{grid-template-columns:repeat(2,1fr)}
+    .hero .wrap{grid-template-columns:240px minmax(0,1fr) 240px;min-height:420px}
+    .m-top{padding:18px 16px}
+    .btn{padding:12px 10px}
+    .bar{padding:12px 14px 12px 18px;font-size:.92rem;gap:11px}
   }
   /* mobile-only elements (hidden on desktop) */
   .m-only{display:none}
@@ -190,22 +228,24 @@
     .ticker .items{font-size:.8rem}
 
     /* hero: logo, then join/login + member cards, then public cards */
-    .hero .wrap{grid-template-columns:1fr;gap:18px;padding-top:22px;padding-bottom:30px}
+    .hero .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding:22px 0 6px;min-height:0}
+    .h-members{grid-template-rows:auto}
+    .m-top{padding:20px 16px}
+    .h-logo{padding:0 0 20px}
+    .side{grid-auto-rows:auto;border-top:1px solid rgba(255,255,255,.1)}
+    .bar{padding:14px 18px;font-size:.95rem}
     .h-logo{order:-2}
     .h-members{order:-1}
     .hero .logo-big{width:190px}
     .btn{padding:13px 16px}
-    .fee{font-size:.78rem;margin:10px 0 16px}
-    .stack{grid-template-columns:1fr 1fr}
+    .fee{font-size:.8rem}
 
-    /* cards: compact 2-column list */
-    .tile,.hero .tile{padding:12px 10px;gap:10px;border-radius:10px}
-    .tile .ic,.hero .tile .ic{width:36px;height:36px;border-radius:8px}
-    .tile .ic svg{width:20px;height:20px}
-    .tile b{font-size:.82rem;line-height:1.3}
-    .tile span{display:none}
-    .tile .lock{display:inline;font-size:.66rem}
-    .tile .lock span{display:none}
+    /* side panel: sub-menus open downwards */
+    .sub{position:static;width:auto;box-shadow:none;background:rgba(0,0,0,.22)}
+    .sub a{padding-left:54px}
+    .chev{transform:rotate(135deg);margin-top:-4px}
+    .has-sub.open .chev{transform:rotate(-45deg);margin-top:4px}
+
 
     /* key issues: swipe sideways instead of a long list */
     .legend{display:none}
@@ -219,16 +259,18 @@
     .stat span{font-size:.8rem}
 
     /* president: photo beside text */
-    .pres{grid-template-columns:84px 1fr;gap:14px;padding:16px;align-items:start}
+    .pres{grid-template-columns:84px 1fr;gap:14px;align-items:start}
     .ph{width:84px;height:96px;font-size:.65rem}
     .pres blockquote{font-size:.9rem}
     .pres .sec-head h2{font-size:1.1rem}
 
     .cols{grid-template-columns:1fr;gap:14px}
     .col li{font-size:.86rem;padding:9px 0}
-    .gallery-sec{padding:24px 0 18px}
     .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
-    .gallery div{flex:0 0 42%;scroll-snap-align:start}
+    .gallery figure{flex:0 0 62%;scroll-snap-align:start}
+    .people{grid-template-columns:1fr;gap:12px}
+    .pic{width:64px;height:64px}
+    .pic svg{width:34px;height:34px}
     .links{gap:8px}
     .links a{padding:8px 12px;font-size:.8rem}
 
@@ -240,21 +282,21 @@
     .bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.07);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
     .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;font-weight:600;color:var(--muted);padding:2px 0}
     .bottomnav svg{width:22px;height:22px}
-    .bottomnav a.on{color:var(--navy)}
+    .bottomnav a.on{color:var(--deep)}
     .bottomnav a.join{color:#fff;background:var(--saffron);border-radius:10px;margin:0 2px}
   }
 </style>
 </head>
 <body>
 
-<div class="mock-note" data-en="Design mock-up for review. Names, figures and statuses are placeholders." data-hi="समीक्षा हेतु डिज़ाइन मॉक-अप — नाम, आँकड़े एवं स्थिति केवल उदाहरण हैं।">Design mock-up for review. Names, figures and statuses are placeholders.</div>
+<div class="mock-note" data-en="Design mock-up for review. Items marked [Sample] or [Placeholder] are not final." data-hi="समीक्षा हेतु डिज़ाइन मॉक-अप। [Sample] या [Placeholder] अंकित जानकारी अंतिम नहीं है।">Design mock-up for review. Items marked [Sample] or [Placeholder] are not final.</div>
 
 <!-- TOP BAR -->
 <div class="topbar">
   <div class="wrap">
     <div class="left contact">
-      <span>☎ +91 00000 00000</span>
-      <span>✉ info@mpgstsa.org</span>
+      <span>☎ [Placeholder] +91 00000 00000</span>
+      <span>✉ [Placeholder] info@mpgstsa.org</span>
     </div>
     <div class="right">
       <span>
@@ -275,7 +317,7 @@
 <header class="main">
   <div class="wrap">
     <a href="#" class="brand">
-      <img src="assets/logo.jpeg" alt="MPGSTSA logo">
+      <img src="assets/logo-128.webp" width="64" height="64" alt="MPGSTSA logo">
       <div>
         <div class="hi">मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ</div>
         <div class="en">Madhya Pradesh GST &amp; State Taxation Service Association</div>
@@ -286,8 +328,8 @@
       <ul>
         <li><a href="#" class="active" data-en="Home" data-hi="मुखपृष्ठ">Home</a></li>
         <li><a href="#" data-en="About Us" data-hi="हमारे बारे में">About Us</a></li>
-        <li><a href="#" data-en="Leadership" data-hi="नेतृत्व">Leadership</a></li>
-        <li><a href="#" data-en="Officers' Corner" data-hi="अधिकारी कोना">Officers' Corner</a></li>
+        <li><a href="#bearers" data-en="Leadership" data-hi="नेतृत्व">Leadership</a></li>
+        <li><a href="#" data-en="Members' Corner" data-hi="सदस्य कोना">Members' Corner</a></li>
         <li><a href="#" data-en="Knowledge Centre" data-hi="ज्ञान केंद्र">Knowledge Centre</a></li>
         <li><a href="#issues" data-en="Key Issues" data-hi="प्रमुख मुद्दे">Key Issues</a></li>
         <li><a href="#" data-en="Activities" data-hi="गतिविधियाँ">Activities</a></li>
@@ -304,14 +346,14 @@
   <div class="lbl" data-en="Latest Updates" data-hi="नवीनतम सूचनाएँ">Latest Updates</div>
   <div class="track">
     <div class="items">
-      <a href="#">[Sample] Revised DA order for State Government officers<span class="new">NEW</span></a>
-      <a href="#">[Sample] Provisional seniority list of Assistant Commissioners published</a>
-      <a href="#">[Sample] State executive meeting, Indore: minutes available to members</a>
-      <a href="#">[Sample] Memorandum on cadre restructuring submitted to the Commissioner</a>
-      <a href="#">[Sample] Revised DA order for State Government officers<span class="new">NEW</span></a>
-      <a href="#">[Sample] Provisional seniority list of Assistant Commissioners published</a>
-      <a href="#">[Sample] State executive meeting, Indore: minutes available to members</a>
-      <a href="#">[Sample] Memorandum on cadre restructuring submitted to the Commissioner</a>
+      <a href="#issues"><span data-en="Letter on 11 key issues sent to the Hon'ble Chief Minister, 10 December 2026" data-hi="11 प्रमुख मुद्दों पर माननीय मुख्यमंत्री जी को पत्र प्रेषित, 10 दिसंबर 2026">Letter on 11 key issues sent to the Hon'ble Chief Minister, 10 December 2026</span><span class="new">NEW</span></a>
+      <a href="#events"><span data-en="Special General Assembly proposed for January 2027" data-hi="विशेष आमसभा जनवरी 2027 में प्रस्तावित">Special General Assembly proposed for January 2027</span></a>
+      <a href="#gallery"><span data-en="AGM 2026 held at Indore on 2 October 2026: see photos" data-hi="AGM 2026 इंदौर में 2 अक्टूबर 2026 को संपन्न: फ़ोटो देखें">AGM 2026 held at Indore on 2 October 2026: see photos</span></a>
+      <a href="#"><span data-en="[Sample] Government order or circular" data-hi="[Sample] शासकीय आदेश या परिपत्र">[Sample] Government order or circular</span></a>
+      <a href="#issues"><span data-en="Letter on 11 key issues sent to the Hon'ble Chief Minister, 10 December 2026" data-hi="11 प्रमुख मुद्दों पर माननीय मुख्यमंत्री जी को पत्र प्रेषित, 10 दिसंबर 2026">Letter on 11 key issues sent to the Hon'ble Chief Minister, 10 December 2026</span><span class="new">NEW</span></a>
+      <a href="#events"><span data-en="Special General Assembly proposed for January 2027" data-hi="विशेष आमसभा जनवरी 2027 में प्रस्तावित">Special General Assembly proposed for January 2027</span></a>
+      <a href="#gallery"><span data-en="AGM 2026 held at Indore on 2 October 2026: see photos" data-hi="AGM 2026 इंदौर में 2 अक्टूबर 2026 को संपन्न: फ़ोटो देखें">AGM 2026 held at Indore on 2 October 2026: see photos</span></a>
+      <a href="#"><span data-en="[Sample] Government order or circular" data-hi="[Sample] शासकीय आदेश या परिपत्र">[Sample] Government order or circular</span></a>
     </div>
   </div>
 </div>
@@ -320,74 +362,125 @@
 <div class="hero">
   <h1 class="sr-only" data-en="Madhya Pradesh GST &amp; State Taxation Service Association" data-hi="मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ">Madhya Pradesh GST &amp; State Taxation Service Association</h1>
   <div class="wrap">
-    <div class="stack h-public">
-      <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><div><b data-en="Officers' Corner" data-hi="अधिकारी कोना">Officers' Corner</b><span data-en="Pay scale, leave rules, cadre" data-hi="वेतनमान, अवकाश नियम, कैडर">Pay scale, leave rules, cadre</span></div></a>
-      <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><div><b data-en="Knowledge Centre" data-hi="ज्ञान केंद्र">Knowledge Centre</b><span data-en="Acts, rules, bye-laws" data-hi="अधिनियम, नियम, उपनियम">Acts, rules, bye-laws</span></div></a>
-      <a class="tile" href="#issues"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b data-en="Key Issues" data-hi="प्रमुख मुद्दे">Key Issues</b><span data-en="Status of our demands" data-hi="हमारी माँगों की स्थिति">Status of our demands</span></div></a>
-      <a class="tile" href="#dash"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div><div><b data-en="Performance Dashboard" data-hi="प्रदर्शन डैशबोर्ड">Performance Dashboard</b><span data-en="What we've achieved" data-hi="हमारी उपलब्धियाँ">What we've achieved</span></div></a>
-      <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div><div><b data-en="Activities &amp; Gallery" data-hi="गतिविधियाँ एवं गैलरी">Activities &amp; Gallery</b><span data-en="Meetings, events, photos" data-hi="बैठकें, कार्यक्रम, फ़ोटो">Meetings, events, photos</span></div></a>
-      <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><b data-en="Office Bearers" data-hi="पदाधिकारी">Office Bearers</b><span data-en="Leadership &amp; contact" data-hi="नेतृत्व एवं संपर्क">Leadership &amp; contact</span></div></a>
-    </div>
+    <ul class="side h-public">
+      <li class="has-sub"><button type="button" class="bar" aria-expanded="false" aria-controls="sub0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-en="Members' Corner" data-hi="सदस्य कोना">Members' Corner</span><i class="chev" aria-hidden="true"></i></button>
+        <ul class="sub" id="sub0">
+          <li><a href="#"><span data-en="Pay Scales" data-hi="वेतनमान">Pay Scales</span></a></li>
+          <li><a href="#"><span data-en="Time-scale Pay" data-hi="समयमान वेतनमान">Time-scale Pay</span></a></li>
+          <li><a href="#"><span data-en="Leave Rules" data-hi="अवकाश नियम">Leave Rules</span></a></li>
+          <li><a href="#"><span data-en="Cadre Information" data-hi="कैडर संबंधी जानकारी">Cadre Information</span></a></li>
+          <li><a href="#"><span data-en="Government Orders &amp; Circulars" data-hi="शासकीय आदेश एवं परिपत्र">Government Orders &amp; Circulars</span></a></li>
+        </ul></li>
+      <li class="has-sub"><button type="button" class="bar" aria-expanded="false" aria-controls="sub1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-en="Knowledge Centre" data-hi="ज्ञान केंद्र">Knowledge Centre</span><i class="chev" aria-hidden="true"></i></button>
+        <ul class="sub" id="sub1">
+          <li><a href="#"><span data-en="Acts" data-hi="अधिनियम">Acts</span></a></li>
+          <li><a href="#"><span data-en="Rules &amp; Notifications" data-hi="नियम एवं अधिसूचनाएँ">Rules &amp; Notifications</span></a></li>
+          <li><a href="#"><span data-en="Service Rules" data-hi="सेवा नियम">Service Rules</span></a></li>
+          <li><a href="#"><span data-en="Bye-laws &amp; Constitution" data-hi="उपनियम एवं संविधान">Bye-laws &amp; Constitution</span></a></li>
+        </ul></li>
+      <li class="has-sub"><button type="button" class="bar" aria-expanded="false" aria-controls="sub2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span data-en="Key Issues" data-hi="प्रमुख मुद्दे">Key Issues</span><i class="chev" aria-hidden="true"></i></button>
+        <ul class="sub" id="sub2">
+          <li><a href="#issues"><span data-en="Cadre Restructuring" data-hi="कैडर पुनर्गठन">Cadre Restructuring</span></a></li>
+          <li><a href="#issues"><span data-en="Pay Scale Upgradation" data-hi="वेतनमान उन्नयन">Pay Scale Upgradation</span></a></li>
+          <li><a href="#issues"><span data-en="Promotion" data-hi="पदोन्नति">Promotion</span></a></li>
+          <li><a href="#issues"><span data-en="Housing Facilities" data-hi="आवास सुविधा">Housing Facilities</span></a></li>
+          <li><a href="#issues"><span data-en="Infrastructure" data-hi="अधोसंरचना">Infrastructure</span></a></li>
+          <li><a href="#issues"><span data-en="Training" data-hi="प्रशिक्षण">Training</span></a></li>
+          <li><a href="#issues"><span data-en="Deputation" data-hi="प्रतिनियुक्ति">Deputation</span></a></li>
+        </ul></li>
+      <li><a class="bar" href="#dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span data-en="Performance Dashboard" data-hi="प्रदर्शन डैशबोर्ड">Performance Dashboard</span></a></li>
+      <li class="has-sub"><button type="button" class="bar" aria-expanded="false" aria-controls="sub4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span data-en="Activities &amp; Gallery" data-hi="गतिविधियाँ एवं गैलरी">Activities &amp; Gallery</span><i class="chev" aria-hidden="true"></i></button>
+        <ul class="sub" id="sub4">
+          <li><a href="#"><span data-en="Meetings" data-hi="बैठकें">Meetings</span></a></li>
+          <li><a href="#"><span data-en="Events" data-hi="कार्यक्रम">Events</span></a></li>
+          <li><a href="#gallery"><span data-en="Photo &amp; Video Gallery" data-hi="फ़ोटो एवं वीडियो गैलरी">Photo &amp; Video Gallery</span></a></li>
+        </ul></li>
+      <li class="has-sub"><button type="button" class="bar" aria-expanded="false" aria-controls="sub6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6v15"/><path d="M12 6c-2-2-5-3-10-3v15c5 0 8 1 10 3 2-2 5-3 10-3V3c-5 0-8 1-10 3z"/></svg><span data-en="Souvenir" data-hi="स्मारिका">Souvenir</span><i class="chev" aria-hidden="true"></i></button>
+        <ul class="sub" id="sub6">
+          <li><a href="#"><span data-en="Latest Edition" data-hi="नवीनतम अंक">Latest Edition</span></a></li>
+          <li><a href="#"><span data-en="Past Editions" data-hi="पिछले अंक">Past Editions</span></a></li>
+        </ul></li>
+      <li class="has-sub"><button type="button" class="bar" aria-expanded="false" aria-controls="sub5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-en="Office Bearers" data-hi="पदाधिकारी">Office Bearers</span><i class="chev" aria-hidden="true"></i></button>
+        <ul class="sub" id="sub5">
+          <li><a href="#bearers"><span data-en="State Office Bearers" data-hi="प्रदेश पदाधिकारी">State Office Bearers</span></a></li>
+          <li><a href="#bearers"><span data-en="Divisional / District Representatives" data-hi="संभागीय / जिला प्रतिनिधि">Divisional / District Representatives</span></a></li>
+          <li><a href="#"><span data-en="Contact Us" data-hi="संपर्क करें">Contact Us</span></a></li>
+        </ul></li>
+    </ul>
     <div class="h-logo">
-      <img class="logo-big" src="assets/logo.jpeg" alt="MPGSTSA emblem">
-      <div class="motto">I · YOU · WE · FOR · US</div>
+      <img class="logo-big" src="assets/logo-800.webp" srcset="assets/logo-400.webp 400w, assets/logo-800.webp 800w" sizes="(max-width:760px) 190px, 350px" width="800" height="800" alt="MPGSTSA emblem">
     </div>
     <div class="h-members">
+      <div class="m-top">
       <div class="cta">
         <a href="#" class="btn primary" data-en="Join the Association →" data-hi="संघ से जुड़ें →">Join the Association →</a>
         <a href="#" class="btn ghost" data-en="Member Login" data-hi="सदस्य लॉगिन">Member Login</a>
       </div>
-      <div class="fee" data-en="Open to all State GST / State Tax gazetted officers of MP · Membership fee ₹800" data-hi="मध्यप्रदेश के सभी राज्य जीएसटी / राज्य कर राजपत्रित अधिकारियों हेतु · सदस्यता शुल्क ₹800">Open to all State GST / State Tax gazetted officers of MP · Membership fee ₹800</div>
-      <div class="stack">
-      <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h12M3 18h7"/></svg></div><div><b data-en="Seniority List" data-hi="वरिष्ठता सूची">Seniority List</b><span class="lock">🔒 <span data-en="Members only" data-hi="केवल सदस्य">Members only</span></span></div></a>
-      <a class="tile" href="#"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b data-en="Grievance &amp; Suggestion" data-hi="शिकायत एवं सुझाव">Grievance &amp; Suggestion</b><span class="lock">🔒 <span data-en="Members only" data-hi="केवल सदस्य">Members only</span></span></div></a>
+      <div class="fee" data-en="Open to all State GST / State Tax gazetted officers of MP<br>Membership fee ₹2,000<br>Annual subscription ₹5,000" data-hi="मध्यप्रदेश के सभी राज्य जीएसटी / राज्य कर राजपत्रित अधिकारियों हेतु<br>सदस्यता शुल्क ₹2,000<br>वार्षिक अंशदान ₹5,000">Open to all State GST / State Tax gazetted officers of MP<br>Membership fee ₹2,000<br>Annual subscription ₹5,000</div>
       </div>
+      <ul class="side">
+        <li><a class="bar" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h12M3 18h7"/></svg><span class="two"><span data-en="Seniority List" data-hi="वरिष्ठता सूची">Seniority List</span><small data-en="Members only" data-hi="केवल सदस्य">Members only</small></span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></li>
+        <li><a class="bar" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="two"><span data-en="Grievance &amp; Suggestion" data-hi="शिकायत एवं सुझाव">Grievance &amp; Suggestion</span><small data-en="Members only" data-hi="केवल सदस्य">Members only</small></span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></li>
+      </ul>
     </div>
   </div>
 </div>
 
-<!-- GALLERY -->
-<section class="gallery-sec">
-  <div class="wrap">
-    <div class="sec-head"><h2><small data-en="फ़ोटो गैलरी" data-hi="Photo Gallery">फ़ोटो गैलरी</small><span data-en="Photo Gallery" data-hi="फ़ोटो गैलरी">Photo Gallery</span></h2><a class="more" href="#" data-en="View gallery →" data-hi="गैलरी देखें →">View gallery →</a></div>
-    <div class="gallery"><div>Photo 1</div><div>Photo 2</div><div>Photo 3</div><div>Photo 4</div><div>Photo 5</div><div>Photo 6</div></div>
-  </div>
-</section>
-
 <!-- PRESIDENT -->
-<section>
+<section class="band-white">
   <div class="wrap">
     <div class="pres">
-      <div class="ph">President's<br>photo</div>
+      <img class="ph" src="assets/people/sanjay-singh.webp" width="320" height="320" alt="Dr. Sanjay Singh">
       <div>
         <div class="sec-head" style="margin-bottom:12px"><h2><small data-en="अध्यक्ष का संदेश" data-hi="President's Message">अध्यक्ष का संदेश</small><span data-en="President's Message" data-hi="अध्यक्ष का संदेश">President's Message</span></h2></div>
         <blockquote>“[Placeholder] A short message from the President on the association's priorities and an invitation to every officer to join and participate.”</blockquote>
-        <div class="who"><b>[Name]</b><br><span data-en="President, MPGSTSA" data-hi="अध्यक्ष, MPGSTSA">President, MPGSTSA</span></div>
+        <div class="who"><b data-en="Dr. Sanjay Singh" data-hi="डॉ. संजय सिंह">Dr. Sanjay Singh</b><br><span data-en="President, MPGSTSA · Deputy Commissioner" data-hi="अध्यक्ष, MPGSTSA · उपायुक्त">President, MPGSTSA · Deputy Commissioner</span></div>
         <p style="margin:14px 0 0"><a class="more" href="#" data-en="Read full message →" data-hi="पूरा संदेश पढ़ें →">Read full message →</a></p>
       </div>
     </div>
   </div>
 </section>
 
+<!-- GALLERY -->
+<section class="band-pale" id="gallery">
+  <div class="wrap">
+    <div class="sec-head"><h2><small data-en="फ़ोटो गैलरी" data-hi="Photo Gallery">फ़ोटो गैलरी</small><span data-en="Photo Gallery" data-hi="फ़ोटो गैलरी">Photo Gallery</span></h2><a class="more" href="#" data-en="View gallery →" data-hi="गैलरी देखें →">View gallery →</a></div>
+    <div class="gallery">
+      <figure><img src="assets/gallery/agm-2026-lamp.webp" width="720" height="540" loading="lazy" alt="Lamp lighting, AGM 2026"><figcaption data-en="Lamp lighting, AGM 2026" data-hi="दीप प्रज्वलन, AGM 2026">Lamp lighting, AGM 2026</figcaption></figure>
+      <figure><img src="assets/gallery/agm-2026-hall.webp" width="720" height="540" loading="lazy" alt="Members at AGM 2026"><figcaption data-en="Members at AGM 2026" data-hi="AGM 2026 में सदस्य">Members at AGM 2026</figcaption></figure>
+      <figure><img src="assets/gallery/agm-2026-group.webp" width="720" height="540" loading="lazy" alt="Group photo, AGM 2026"><figcaption data-en="Group photo, AGM 2026" data-hi="समूह चित्र, AGM 2026">Group photo, AGM 2026</figcaption></figure>
+      <figure><img src="assets/gallery/agm-2026-certificate.webp" width="720" height="540" loading="lazy" alt="Certificate presentation, AGM 2026"><figcaption data-en="Certificate presentation, AGM 2026" data-hi="प्रमाण-पत्र वितरण, AGM 2026">Certificate presentation, AGM 2026</figcaption></figure>
+      <figure><img src="assets/gallery/gcl-2026-team.webp" width="720" height="540" loading="lazy" alt="Team photo, GCL 2026"><figcaption data-en="Team photo, GCL 2026" data-hi="टीम चित्र, GCL 2026">Team photo, GCL 2026</figcaption></figure>
+      <figure><img src="assets/gallery/gcl-2026-prize.webp" width="720" height="540" loading="lazy" alt="Team with the trophy, GCL 2026"><figcaption data-en="Team with the trophy, GCL 2026" data-hi="ट्रॉफी के साथ टीम, GCL 2026">Team with the trophy, GCL 2026</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- KEY ISSUES -->
-<section id="issues" style="padding-top:0">
+<section id="issues">
   <div class="wrap">
     <div class="sec-head">
       <h2><small data-en="हमारे प्रमुख मुद्दे एवं संकल्प" data-hi="Our Key Issues &amp; Resolutions">हमारे प्रमुख मुद्दे एवं संकल्प</small><span data-en="Our Key Issues &amp; Resolutions" data-hi="हमारे प्रमुख मुद्दे एवं संकल्प">Our Key Issues &amp; Resolutions</span></h2>
       <div class="legend">
-        <span class="chip s-raised">Raised</span><span class="chip s-memo">Memorandum Submitted</span><span class="chip s-govt">Under Govt Consideration</span><span class="chip s-part">Partially Achieved</span><span class="chip s-done">Achieved</span>
+        <span class="chip s-raised" data-en="Raised" data-hi="उठाया गया">Raised</span><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><span class="chip s-govt" data-en="Under Govt Consideration" data-hi="शासन स्तर पर विचाराधीन">Under Govt Consideration</span><span class="chip s-part" data-en="Partially Achieved" data-hi="आंशिक रूप से प्राप्त">Partially Achieved</span><span class="chip s-done" data-en="Achieved" data-hi="प्राप्त">Achieved</span>
       </div>
     </div>
     <div class="swipe-hint" data-en="Swipe to see all issues →" data-hi="सभी मुद्दे देखने हेतु स्वाइप करें →">Swipe to see all issues →</div>
     <div class="issues">
-      <a class="issue s3" href="#"><h3>Cadre Restructuring<small>कैडर पुनर्गठन</small></h3><span class="chip s-govt">Under Govt Consideration</span><div class="progress"><i style="width:60%"></i></div><div class="upd">[Sample] Updated 12 Dec 2026 →</div></a>
-      <a class="issue s2" href="#"><h3>Pay Scale Upgradation<small>वेतनमान उन्नयन</small></h3><span class="chip s-memo">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd">[Sample] Updated 28 Nov 2026 →</div></a>
-      <a class="issue s4" href="#"><h3>Promotion<small>पदोन्नति</small></h3><span class="chip s-part">Partially Achieved</span><div class="progress"><i style="width:75%"></i></div><div class="upd">[Sample] Updated 05 Dec 2026 →</div></a>
-      <a class="issue s1" href="#"><h3>Housing Facilities<small>आवास सुविधा</small></h3><span class="chip s-raised">Raised</span><div class="progress"><i style="width:20%"></i></div><div class="upd">[Sample] Updated 20 Oct 2026 →</div></a>
-      <a class="issue s3" href="#"><h3>Infrastructure<small>अधोसंरचना</small></h3><span class="chip s-govt">Under Govt Consideration</span><div class="progress"><i style="width:55%"></i></div><div class="upd">[Sample] Updated 01 Dec 2026 →</div></a>
-      <a class="issue s5" href="#"><h3>Training<small>प्रशिक्षण</small></h3><span class="chip s-done">Achieved</span><div class="progress"><i style="width:100%"></i></div><div class="upd">[Sample] Updated 15 Nov 2026 →</div></a>
-      <a class="issue s2" href="#"><h3>Deputation<small>प्रतिनियुक्ति</small></h3><span class="chip s-memo">Memorandum Submitted</span><div class="progress"><i style="width:35%"></i></div><div class="upd">[Sample] Updated 09 Dec 2026 →</div></a>
-      <a class="issue" href="#" style="border-style:dashed;border-top-style:solid;justify-content:center;align-items:center;text-align:center;color:var(--saffron);font-weight:700" data-en="View all issues &amp; timelines →" data-hi="सभी मुद्दे एवं समय-रेखा देखें →">View all issues &amp; timelines →</a>
+      <a class="issue s2" href="#"><h3>Designations as per MPGST Act 2017<small>MPGST अधिनियम 2017 के अनुरूप पदनाम</small></h3><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd" data-en="To the Chief Minister, 10 Dec 2026" data-hi="मुख्यमंत्री जी को, 10 दिसंबर 2026">To the Chief Minister, 10 Dec 2026</div></a>
+      <a class="issue s2" href="#"><h3>Time-scale Pay at 5-10-15-30 Years<small>समयमान वेतनमान 5-10-15-30 वर्ष पर</small></h3><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd" data-en="To the Chief Minister, 10 Dec 2026" data-hi="मुख्यमंत्री जी को, 10 दिसंबर 2026">To the Chief Minister, 10 Dec 2026</div></a>
+      <a class="issue s2" href="#"><h3>Cadre Expansion &amp; 5-Tier Pay Scale<small>संवर्ग विस्तार एवं 5-स्तरीय वेतनमान</small></h3><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd" data-en="To the Chief Minister, 10 Dec 2026" data-hi="मुख्यमंत्री जी को, 10 दिसंबर 2026">To the Chief Minister, 10 Dec 2026</div></a>
+      <a class="issue s2" href="#"><h3>Cadre Restructuring (HPC-2022)<small>कैडर पुनर्गठन (HPC-2022)</small></h3><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd" data-en="To the Chief Minister, 10 Dec 2026" data-hi="मुख्यमंत्री जी को, 10 दिसंबर 2026">To the Chief Minister, 10 Dec 2026</div></a>
+      <a class="issue s2" href="#"><h3>Proportionate Delegation of Powers<small>दायित्वों के अनुरूप अधिकारों का प्रत्यायोजन</small></h3><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd" data-en="To the Chief Minister, 10 Dec 2026" data-hi="मुख्यमंत्री जी को, 10 दिसंबर 2026">To the Chief Minister, 10 Dec 2026</div></a>
+      <a class="issue s2" href="#"><h3>Skilled IT Staff for Every Officer<small>प्रत्येक अधिकारी हेतु कुशल IT सहायक</small></h3><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd" data-en="To the Chief Minister, 10 Dec 2026" data-hi="मुख्यमंत्री जी को, 10 दिसंबर 2026">To the Chief Minister, 10 Dec 2026</div></a>
+      <a class="issue s2" href="#"><h3>Updated Hardware, Software &amp; IT<small>अद्यतन हार्डवेयर, सॉफ़्टवेयर एवं IT अधोसंरचना</small></h3><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd" data-en="To the Chief Minister, 10 Dec 2026" data-hi="मुख्यमंत्री जी को, 10 दिसंबर 2026">To the Chief Minister, 10 Dec 2026</div></a>
+      <a class="issue s2" href="#"><h3>Housing, Vehicle &amp; Working Conditions<small>आवास, वाहन एवं गरिमापूर्ण कार्य-परिस्थितियाँ</small></h3><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd" data-en="To the Chief Minister, 10 Dec 2026" data-hi="मुख्यमंत्री जी को, 10 दिसंबर 2026">To the Chief Minister, 10 Dec 2026</div></a>
+      <a class="issue s2" href="#"><h3>Legal Assistance at Division Level<small>संभाग स्तर पर विधिक सहायता</small></h3><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd" data-en="To the Chief Minister, 10 Dec 2026" data-hi="मुख्यमंत्री जी को, 10 दिसंबर 2026">To the Chief Minister, 10 Dec 2026</div></a>
+      <a class="issue s2" href="#"><h3>Regular Training &amp; Best Practices<small>नियमित प्रशिक्षण एवं श्रेष्ठ कार्यप्रणाली</small></h3><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd" data-en="To the Chief Minister, 10 Dec 2026" data-hi="मुख्यमंत्री जी को, 10 दिसंबर 2026">To the Chief Minister, 10 Dec 2026</div></a>
+      <a class="issue s2" href="#"><h3>Recognition &amp; Office Space for MPGSTSA<small>संघ को मान्यता एवं कार्यालय स्थल</small></h3><span class="chip s-memo" data-en="Memorandum Submitted" data-hi="ज्ञापन प्रस्तुत">Memorandum Submitted</span><div class="progress"><i style="width:40%"></i></div><div class="upd" data-en="To the Chief Minister, 10 Dec 2026" data-hi="मुख्यमंत्री जी को, 10 दिसंबर 2026">To the Chief Minister, 10 Dec 2026</div></a>
+      <a class="issue s0" href="#"><h3>Promotion<small>पदोन्नति</small></h3><span class="chip s-wait" data-en="[Placeholder] Status awaited" data-hi="[Placeholder] स्थिति प्रतीक्षित">[Placeholder] Status awaited</span><div class="progress"><i style="width:0%"></i></div><div class="upd" data-en="[Placeholder] Details to be added" data-hi="[Placeholder] विवरण जोड़ा जाना है">[Placeholder] Details to be added</div></a>
+      <a class="issue s0" href="#"><h3>Deputation<small>प्रतिनियुक्ति</small></h3><span class="chip s-wait" data-en="[Placeholder] Status awaited" data-hi="[Placeholder] स्थिति प्रतीक्षित">[Placeholder] Status awaited</span><div class="progress"><i style="width:0%"></i></div><div class="upd" data-en="[Placeholder] Details to be added" data-hi="[Placeholder] विवरण जोड़ा जाना है">[Placeholder] Details to be added</div></a>
+      <a class="issue all" href="#" style="border-style:dashed;border-top-style:solid;justify-content:center;align-items:center;text-align:center;color:var(--saffron);font-weight:700" data-en="View all issues &amp; timelines →" data-hi="सभी मुद्दे एवं समय-रेखा देखें →">View all issues &amp; timelines →</a>
     </div>
   </div>
 </section>
@@ -395,43 +488,87 @@
 <!-- DASHBOARD STATS -->
 <section class="stats" id="dash">
   <div class="wrap">
-    <div class="sec-head"><h2 style="color:#fff"><small data-en="संघ प्रदर्शन डैशबोर्ड" data-hi="Performance Dashboard">संघ प्रदर्शन डैशबोर्ड</small><span data-en="Performance Dashboard" data-hi="संघ प्रदर्शन डैशबोर्ड">Performance Dashboard</span></h2><a class="more" href="#" style="color:var(--gold)" data-en="Full dashboard →" data-hi="पूर्ण डैशबोर्ड →">Full dashboard →</a></div>
+    <div class="sec-head"><h2 style="color:#fff"><small data-en="संघ प्रदर्शन डैशबोर्ड" data-hi="Performance Dashboard">संघ प्रदर्शन डैशबोर्ड</small><span data-en="Performance Dashboard" data-hi="संघ प्रदर्शन डैशबोर्ड">Performance Dashboard</span></h2><a class="more" href="#" style="color:#FFD978" data-en="Full dashboard →" data-hi="पूर्ण डैशबोर्ड →">Full dashboard →</a></div>
     <div class="grid">
-      <div class="stat"><b>000</b><span data-en="Members" data-hi="सदस्य">Members</span></div>
-      <div class="stat"><b>00</b><span data-en="Meetings held (2026)" data-hi="बैठकें (2026)">Meetings held (2026)</span></div>
-      <div class="stat"><b>00</b><span data-en="Memoranda submitted" data-hi="ज्ञापन प्रस्तुत">Memoranda submitted</span></div>
-      <div class="stat"><b>00</b><span data-en="Grievances resolved" data-hi="शिकायतों का निराकरण">Grievances resolved</span></div>
+      <div class="stat"><b>265</b><span data-en="Members" data-hi="सदस्य">Members</span></div>
+      <div class="stat"><b>00</b><span data-en="[Placeholder] Meetings held (2026)" data-hi="[Placeholder] बैठकें (2026)">[Placeholder] Meetings held (2026)</span></div>
+      <div class="stat"><b>4</b><span data-en="Memoranda submitted (Oct–Dec 2026)" data-hi="ज्ञापन प्रस्तुत (अक्टूबर–दिसंबर 2026)">Memoranda submitted (Oct–Dec 2026)</span></div>
+      <div class="stat"><b>00</b><span data-en="[Placeholder] Grievances resolved" data-hi="[Placeholder] शिकायतों का निराकरण">[Placeholder] Grievances resolved</span></div>
     </div>
   </div>
 </section>
 
+<!-- OFFICE BEARERS -->
+<section class="band-white" id="bearers">
+  <div class="wrap">
+    <div class="sec-head"><h2><small data-en="पदाधिकारी" data-hi="Office Bearers">पदाधिकारी</small><span data-en="Office Bearers" data-hi="पदाधिकारी">Office Bearers</span></h2></div>
+    <ul class="people">
+      <li><img class="pic" src="assets/people/sanjay-singh.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="President" data-hi="अध्यक्ष">President</span><b data-en="Dr. Sanjay Singh" data-hi="डॉ. संजय सिंह">Dr. Sanjay Singh</b><small data-en="Deputy Commissioner" data-hi="उपायुक्त">Deputy Commissioner</small></div></li>
+      <li><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><span class="role" data-en="Vice-President" data-hi="उपाध्यक्ष">Vice-President</span><b data-en="Smt. Raksha Dubey Chaubey" data-hi="श्रीमती रक्षा दुबे चौबे">Smt. Raksha Dubey Chaubey</b><small data-en="Deputy Commissioner" data-hi="उपायुक्त">Deputy Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/balram-dhakad.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Vice-President" data-hi="उपाध्यक्ष">Vice-President</span><b data-en="Shri Balram Dhakad" data-hi="श्री बलराम धाकड़">Shri Balram Dhakad</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/vijay-rawat.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="General Secretary" data-hi="महासचिव">General Secretary</span><b data-en="Shri Vijay Rawat" data-hi="श्री विजय रावत">Shri Vijay Rawat</b><small data-en="Deputy Commissioner" data-hi="उपायुक्त">Deputy Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/shailendra-singh-bundela.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Treasurer" data-hi="कोषाध्यक्ष">Treasurer</span><b data-en="Shri Shailendra Singh Bundela" data-hi="श्री शैलेन्द्र सिंह बुंदेला">Shri Shailendra Singh Bundela</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/vinay-rawat.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Auditor" data-hi="अंकेक्षक">Auditor</span><b data-en="Shri Vinay Rawat" data-hi="श्री विनय रावत">Shri Vinay Rawat</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><span class="role" data-en="Joint Secretary" data-hi="संयुक्त सचिव">Joint Secretary</span><b data-en="Shri Shiv Pratap Singh" data-hi="श्री शिव प्रताप सिंह">Shri Shiv Pratap Singh</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><span class="role" data-en="Joint Secretary" data-hi="संयुक्त सचिव">Joint Secretary</span><b data-en="Shri Seemant Saxena" data-hi="श्री सीमांत सक्सेना">Shri Seemant Saxena</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+    </ul>
+    <details class="council"><summary><span data-en="Executive Council members (9)" data-hi="कार्यकारिणी सदस्य (9)">Executive Council members (9)</span></summary>
+    <ul class="people">
+      <li><img class="pic" src="assets/people/akhilesh-yaduvanshi.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Shri Akhilesh Yaduvanshi" data-hi="श्री अखिलेश यदुवंशी">Shri Akhilesh Yaduvanshi</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/mohammad-yusuf-khan.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Shri Mohammad Yusuf Khan" data-hi="श्री मोहम्मद यूसुफ खान">Shri Mohammad Yusuf Khan</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Shri Indresh Tiwari" data-hi="श्री इंद्रेश तिवारी">Shri Indresh Tiwari</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Shri Raunak Dubey" data-hi="श्री रौनक दुबे">Shri Raunak Dubey</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/monika-patel.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Sushree Monika Patel" data-hi="सुश्री मोनिका पटेल">Sushree Monika Patel</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/varsha-panwar.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Sushree Varsha Panwar" data-hi="सुश्री वर्षा पंवार">Sushree Varsha Panwar</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/prakash-chauhan.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Shri Prakash Chauhan" data-hi="श्री प्रकाश चौहान">Shri Prakash Chauhan</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/pincal-jain.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Ex officio Member" data-hi="पदेन सदस्य">Ex officio Member</span><b data-en="Sushree Pincal Jain" data-hi="सुश्री पिंकल जैन">Sushree Pincal Jain</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/rajesh-bhabor.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Ex officio Member" data-hi="पदेन सदस्य">Ex officio Member</span><b data-en="Shri Rajesh Bhabor" data-hi="श्री राजेश भाबोर">Shri Rajesh Bhabor</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+    </ul>
+    </details>
+    <details class="council"><summary><span data-en="Cadre Council (9)" data-hi="कैडर काउंसिल (9)">Cadre Council (9)</span></summary>
+    <ul class="people">
+      <li><img class="pic" src="assets/people/pincal-jain.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Chairperson" data-hi="चेयरपर्सन">Chairperson</span><b data-en="Sushree Pincal Jain" data-hi="सुश्री पिंकल जैन">Sushree Pincal Jain</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/rajesh-bhabor.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Vice-Chairman" data-hi="वाइस चेयरमैन">Vice-Chairman</span><b data-en="Shri Rajesh Bhabor" data-hi="श्री राजेश भाबोर">Shri Rajesh Bhabor</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><span class="role" data-en="Secretary" data-hi="सचिव">Secretary</span><b data-en="Shri Suresh Kumar Saket" data-hi="श्री सुरेश कुमार साकेत">Shri Suresh Kumar Saket</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Shri Purushottam Singh Rajput" data-hi="श्री पुरुषोत्तम सिंह राजपूत">Shri Purushottam Singh Rajput</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/gaurav-singh-meena.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Shri Gaurav Singh Meena" data-hi="श्री गौरव सिंह मीणा">Shri Gaurav Singh Meena</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/veerendra-mujalde.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Shri Veerendra Mujalde" data-hi="श्री वीरेन्द्र मुजाल्दे">Shri Veerendra Mujalde</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><img class="pic" src="assets/people/anjali-janghela.webp" width="320" height="320" loading="lazy" alt=""><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Sushree Anjali Janghela" data-hi="सुश्री अंजली जंघेला">Sushree Anjali Janghela</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Shri Praveen Prajapati" data-hi="श्री प्रवीण प्रजापति">Shri Praveen Prajapati</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+      <li><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><span class="role" data-en="Member" data-hi="सदस्य">Member</span><b data-en="Shri Suresh Chandra Pandey" data-hi="श्री सुरेश चंद्र पांडेय">Shri Suresh Chandra Pandey</b><small data-en="Assistant Commissioner" data-hi="सहायक आयुक्त">Assistant Commissioner</small></div></li>
+    </ul>
+    </details>
+    <p class="soon"><span data-en="[Placeholder] Guardian Council, Headquarters Council and 15 Divisional Councils will be added once confirmed." data-hi="[Placeholder] गार्जियन काउंसिल, मुख्यालय काउंसिल एवं 15 संभागीय काउंसिल पुष्टि के बाद जोड़ी जाएँगी।">[Placeholder] Guardian Council, Headquarters Council and 15 Divisional Councils will be added once confirmed.</span></p>
+  </div>
+</section>
+
 <!-- THREE COLUMNS -->
-<section style="padding-top:0">
+<section>
   <div class="wrap cols">
     <div class="col">
       <h3 data-en="Latest Orders &amp; Circulars" data-hi="नवीनतम आदेश एवं परिपत्र">Latest Orders &amp; Circulars</h3>
       <ul>
-        <li>[Sample] Order on time-scale pay (समयमान वेतनमान)<span class="new">NEW</span><small>Finance Dept · 14 Dec 2026 · PDF</small></li>
-        <li>[Sample] Revised leave rules clarification<small>GAD · 02 Dec 2026 · PDF</small></li>
-        <li>[Sample] Transfer policy 2026–27<small>Commercial Tax Dept · 21 Nov 2026 · PDF</small></li>
+        <li><span data-en="[Sample] Order on time-scale pay" data-hi="[Sample] समयमान वेतनमान संबंधी आदेश">[Sample] Order on time-scale pay</span><small data-en="Department · Date · PDF" data-hi="विभाग · दिनांक · PDF">Department · Date · PDF</small></li>
+        <li><span data-en="[Sample] Leave rules clarification" data-hi="[Sample] अवकाश नियम स्पष्टीकरण">[Sample] Leave rules clarification</span><small data-en="Department · Date · PDF" data-hi="विभाग · दिनांक · PDF">Department · Date · PDF</small></li>
+        <li><span data-en="[Sample] Transfer policy" data-hi="[Sample] स्थानांतरण नीति">[Sample] Transfer policy</span><small data-en="Department · Date · PDF" data-hi="विभाग · दिनांक · PDF">Department · Date · PDF</small></li>
       </ul>
       <div class="foot"><a class="more" href="#" data-en="All orders →" data-hi="सभी आदेश →">All orders →</a></div>
     </div>
-    <div class="col">
+    <div class="col" id="events">
       <h3 data-en="Upcoming Meetings &amp; Events" data-hi="आगामी बैठकें एवं कार्यक्रम">Upcoming Meetings &amp; Events</h3>
       <ul>
-        <li><span class="date">10 JAN</span>[Sample] State Executive Meeting<small>Indore</small></li>
-        <li><span class="date">26 JAN</span>[Sample] Republic Day get-together<small>Bhopal</small></li>
-        <li><span class="date">15 FEB</span>[Sample] Annual General Meeting<small>Bhopal</small></li>
+        <li><span class="date">JAN 2027</span><span data-en="Special General Assembly 2027 (proposed)" data-hi="विशेष आमसभा 2027 (प्रस्तावित)">Special General Assembly 2027 (proposed)</span><small data-en="Final date and venue to be announced" data-hi="अंतिम तिथि एवं स्थान की घोषणा शेष">Final date and venue to be announced</small></li>
+        <li><span data-en="[Sample] Executive Council meeting" data-hi="[Sample] कार्यकारिणी बैठक">[Sample] Executive Council meeting</span><small data-en="Date and venue to be added" data-hi="तिथि एवं स्थान जोड़ा जाना है">Date and venue to be added</small></li>
+        <li><span data-en="[Sample] Annual STS Meet" data-hi="[Sample] वार्षिक STS मीट">[Sample] Annual STS Meet</span><small data-en="Date and venue to be added" data-hi="तिथि एवं स्थान जोड़ा जाना है">Date and venue to be added</small></li>
       </ul>
       <div class="foot"><a class="more" href="#" data-en="All events →" data-hi="सभी कार्यक्रम →">All events →</a></div>
     </div>
     <div class="col">
       <h3 data-en="Recent Activities" data-hi="हाल की गतिविधियाँ">Recent Activities</h3>
       <ul>
-        <li>[Sample] Meeting at Chetak Chambers, Indore on website &amp; key issues<small>19 Dec 2026</small></li>
-        <li>[Sample] Delegation met the Commissioner on cadre review<small>12 Dec 2026</small></li>
-        <li>[Sample] Felicitation of newly promoted officers<small>30 Nov 2026</small></li>
+        <li><span data-en="Letter on 11 key issues to the Hon'ble Chief Minister" data-hi="11 प्रमुख मुद्दों पर माननीय मुख्यमंत्री जी को पत्र">Letter on 11 key issues to the Hon'ble Chief Minister</span><small data-en="10 Dec 2026" data-hi="10 दिसंबर 2026">10 Dec 2026</small></li>
+        <li><span data-en="Requests to the Deputy Chief Minister, Principal Secretary and Commissioner" data-hi="उप मुख्यमंत्री, प्रमुख सचिव एवं आयुक्त महोदय को अनुरोध पत्र">Requests to the Deputy Chief Minister, Principal Secretary and Commissioner</span><small data-en="27 Oct 2026" data-hi="27 अक्टूबर 2026">27 Oct 2026</small></li>
+        <li><span data-en="Annual General Meeting (AGM) 2026" data-hi="वार्षिक अधिवेशन (AGM) 2026">Annual General Meeting (AGM) 2026</span><small data-en="2 Oct 2026 · DAVV Auditorium, Indore" data-hi="2 अक्टूबर 2026 · DAVV सभागार, इंदौर">2 Oct 2026 · DAVV Auditorium, Indore</small></li>
       </ul>
       <div class="foot"><a class="more" href="#" data-en="All activities →" data-hi="सभी गतिविधियाँ →">All activities →</a></div>
     </div>
@@ -439,7 +576,7 @@
 </section>
 
 <!-- USEFUL LINKS -->
-<section style="padding-top:0">
+<section class="band-white">
   <div class="wrap">
     <div class="sec-head"><h2><small data-en="उपयोगी लिंक" data-hi="Useful Links">उपयोगी लिंक</small><span data-en="Useful Links" data-hi="उपयोगी लिंक">Useful Links</span></h2></div>
     <div class="links">
@@ -454,25 +591,25 @@
     <div>
       <h4>MPGSTSA</h4>
       <p style="margin:0">मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ<br>Madhya Pradesh GST &amp; State Taxation Service Association</p>
-      <p>[Registered office address]<br>Reg. No. [—]</p>
+      <p><span data-en="Commercial Tax Headquarters, Moti Bangla Compound,<br>Mahatma Gandhi (MG) Road, Indore – 452007" data-hi="वाणिज्यिक कर मुख्यालय, मोती बँगला कम्पाउण्ड,<br>महात्मा गांधी (MG) रोड, इन्दौर – 452007">Commercial Tax Headquarters, Moti Bangla Compound,<br>Mahatma Gandhi (MG) Road, Indore – 452007</span><br><span data-en="Reg. No. 2135 / 2366 · Since 14 September 1971" data-hi="पंजीयन क्र. 2135 / 2366 · 14 सितंबर 1971 से">Reg. No. 2135 / 2366 · Since 14 September 1971</span></p>
       <div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">X</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="WhatsApp">W</a></div>
     </div>
     <div>
       <h4 data-en="Association" data-hi="संघ">Association</h4>
-      <ul><li><a href="#">About Us</a></li><li><a href="#">Constitution</a></li><li><a href="#">Office Bearers</a></li><li><a href="#">Join the Association</a></li></ul>
+      <ul><li><a href="#">About Us</a></li><li><a href="#">Constitution</a></li><li><a href="#bearers">Office Bearers</a></li><li><a href="#">Join the Association</a></li></ul>
     </div>
     <div>
       <h4 data-en="For Officers" data-hi="अधिकारियों हेतु">For Officers</h4>
-      <ul><li><a href="#">Officers' Corner</a></li><li><a href="#">Knowledge Centre</a></li><li><a href="#">Grievance Portal</a></li><li><a href="#">Key Issues</a></li></ul>
+      <ul><li><a href="#">Members' Corner</a></li><li><a href="#">Knowledge Centre</a></li><li><a href="#">Grievance Portal</a></li><li><a href="#issues">Key Issues</a></li></ul>
     </div>
     <div>
       <h4 data-en="Contact" data-hi="संपर्क">Contact</h4>
-      <ul><li>☎ +91 00000 00000</li><li>✉ info@mpgstsa.org</li><li><a href="#">Contact form</a></li><li><a href="#">Location map</a></li></ul>
+      <ul><li>☎ [Placeholder] +91 00000 00000</li><li>✉ [Placeholder] info@mpgstsa.org</li><li><a href="#">Contact form</a></li><li><a href="#">Location map</a></li></ul>
     </div>
   </div>
   <div class="wrap bottom">
     <span>© 2026 MPGSTSA. All rights reserved.</span>
-    <span><a href="#">Disclaimer</a> · <a href="#">Privacy Policy</a> · <a href="#">Sitemap</a> · Last updated: 19 Dec 2026</span>
+    <span><a href="#">Disclaimer</a> · <a href="#">Privacy Policy</a> · <a href="#">Sitemap</a> · Last updated: 25 Dec 2026</span>
   </div>
 </footer>
 
@@ -499,6 +636,18 @@
   document.getElementById('fs-up').onclick = () => setFs(fs + 1);
   document.getElementById('fs-dn').onclick = () => setFs(fs - 1);
   document.getElementById('fs-0').onclick = () => setFs(16);
+  // side panel: hover opens on desktop; click, tap and keyboard work everywhere
+  const subs = [...document.querySelectorAll('.has-sub')], narrow = matchMedia('(max-width:760px)');
+  const openSub = t => subs.forEach(li => { li.classList.toggle('open', li === t); li.firstElementChild.setAttribute('aria-expanded', li === t); });
+  subs.forEach(li => {
+    let viaHover = false;
+    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !narrow.matches) { openSub(li); viaHover = true; } });
+    li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !narrow.matches) { openSub(null); viaHover = false; } });
+    li.firstElementChild.addEventListener('click', () => { if (viaHover) openSub(li); else openSub(li.classList.contains('open') ? null : li); });
+    li.querySelectorAll('.sub a').forEach(a => a.addEventListener('click', () => openSub(null)));
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.side')) openSub(null); });
+  document.addEventListener('keydown', e => { const o = document.querySelector('.has-sub.open'); if (e.key === 'Escape' && o) { openSub(null); o.firstElementChild.focus(); } });
   // mobile menu
   const menu = document.getElementById('menu'), burger = document.getElementById('burger');
   burger.onclick = () => { const o = menu.classList.toggle('open'); burger.textContent = o ? '✕' : '☰'; burger.setAttribute('aria-expanded', o); };

@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import { u } from '../data/site';
+const docs = [
+  { t: 'Constitution 1977', d: 'As amended and adopted in the meeting of the Association on 12 February 1977 at Bhopal. Registered under the M.P. Societies Registration Act, 1973, Reg. No. 2135.', f: 'constitution-1977.pdf' },
+  { t: 'Constitution 1989', d: 'As amended and adopted in the General Meeting on 14 January 1989 at Indore.', f: 'constitution-1989.pdf' },
+  { t: 'Constitution 2027', d: 'Revised draft of 25 December 2026, for the Special AGM proposed for 16 January 2027. It is not in force until adopted.', f: 'constitution-2027-draft.pdf', draft: true },
+];
+---
+<Layout title="Constitution" section="knowledge/">
+<PageHead title={['Bye-laws & Constitution', 'उपनियम एवं संविधान']} trail={[['knowledge/', ['Knowledge Centre', 'ज्ञान केंद्र']]]} />
+<section class="band-pale"><div class="wrap tiles">{docs.map((x) => <div class="tile">{x.draft && <T class="tag" en="Draft" hi="प्रारूप" />}<h2>{x.t}</h2><p>{x.d}</p><p class="btnrow"><a class="btn line" href={u(`docs/${x.f}`)} target="_blank"><T en="Read (PDF)" hi="पढ़ें (PDF)" /></a><a class="btn line" href={u(`docs/${x.f}`)} download><T en="Download" hi="डाउनलोड" /></a></p></div>)}</div></section>
+<section class="band-white"><div class="wrap"><T as="h2" class="h2" en="Membership fee across the versions" hi="विभिन्न संस्करणों में सदस्यता शुल्क" /><div class="scroll"><table class="table">
+  <thead><tr><th>Constitution</th><th>One-time fee</th><th>Yearly</th></tr></thead>
+  <tbody><tr><td>1977</td><td>₹10 admission fee</td><td>₹5</td></tr><tr><td>1989</td><td>₹300 admission fee and one-time subscription</td><td>Not listed</td></tr><tr><td>2027 (draft)</td><td>₹2,000 membership fee</td><td>₹5,000</td></tr></tbody>
+</table></div><p class="btnrow"><a class="btn line" href={u('constitution-changes/')}><T en="See everything the 2027 draft would change →" hi="2027 के प्रारूप में सभी प्रमुख परिवर्तन देखें →" /></a></p></div></section>
+</Layout>

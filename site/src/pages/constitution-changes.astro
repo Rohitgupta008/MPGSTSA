@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import { u } from '../data/site';
+/** section, topic (en, hi), 1989, proposed 2027 */
+const rows: string[][] = [
+  ["1", "Name", "नाम", "The M. P. Sales Tax Gazetted Officers’ Association", "The Madhya Pradesh GST and State Taxation Service Association (MPGSTSA)"],
+  ["2, 4", "Who can be a member", "सदस्यता पात्रता", "Gazetted officers not below the rank of Sales Tax Officer", "Eligible gazetted officers not below the rank of Assistant Commissioner"],
+  ["2", "Association year", "संघ का वर्ष", "1 August to 31 July", "1 January to 31 December"],
+  ["7", "Fees", "शुल्क", "₹300 admission fee and one-time subscription", "₹2,000 membership fee and ₹5,000 every year"],
+  ["12", "Annual general meeting", "वार्षिक आमसभा", "September", "January, or within three months after; always in person"],
+  ["13", "Quorum, General Assembly", "गणपूर्ति, आमसभा", "10% of members or 15, whichever is less", "10% of members or 50, whichever is higher"],
+  ["13", "Quorum, Executive Council", "गणपूर्ति, कार्यकारिणी", "5 members", "25% of members or 10, whichever is higher"],
+  ["14", "Executive Council", "कार्यकारिणी", "17 positions, one-year term", "25 positions, three-year term"],
+  ["14", "President and General Secretary", "अध्यक्ष एवं महासचिव", "No limit on terms", "No more than two terms in the same office"],
+  ["14-A", "Cadre Council", "कैडर काउंसिल", "Sub-Committee of 9 Sales Tax Officers", "11 members, not higher than Assistant Commissioner"],
+  ["14-B", "Guardian Council", "गार्जियन काउंसिल", "None", "New: 11 members, Joint Commissioner and above; advisory only"],
+  ["10, 23", "Divisional and Headquarters Councils", "संभागीय एवं मुख्यालय काउंसिल", "Local President and Secretary in each division", "Chairman, Secretary and three members in each division and at headquarters"],
+  ["5-A, 5-B", "Suspension and removal of office bearers", "पदाधिकारियों का निलंबन एवं पदमुक्ति", "None", "New: enquiry by a Regulatory Committee, then a vote"],
+  ["18, 19", "Spending before formal sanction", "पूर्व स्वीकृति बिना व्यय सीमा", "Up to ₹200, authorised by the President; ₹100 a month by the General Secretary", "Up to ₹10,000, authorised by the President"],
+  ["23-A", "Relief to family on a member’s death in service", "सेवाकाल में मृत्यु पर परिवार को सहायता", "₹20,000, with a refundable ₹500 deposit", "₹50,000 ex gratia, no separate deposit"],
+  ["23-B", "Group insurance", "समूह बीमा", "None", "New: may be arranged, subject to approval and policy terms"],
+  ["24", "Changing the constitution", "संविधान संशोधन", "Three-fifths of members present and voting", "Three-fifths of members present and voting, and a majority of all members on the roll"],
+];
+---
+<Layout title="What the 2027 draft would change" section="knowledge/">
+<PageHead title={['What the 2027 draft would change', '2027 के प्रारूप में प्रस्तावित परिवर्तन']} intro={['The main differences between the constitution of 1989 and the draft of 25 December 2026.', '1989 के संविधान एवं 25 दिसंबर 2026 के प्रारूप के बीच प्रमुख अंतर।']} trail={[['knowledge/', ['Knowledge Centre', 'ज्ञान केंद्र']], ['constitution/', ['Constitution', 'संविधान']]]} />
+<section class="band-white"><div class="wrap">
+  <T as="p" class="notice" en="The 2027 text is a draft for the Special AGM proposed for 16 January 2027. It is not in force until adopted. This is a summary; the full text prevails." hi="2027 का पाठ 16 जनवरी 2027 हेतु प्रस्तावित विशेष आमसभा के लिए प्रारूप है। अंगीकृत होने तक यह प्रभावी नहीं है। यह सारांश है; मूल पाठ ही मान्य होगा।" />
+  <div class="scroll"><table class="table changes"><thead><tr><th><T en="Section" hi="धारा" /></th><th><T en="Subject" hi="विषय" /></th><th>1989</th><th><T en="2027 (draft)" hi="2027 (प्रारूप)" /></th></tr></thead>
+  <tbody>{rows.map((r) => <tr><td>{r[0]}</td><td><T as="b" en={r[1]} hi={r[2]} /></td><td data-y="1989">{r[3]}</td><td data-y="2027 (draft)">{r[4]}</td></tr>)}</tbody></table></div>
+  <p class="btnrow"><a class="btn line" href={u('docs/constitution-2027-draft.pdf')} target="_blank"><T en="Read the 2027 draft (PDF)" hi="2027 का प्रारूप पढ़ें (PDF)" /></a><a class="btn line" href={u('docs/constitution-1989.pdf')} target="_blank"><T en="Read the 1989 constitution (PDF)" hi="1989 का संविधान पढ़ें (PDF)" /></a></p>
+</div></section>
+</Layout>

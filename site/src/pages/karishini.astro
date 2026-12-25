@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import { u } from '../data/site';
+const compare = [
+  [['Main question', 'मूल प्रश्न'], ['What is the final purpose of tax administration?', 'कर-प्रशासन का अंतिम उद्देश्य क्या है?'], ['How is excellent tax administration done?', 'उत्कृष्ट कर-प्रशासन कैसे किया जाए?']],
+  [['Main idea', 'मुख्य भाव'], ['Nourishment, productivity, public prosperity', 'पुष्टि, उत्पादकता, लोकसमृद्धि'], ['Knowledge, analysis, judgement, fair decisions', 'ज्ञान, विश्लेषण, विवेक, न्यायपूर्ण निर्णय']],
+  [['Role', 'संस्थागत भूमिका'], ['The goal', 'साध्य'], ['The means', 'साधन']],
+];
+const topics = [
+  ['Analysis of important court decisions', 'महत्वपूर्ण न्यायालयीन निर्णयों का विश्लेषण'],
+  ['GST law, rules, notifications and circulars', 'GST कानून, नियम, अधिसूचनाएँ और परिपत्र'],
+  ['Best practices in audit and adjudication', 'Audit एवं adjudication best practices'],
+  ['ITC, compliance and risk analytics', 'ITC, compliance और risk analytics'],
+  ['Data-driven case studies', 'Data-driven case studies'],
+  ['Technical and administrative innovation', 'तकनीकी एवं प्रशासनिक नवाचार'],
+  ['Research articles by officers', 'अधिकारियों के शोधपरक आलेख एवं institutional learning'],
+];
+const pillars = [
+  [['Knowledge', 'ज्ञान'], ['Accurate, verified and current legal and administrative information', 'सटीक, प्रमाणित और अद्यतन विधिक/प्रशासनिक जानकारी']],
+  [['Wisdom', 'प्रज्ञा'], ['Thoughtful analysis of facts, data and law', 'तथ्य, डेटा और विधि का विवेकपूर्ण विश्लेषण']],
+  [['Innovation', 'नवाचार'], ['Technology, analytics and new administrative practices', 'तकनीक, analytics और नई administrative practices']],
+  [['Public prosperity', 'लोकसमृद्धि'], ['A constant reminder of the wider social purpose of tax administration', 'कर-प्रशासन के व्यापक सामाजिक एवं विकासात्मक उद्देश्य का सतत स्मरण']],
+];
+---
+<Layout title="Karishini: concept paper" section="knowledge/">
+<PageHead title={['Karishini: concept paper', 'करीषिणी: अवधारणा-पत्र']} intro={['A proposal to renew the departmental magazine “Karishini” for the GST era.', 'विभागीय पत्रिका “करीषिणी” की GST-युगीन पुनर्स्थापना एवं “करप्रज्ञा” की अवधारणा।']} trail={[['knowledge/', ['Knowledge Centre', 'ज्ञान केंद्र']]]} />
+<section class="band-white"><div class="wrap">
+  <T as="p" class="notice" en="This is a proposal for the department’s consideration. It has not been approved or adopted." hi="यह विभाग के विचारार्थ प्रस्ताव है। यह अभी स्वीकृत या अंगीकृत नहीं है।" />
+  <div class="split">
+    <div class="prose">
+      <T as="h2" en="What is proposed" hi="प्रस्ताव" />
+      <T as="p" en="Keep the established name “Karishini” and give it a meaning suited to GST administration, instead of changing the name." hi="स्थापित नाम “करीषिणी” को बनाए रखते हुए उसकी GST-युगीन अर्थपूर्ण पुनर्स्थापना की जाए, न कि नाम परिवर्तन।" />
+      <T as="p" en="If a completely new identity is wanted, the second choice is “Karpragya”. It can also be a permanent professional section inside Karishini." hi="यदि पूर्णतः नई पहचान अपेक्षित हो तो द्वितीय वरीयता “करप्रज्ञा” है। इसे “करीषिणी” के भीतर स्थायी व्यावसायिक खंड के रूप में भी स्थापित किया जा सकता है।" />
+      <T as="h2" en="Where the name comes from" hi="नाम का आधार" />
+      <T as="p" en="“Karishini” appears in the Shri Sukta. Its root, “karish”, is linked with manure, and so with fertile soil, production and lasting prosperity." hi="“करीषिणी” का प्रयोग श्रीसूक्त में मिलता है। इसका शब्दाधार “करीष” है, जो गोमय/खाद, और इस प्रकार भूमि की उर्वरता, उत्पादन एवं समृद्धि से जुड़ता है।" />
+      <T as="p" en="“Karpragya” joins “kar” (tax) and “pragya” (wisdom): using law, facts, technology and data with good judgement." hi="“करप्रज्ञा” = कर + प्रज्ञा: विधि, तथ्य, तकनीक, डेटा, विश्लेषण और विवेक का समन्वय।" />
+    </div>
+    <div class="tile masthead" lang="hi"><strong>करीषिणी</strong><b>करप्रज्ञा से लोकसमृद्धि की ओर</b><span>मध्यप्रदेश GST प्रशासन की ज्ञान, विधि, नवाचार एवं संवाद पत्रिका</span><small>ज्ञान → प्रज्ञा → न्यायपूर्ण अनुपालन → सुदृढ़ राजस्व → विकास → लोकसमृद्धि</small></div>
+  </div>
+  <p class="btnrow"><a class="btn line" href={u('docs/karishini-concept-paper.pdf')} target="_blank"><T en="Read the full paper (PDF, Hindi)" hi="पूरा अवधारणा-पत्र पढ़ें (PDF)" /></a><a class="btn line" href={u('docs/karishini-concept-paper.pdf')} download><T en="Download" hi="डाउनलोड" /></a></p>
+</div></section>
+<section class="band-pale"><div class="wrap">
+  <T as="h2" class="h2" en="Four pillars of the magazine" hi="प्रस्तावित सम्पादकीय दर्शन" />
+  <div class="tiles grid4">{pillars.map(([a, b]) => <div class="tile"><T as="h3" en={a[0]} hi={a[1]} /><T as="p" en={b[0]} hi={b[1]} /></div>)}</div>
+</div></section>
+<section class="band-white"><div class="wrap split">
+  <div><T as="h2" class="h2" en="How the two names fit together" hi="दोनों नामों की परस्पर पूरकता" /><div class="scroll"><table class="table"><thead><tr><th></th><th><T en="Karishini" hi="करीषिणी" /></th><th><T en="Karpragya" hi="करप्रज्ञा" /></th></tr></thead><tbody>{compare.map((r) => <tr><td><T as="b" en={r[0][0]} hi={r[0][1]} /></td><td><T en={r[1][0]} hi={r[1][1]} /></td><td><T en={r[2][0]} hi={r[2][1]} /></td></tr>)}</tbody></table></div></div>
+  <div class="prose"><T as="h2" en="What the Karpragya section would cover" hi="“करप्रज्ञा” खंड के प्रस्तावित विषय" /><ul>{topics.map((t) => <li><T en={t[0]} hi={t[1]} /></li>)}</ul></div>
+</div></section>
+</Layout>

@@ -1,0 +1,12 @@
+---
+import { social } from '../data/site';
+/** icons only by default; `full` also shows the name and handle */
+const { full = false } = Astro.props;
+---
+<div class={full ? 'social full' : 'social'}>{social.map((s) => <a href={s.url} target="_blank" rel="noopener" aria-label={`MPGSTSA on ${s.name}`}>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    {s.id === 'whatsapp' && <><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z" /><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l.8-1.8-2.1-1-.9 1a5 5 0 0 1-2.500-2.500l1-.9-1-2.100z" /></>}
+    {s.id === 'instagram' && <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17.300 6.700h.01" /></>}
+    {s.id === 'facebook' && <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />}
+    {s.id === 'youtube' && <><rect x="2" y="5" width="20" height="14" rx="4" /><path d="M10 9l5 3-5 3z" /></>}
+  </svg>{full && <span><b>{s.name}</b>{s.handle}</span>}</a>)}</div>

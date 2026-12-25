@@ -1,0 +1,11 @@
+---
+import T from './T.astro';
+import { u } from '../data/site';
+import type { Pair } from '../data/people';
+const { title, intro, trail = [] } = Astro.props as { title: Pair; intro?: Pair; trail?: [string, Pair][] };
+---
+<div class="phead"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={u('')}><T en="Home" hi="मुखपृष्ठ" /></a>{trail.map(([p, l]) => <a href={u(p)}><T en={l[0]} hi={l[1]} /></a>)}</nav>
+  <T as="h1" en={title[0]} hi={title[1]} />
+  {intro && <T as="p" en={intro[0]} hi={intro[1]} />}
+</div></div>

@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import { soon, u } from '../data/site';
+export function getStaticPaths() { return soon.map((s) => ({ params: { soon: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+---
+<Layout title={s.title[0]}>
+<PageHead title={s.title} />
+<section class="band-white"><div class="wrap prose">
+  <T class="tag" en={s.login ? 'Members only · Coming soon' : 'Coming soon'} hi={s.login ? 'केवल सदस्य · शीघ्र उपलब्ध' : 'शीघ्र उपलब्ध'} />
+  <T as="p" en={s.text[0]} hi={s.text[1]} />
+  {s.anchors?.map(([id, t]) => <div id={id}><T as="h2" en={t[0]} hi={t[1]} /><T as="p" en="[Placeholder] To be added." hi="[Placeholder] जोड़ा जाना है।" /></div>)}
+  <p class="btnrow"><a class="btn line" href={u('')}><T en="← Home" hi="← मुखपृष्ठ" /></a>{s.login && <a class="btn line" href={u('join/')}><T en="Join the association" hi="संघ से जुड़ें" /></a>}</p>
+</div></section>
+</Layout>

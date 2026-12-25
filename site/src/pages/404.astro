@@ -1,0 +1,7 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import { u } from '../data/site';
+---
+<Layout title="Page not found"><PageHead title={['Page not found', 'पृष्ठ नहीं मिला']} /><section class="band-white"><div class="wrap prose"><T as="p" en="This page does not exist. Use the menu above, or go back to the home page." hi="यह पृष्ठ उपलब्ध नहीं है। ऊपर मेनू का उपयोग करें या मुखपृष्ठ पर जाएँ।" /><p class="btnrow"><a class="btn line" href={u('')}><T en="← Home" hi="← मुखपृष्ठ" /></a></p></div></section></Layout>

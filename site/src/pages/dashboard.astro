@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import members from '../data/members.json';
+import { issues, stages } from '../data/issues';
+import { u } from '../data/site';
+const posts = [['AdC', 'Additional Commissioner', 'अपर आयुक्त'], ['DC', 'Deputy Commissioner', 'उपायुक्त'], ['AC', 'Assistant Commissioner', 'सहायक आयुक्त'], ['CTO', 'Commercial Tax Officer', 'वाणिज्यिक कर अधिकारी']];
+---
+<Layout title="Performance Dashboard">
+<PageHead title={['Performance Dashboard', 'संघ प्रदर्शन डैशबोर्ड']} />
+<section class="stats"><div class="wrap grid">
+  <div class="stat"><b>{members.length}</b><T en="Members" hi="सदस्य" /></div>
+  <div class="stat"><b>4</b><T en="Memoranda submitted (Oct–Dec 2026)" hi="ज्ञापन प्रस्तुत (अक्टूबर–दिसंबर 2026)" /></div>
+  <div class="stat"><b>00</b><T en="[Placeholder] Meetings held (2026)" hi="[Placeholder] बैठकें (2026)" /></div>
+  <div class="stat"><b>00</b><T en="[Placeholder] Grievances resolved" hi="[Placeholder] शिकायतों का निराकरण" /></div>
+</div></section>
+<section class="band-white"><div class="wrap pair">
+  <div><T as="h2" class="h2" en="Issues by status" hi="स्थिति अनुसार मुद्दे" /><table class="table"><thead><tr><th><T en="Status" hi="स्थिति" /></th><th class="num"><T en="Issues" hi="मुद्दे" /></th></tr></thead><tbody>{stages.map((s, i) => <tr><td><T class={`chip ${s.cls}`} en={s.label[0]} hi={s.label[1]} /></td><td class="num">{issues.filter((x) => x.stage === i).length}</td></tr>)}</tbody></table><p class="btnrow"><a class="btn line" href={u('issues/')}><T en="See all issues →" hi="सभी मुद्दे देखें →" /></a></p></div>
+  <div><T as="h2" class="h2" en="Members by designation" hi="पदनाम अनुसार सदस्य" /><table class="table"><thead><tr><th><T en="Designation" hi="पदनाम" /></th><th class="num"><T en="Members" hi="सदस्य" /></th></tr></thead><tbody>{posts.map(([k, e, h]) => <tr><td><T en={e} hi={h} /></td><td class="num">{members.filter((m) => m.post === k).length}</td></tr>)}<tr><td><b>Total</b></td><td class="num"><b>{members.length}</b></td></tr></tbody></table><p class="btnrow"><a class="btn line" href={u('directory/')}><T en="Open directory →" hi="सदस्य सूची देखें →" /></a></p></div>
+</div></section>
+</Layout>

@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import T from '../../components/T.astro';
+import { issues, stages, timeline } from '../../data/issues';
+import { u } from '../../data/site';
+export function getStaticPaths() {
+  return issues.map((issue, i) => ({ params: { slug: issue.slug }, props: { issue, prev: issues[i - 1], next: issues[i + 1] } }));
+}
+const { issue, prev, next } = Astro.props;
+---
+<Layout title={issue.title[0]} section="issues/">
+<PageHead title={issue.title} trail={[['issues/', ['Key Issues', 'प्रमुख मुद्दे']]]} />
+<section class="band-white"><div class="wrap">
+  {issue.stage > 0 ? <ol class="stage">{stages.slice(1).map((s, i) => <li class:list={{ done: i < issue.stage, now: i === issue.stage - 1 }} aria-current={i === issue.stage - 1 ? 'step' : undefined}><T en={s.label[0]} hi={s.label[1]} /></li>)}</ol>
+    : <T as="p" class="notice" en="[Placeholder] The details and status of this issue will be added once supplied by the association." hi="[Placeholder] संघ से जानकारी मिलने पर इस मुद्दे का विवरण एवं स्थिति जोड़ी जाएगी।" />}
+  <div class="split"><div class="prose">
+    {issue.en && <><T as="h2" en="What the association is asking for" hi="संघ का अनुरोध" />{issue.en.map((t, i) => <T as="p" en={t} hi={issue.hi![i] ?? ''} />)}</>}
+    {issue.points && <ul>{issue.points.map((p) => <li><T en={p[0]} hi={p[1]} /></li>)}</ul>}
+    {issue.moving && <T as="p" class="notice" en="The association’s letter notes that action on this subject is understood to be already under way at headquarters level, and asks that it be forwarded for the Government’s approval." hi="संघ के पत्र के अनुसार इस विषय में मुख्यालय स्तर पर कार्यवाही पूर्व से प्रचलित होने की सूचना है, तथा शासन के अनुमोदन हेतु अग्रेषित किए जाने का अनुरोध है।" />}
+  </div>
+    {issue.stage > 0 && <div class="prose"><T as="h2" en="Timeline" hi="समय-रेखा" /><ol class="steps">{timeline.map((s) => <li><T as="b" en={s.date[0]} hi={s.date[1]} /><T en={s.text[0]} hi={s.text[1]} /></li>)}</ol></div>}
+  </div>
+    <p class="btnrow">{prev && <a class="btn line" href={u(`issues/${prev.slug}/`)}><T en="← Previous issue" hi="← पिछला मुद्दा" /></a>}<a class="btn line" href={u('issues/')}><T en="All issues" hi="सभी मुद्दे" /></a>{next && <a class="btn line" href={u(`issues/${next.slug}/`)}><T en="Next issue →" hi="अगला मुद्दा →" /></a>}</p>
+</div></section>
+</Layout>

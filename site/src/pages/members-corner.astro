@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import members from '../data/members.json';
+import { u } from '../data/site';
+const wait: [string, string] = ['[Placeholder] Documents will be added once supplied.', '[Placeholder] दस्तावेज़ प्राप्त होने पर जोड़े जाएँगे।'];
+---
+<Layout title="Members' Corner" section="members-corner/">
+<PageHead title={["Members' Corner", 'सदस्य कोना']} intro={['Service information and documents for officers.', 'अधिकारियों हेतु सेवा संबंधी जानकारी एवं दस्तावेज़।']} />
+<section class="band-pale"><div class="wrap tiles">
+  <div class="tile"><T as="h2" en="Member Directory" hi="सदस्य सूची" /><T as="p" en={`${members.length} members with designation and posting.`} hi={`${members.length} सदस्य, पदनाम एवं पदस्थापना सहित।`} /><p><a class="more" href={u('directory/')}><T en="Open directory →" hi="सूची देखें →" /></a></p></div>
+  <div class="tile" id="time-scale-pay"><T as="h2" en="Time-scale Pay" hi="समयमान वेतनमान" /><T as="p" en="Present intervals: 8-16-24-30 years. The association has asked for 5-10-15-30 years." hi="वर्तमान अंतराल: 8-16-24-30 वर्ष। संघ का अनुरोध: 5-10-15-30 वर्ष।" /><p><a class="more" href={u('issues/time-scale-pay/')}><T en="Read the issue →" hi="मुद्दा पढ़ें →" /></a></p></div>
+  <div class="tile" id="cadre"><T as="h2" en="Cadre Information" hi="कैडर संबंधी जानकारी" /><T as="p" en="Cadre expansion, 5-tier pay scale and restructuring as per HPC-2022." hi="संवर्ग विस्तार, 5-स्तरीय वेतनमान एवं HPC-2022 के अनुरूप पुनर्गठन।" /><p><a class="more" href={u('issues/cadre-expansion/')}><T en="Cadre expansion →" hi="संवर्ग विस्तार →" /></a> &nbsp; <a class="more" href={u('issues/cadre-restructuring/')}><T en="Restructuring →" hi="पुनर्गठन →" /></a></p></div>
+  <div class="tile" id="pay-scales"><T as="h2" en="Pay Scales" hi="वेतनमान" /><T as="p" en={wait[0]} hi={wait[1]} /></div>
+  <div class="tile" id="leave-rules"><T as="h2" en="Leave Rules" hi="अवकाश नियम" /><T as="p" en={wait[0]} hi={wait[1]} /></div>
+  <div class="tile" id="orders"><T as="h2" en="Government Orders & Circulars" hi="शासकीय आदेश एवं परिपत्र" /><T as="p" en={wait[0]} hi={wait[1]} /><p><a class="more" href="https://finance.mp.gov.in/" target="_blank" rel="noopener">MP Finance Dept ↗</a> &nbsp; <a class="more" href="https://gad.mp.gov.in/" target="_blank" rel="noopener">MP GAD ↗</a></p></div>
+</div></section>
+</Layout>

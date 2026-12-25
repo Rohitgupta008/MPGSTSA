@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+---
+<Layout title="Disclaimer">
+<PageHead title={['Disclaimer', 'अस्वीकरण']} />
+<section class="band-white"><div class="wrap prose">
+  <T class="tag" en="Draft · awaiting Executive Council approval" hi="प्रारूप · कार्यकारिणी के अनुमोदन हेतु" />
+  <T as="p" en="This website is operated by the association for organisational and professional communication. It is not the official website of the Government of Madhya Pradesh, the Commercial Tax Department or any statutory tax authority." hi="यह वेबसाइट संघ द्वारा संगठनात्मक एवं व्यावसायिक संवाद हेतु संचालित है। यह मध्यप्रदेश शासन, वाणिज्यिक कर विभाग या किसी वैधानिक कर प्राधिकरण की आधिकारिक वेबसाइट नहीं है।" />
+  <T as="p" en="Views and educational materials published here do not replace applicable law, government notifications or official departmental instructions." hi="यहाँ प्रकाशित विचार एवं शैक्षणिक सामग्री लागू विधि, शासकीय अधिसूचनाओं या विभागीय निर्देशों का स्थान नहीं लेती।" />
+</div></section>
+</Layout>

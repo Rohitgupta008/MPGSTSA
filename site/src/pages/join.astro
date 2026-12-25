@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import { fees, u } from '../data/site';
+---
+<Layout title="Join the Association">
+<PageHead title={['Join the Association', 'संघ से जुड़ें']} intro={['Open to all State GST / State Tax gazetted officers of Madhya Pradesh.', 'मध्यप्रदेश के सभी राज्य जीएसटी / राज्य कर राजपत्रित अधिकारियों हेतु।']} />
+<section class="band-pale"><div class="wrap pair">
+  <div class="tile"><T as="h2" en="Membership fee" hi="सदस्यता शुल्क" /><div class="pay">{fees.membership[0]}</div><T as="p" en="One-time, on joining" hi="एक बार, सदस्यता के समय" /></div>
+  <div class="tile"><T as="h2" en="Annual subscription" hi="वार्षिक अंशदान" /><div class="pay">{fees.annual[0]}</div><T as="p" en="Every year" hi="प्रतिवर्ष" /></div>
+</div></section>
+<section class="band-white"><div class="wrap prose">
+  <T as="h2" en="Who can join" hi="कौन जुड़ सकता है" />
+  <T as="p" en="All eligible gazetted officers of the GST and State Taxation Service of Madhya Pradesh, including the Administrative Officer, the Technical Officer and those on deputation elsewhere." hi="मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा के सभी पात्र राजपत्रित अधिकारी, प्रशासकीय अधिकारी, तकनीकी अधिकारी तथा अन्यत्र प्रतिनियुक्ति पर कार्यरत अधिकारी सहित।" />
+  <T as="p" en="Fees paid are not refundable, except an amount paid wrongly, by mistake or in excess." hi="जमा शुल्क वापसी योग्य नहीं है, सिवाय त्रुटिवश या अधिक जमा राशि के।" />
+  <T as="h2" en="How to join" hi="कैसे जुड़ें" />
+  <T as="p" en="[Placeholder] The online application form and payment details will be added in the next step." hi="[Placeholder] ऑनलाइन आवेदन एवं भुगतान विवरण अगले चरण में जोड़े जाएँगे।" />
+  <p class="btnrow"><a class="btn line" href={u('contact/')}><T en="Contact the association" hi="संघ से संपर्क करें" /></a><a class="btn line" href={u('constitution/')}><T en="Read the constitution" hi="संविधान पढ़ें" /></a></p>
+</div></section>
+</Layout>

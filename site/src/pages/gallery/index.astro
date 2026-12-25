@@ -1,0 +1,9 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import Albums from '../../components/Albums.astro';
+---
+<Layout title="Photo Gallery" section="activities/">
+<PageHead title={['Photo Gallery', 'फ़ोटो गैलरी']} intro={['Select an album to see all its photos.', 'सभी फ़ोटो देखने हेतु एल्बम चुनें।']} trail={[['activities/', ['Activities', 'गतिविधियाँ']]]} />
+<section class="band-pale"><div class="wrap"><Albums /></div></section>
+</Layout>

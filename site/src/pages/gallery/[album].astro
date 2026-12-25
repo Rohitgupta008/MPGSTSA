@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import { albums, u } from '../../data/site';
+export function getStaticPaths() { return albums.map((a) => ({ params: { album: a.slug }, props: { a } })); }
+const { a } = Astro.props;
+// photos named in `first` lead the album; the rest follow in number order
+const nums = Array.from({ length: a.count }, (_, i) => i + 1);
+const order = [...(a.first ?? []), ...nums.filter((n) => !a.first?.includes(n))];
+const list = order.map((n) => u(`img/albums/${a.slug}/${String(n).padStart(3, '0')}`));
+---
+<Layout title={a.title[0]} section="activities/">
+<PageHead title={a.title} intro={a.info} trail={[['activities/', ['Activities', 'गतिविधियाँ']], ['gallery/', ['Photo Gallery', 'फ़ोटो गैलरी']]]} />
+<section class="band-white"><div class="wrap"><div class="album">{list.map((s, i) => <button type="button" data-full={`${s}.webp`} aria-label={`Open photo ${i + 1} of ${a.count}`}><img src={`${s}-t.webp`} width="480" height="360" loading="lazy" alt="" /></button>)}</div></div></section>
+<dialog class="box" id="box" aria-label="Photo viewer"><div class="bar2"><span id="pos"></span><button type="button" id="prev" aria-label="Previous photo">←</button><button type="button" id="next" aria-label="Next photo">→</button><button type="button" id="shut">Close</button></div><img id="big" alt="" /></dialog>
+</Layout>
+<script is:inline>
+{
+  const all = [...document.querySelectorAll('[data-full]')], box = document.getElementById('box'), big = document.getElementById('big');
+  let at = 0;
+  const show = i => { at = (i + all.length) % all.length; big.src = all[at].dataset.full; big.alt = all[at].getAttribute('aria-label').replace('Open p', 'P'); document.getElementById('pos').textContent = (at + 1) + ' / ' + all.length; };
+  all.forEach((b, i) => b.addEventListener('click', () => { show(i); box.showModal(); }));
+  document.getElementById('prev').onclick = () => show(at - 1);
+  document.getElementById('next').onclick = () => show(at + 1);
+  document.getElementById('shut').onclick = () => box.close();
+  box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  let x = null;
+  big.addEventListener('touchstart', e => { x = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  big.addEventListener('touchend', e => { if (x === null) return; const d = e.changedTouches[0].clientX - x; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); x = null; });
+  box.addEventListener('close', () => { all[at].focus(); });
+}
+</script>

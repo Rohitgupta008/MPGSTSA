@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import { u } from '../data/site';
+const bodies = [
+  ['General Assembly (GA)', 'The supreme collective body comprising all members of the Association.'],
+  ['Executive Council (EC)', 'The principal elected executive body responsible for the administration, representation and functioning of the Association.'],
+  ['Guardian Council (GC)', 'A council of senior officers intended to provide institutional wisdom, professional guidance and the benefit of administrative experience.'],
+  ['Cadre Council (CC)', 'A representative and supportive council addressing cadre-specific aspirations and concerns, with a forward-looking approach towards organisational inclusiveness.'],
+  ['Divisional Council (DC)', 'Decentralised representative bodies facilitating participation, coordination and welfare at the divisional level.'],
+  ['Headquarters Council (HC)', 'A representative body catering to the organisational requirements of members serving at the Departmental Headquarters.'],
+];
+---
+<Layout title="About Us" section="about/">
+<PageHead title={['About Us', 'हमारे बारे में']} intro={['Institutional legacy since 1971 · Reg. No. 2135 / 2366', '1971 से संस्थागत विरासत · पंजीयन क्र. 2135 / 2366']} />
+<section class="band-white"><div class="wrap split"><div class="prose">
+  <T as="h2" en="Our Identity and Historical Legacy" hi="हमारी पहचान एवं ऐतिहासिक विरासत" />
+  <p>The Madhya Pradesh GST and State Taxation Service Association (MPGSTSA) is a representative non-profit professional organization of eligible officers serving in the GST and State Taxation Service or Commercial Tax and State Tax Department of Madhya Pradesh.</p>
+  <p>The Association traces its institutional legacy to the Madhya Pradesh Sales Tax Gazetted Officers Association (MPSTGOA), registered on 14 September 1971. With more than five decades of institutional heritage, the Association embodies the collective aspirations, professional commitments and shared responsibilities of successive generations of officers of the State Taxation Service.</p>
+  <p>From the era of Sales Tax through Commercial Tax and Value Added Tax to the contemporary regime of Goods and Services Tax, the Association has evolved alongside the changing landscape of taxation and public revenue or tax administration.</p>
+  <p>Its constitutional journey, reflected in the <a class="more" href={u('constitution/')}>Constitutions</a> of 1971, 1977 and 1989 and the constitutional restructuring initiated in 2026, represents a continuing endeavour to preserve institutional values while adapting to emerging administrative, professional and organisational requirements.</p>
+</div>
+  <figure class="side-pic"><img src={u('img/albums/agm-2026/084.webp')} width="1400" height="933" alt="Group photo at the AGM 2026" /><T as="figcaption" en="Group photo, AGM 2026, Indore" hi="समूह चित्र, AGM 2026, इंदौर" /></figure>
+</div></section>
+<section class="band-pale"><div class="wrap pair">
+  <div class="tile"><T as="h2" en="Our Vision" hi="हमारी दृष्टि (Vision)" />
+    <p>To evolve as a progressive, inclusive, professionally vibrant and institutionally responsible Association, committed to the highest standards of public service, constitutional governance, professional integrity and collective welfare.</p>
+    <p>The Association aspires to contribute constructively to the evolution of an efficient, transparent, equitable, technology-enabled and citizen-centric State taxation administration.</p></div>
+  <div class="tile"><T as="h2" en="Our Mission" hi="हमारा ध्येय (Mission)" />
+    <p>Our mission is to harmonise the legitimate professional aspirations of our members with the larger institutional objectives of the department and the public interest.</p>
+    <p>Through constructive dialogue, collective deliberation, research, knowledge sharing and responsible representation, the Association endeavours to contribute towards administrative reforms, capacity building, improvement in service conditions and institutional excellence.</p>
+    <p>We believe that the professional advancement and well-being of officers are integral to the advancement of the institution they serve.</p></div>
+</div></section>
+<section class="band-white"><div class="wrap prose full">
+  <T as="h2" en="Our Aims and Objectives" hi="हमारे लक्ष्य एवं उद्देश्य" />
+  <p>As enshrined in Section 3 of the Constitution:</p>
+  <ul>
+    <li>To inspire and promote devotion to the ideals of efficient public administration, especially tax administration, in the cause of the country.</li>
+    <li>To safeguard the legitimate and constitutional interests of its members and strive for improvement in their conditions of service and professional prospects.</li>
+    <li>To function as a representative and responsible body on behalf of its members through various activities including cultural and sports meets.</li>
+    <li>To foster a spirit of unity and mutual help amongst its members.</li>
+    <li>To undertake benevolent and welfare activities for ailing or disabled members and extend appropriate assistance to the dependants of deceased members.</li>
+  </ul>
+  <p>These objectives collectively define the Association’s commitment towards its members, the department, society and the nation.</p>
+</div></section>
+<section><div class="wrap">
+  <T as="h2" class="h2" en="Our Organisational Framework" hi="हमारी संगठनात्मक संरचना" />
+  <p style="max-width:78ch">The constitutional restructuring undertaken in 2026 envisages the following framework. <a class="more" href={u('structure/')}>See the full proposed structure →</a></p>
+  <div class="tiles">{bodies.map(([t, d]) => <div class="tile"><h3>{t}</h3><p>{d}</p></div>)}</div>
+</div></section>
+<section class="band-white"><div class="wrap split"><div class="prose">
+  <T as="h2" en="Beyond Service Interests" hi="सेवा हितों से आगे" />
+  <p>MPGSTSA recognises that an Association is not merely an instrument for the protection of service interests. It is also a platform for intellectual enrichment, professional development, social solidarity, cultural expression and collective well-being. The Association endeavours to promote:</p>
+  <ul>
+    <li>Professional education, research and knowledge sharing.</li>
+    <li>Constructive contributions towards taxation policies and administrative reforms.</li>
+    <li>Professional journals, seminars, workshops and intellectual deliberations.</li>
+    <li>Welfare and mutual assistance initiatives.</li>
+    <li>Cultural, literary, creative and sporting activities.</li>
+    <li>Inter-cadre and inter-generational cooperation.</li>
+    <li>A spirit of fraternity among officers, their families and the extended departmental family.</li>
+  </ul>
+  <p>Through initiatives such as the Annual State Taxation Service Meet (Annual STS Meet), the Association seeks to nurture a shared sense of belonging extending beyond individual designations, cadres and places of posting.</p>
+</div><div class="prose">
+  <T as="h2" en="Our Digital Vision" hi="हमारी डिजिटल दृष्टि" />
+  <p>The official digital platform of MPGSTSA is envisioned as a permanent institutional repository of its history, Constitution, organisational framework, activities, achievements and collective intellectual contributions.</p>
+  <p>It seeks to facilitate transparent communication, meaningful participation, knowledge dissemination, preservation of institutional memory and accessible member-oriented services.</p>
+  <p>The digital identity of the Association shall reflect institutional continuity, responsible communication and collective ownership, transcending individual office bearers and electoral tenures.</p>
+</div></div></section>
+<section class="band-pale"><div class="wrap pair">
+  <div class="tile"><T as="h2" en="Our Core Values" hi="हमारे मूल मूल्य" />
+    <p>Constitutionalism · Integrity · Professional Excellence · Unity · Mutual Assistance · Inclusiveness · Transparency · Accountability · Institutional Continuity</p>
+    <T as="h2" en="Our Collective Resolve" hi="हमारा सामूहिक संकल्प" />
+    <p>Rooted in a rich institutional legacy, guided by constitutional principles and inspired by a forward-looking vision, MPGSTSA remains committed to strengthening the professional fraternity of the State Taxation Service and contributing meaningfully towards the advancement of public administration.</p></div>
+  <div class="tile"><T as="h2" en="Our Philosophy: “I, You, We, For Us”" hi="हमारा दर्शन: “I, You, We, For Us”" />
+    <p>This philosophy embodies the journey from individual identity to collective consciousness.</p>
+    <dl class="facts"><dt>I</dt><dd>Individual responsibility</dd><dt>You</dt><dd>Mutual recognition and respect</dd><dt>We</dt><dd>Unity and collective strength</dd><dt>For Us</dt><dd>Our shared commitment to collective welfare and institutional advancement</dd></dl></div>
+</div></section>
+</Layout>

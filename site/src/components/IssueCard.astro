@@ -1,0 +1,13 @@
+---
+import T from './T.astro';
+import { stages, type Issue } from '../data/issues';
+import { u } from '../data/site';
+const { issue } = Astro.props as { issue: Issue };
+const st = stages[issue.stage];
+---
+<a class={`issue s${issue.stage}`} href={u(`issues/${issue.slug}/`)}>
+  <h3>{issue.title[0]}<small>{issue.title[1]}</small></h3>
+  <T en={st.label[0]} hi={st.label[1]} class={`chip ${st.cls}`} />
+  <div class="progress"><i style={`width:${issue.stage * 20}%`}></i></div>
+  {issue.stage ? <T as="div" class="upd" en="To the Chief Minister, 10 Dec 2026" hi="मुख्यमंत्री जी को, 10 दिसंबर 2026" /> : <T as="div" class="upd" en="[Placeholder] Details to be added" hi="[Placeholder] विवरण जोड़ा जाना है" />}
+</a>

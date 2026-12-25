@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import T from '../../components/T.astro';
+import { people, rolesOf, hasProfile } from '../../data/people';
+import { u } from '../../data/site';
+export function getStaticPaths() {
+  return Object.keys(people).filter(hasProfile).map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+const p = people[slug!];
+const roles = rolesOf(slug!);
+---
+<Layout title={p.name[0]} section="leadership/">
+<PageHead title={p.name} intro={[roles.map((r) => r[0]).join(' · '), roles.map((r) => r[1]).join(' · ')]} trail={[['leadership/', ['Leadership', 'नेतृत्व']]]} />
+<section class="band-white"><div class="wrap profile">
+  <img src={u(`img/people/${slug}.webp`)} width="320" height="320" alt={p.name[0]} />
+  <div class="prose">
+    <dl class="facts">
+      <dt><T en="Designation" hi="पदनाम" /></dt><dd><T en={p.post[0]} hi={p.post[1]} /></dd>
+      <dt><T en="Office" hi="कार्यालय" /></dt><dd>{p.office}</dd>
+      <dt><T en="Joined State Taxation Service" hi="राज्य कराधान सेवा में प्रवेश" /></dt><dd>{p.joined}</dd>
+      <dt><T en="Education" hi="शैक्षणिक योग्यता" /></dt><dd>{p.education}</dd>
+      {p.interests && <><dt><T en="Interests" hi="अभिरुचियाँ" /></dt><dd>{p.interests}</dd></>}
+    </dl>
+    {p.about && <><T as="h2" class="h2 gap" en="In their own words" hi="स्वयं के शब्दों में" />{p.about.map((x) => <p>{x}</p>)}</>}
+    {p.achievements && <><T as="h2" class="h2 gap" en="Achievements" hi="उपलब्धियाँ" /><ul>{p.achievements.map((x) => <li>{x}</li>)}</ul></>}
+    <p class="btnrow"><a class="btn line" href={u('leadership/')}><T en="← All leaders" hi="← सभी पदाधिकारी" /></a></p>
+  </div>
+</div></section>
+</Layout>

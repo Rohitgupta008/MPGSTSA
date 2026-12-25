@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import Social from '../components/Social.astro';
+import { u, contact } from '../data/site';
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Commercial Tax Headquarters, Moti Bangla Compound, MG Road, Indore 452007');
+---
+<Layout title="Contact" section="contact/">
+<PageHead title={['Contact', 'संपर्क']} />
+<section class="band-pale"><div class="wrap pair">
+  <div class="tile"><T as="h2" en="Address" hi="पता" /><T as="p" en="Commercial Tax Headquarters, Moti Bangla Compound,<br>Mahatma Gandhi (MG) Road, Indore – 452007" hi="वाणिज्यिक कर मुख्यालय, मोती बँगला कम्पाउण्ड,<br>महात्मा गांधी (MG) रोड, इन्दौर – 452007" /><p class="btnrow"><a class="btn line" href={map} target="_blank" rel="noopener"><T en="Open in Google Maps ↗" hi="Google Maps में देखें ↗" /></a></p></div>
+  <div class="tile"><T as="h2" en="Phone and email" hi="फ़ोन एवं ईमेल" />
+    <p class="reach"><a href={contact.tel}>☎ {contact.phone}</a><a href={`mailto:${contact.email}`}>✉ {contact.email}</a></p>
+    <p class="btnrow"><a class="btn line" href={contact.whatsapp} target="_blank" rel="noopener"><T en="Message on WhatsApp ↗" hi="WhatsApp पर संदेश भेजें ↗" /></a><a class="btn line" href={u('leadership/')}><T en="See office bearers" hi="पदाधिकारी देखें" /></a></p></div>
+</div></section>
+<section class="band-white" id="social"><div class="wrap"><T as="h2" class="h2" en="Official accounts" hi="आधिकारिक अकाउंट" /><Social full /></div></section>
+</Layout>

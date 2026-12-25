@@ -25,14 +25,14 @@ From the ICAI reference we take the structure: a clear audience-based menu, anno
 | 1 | Home: संघ का नाम, लोगो, विज़न, मिशन + **Join the Association** and **Member Login** buttons | Home page hero | Public |
 | 2 | About us: संगठन / संविधान | About Us | Public |
 | 3 | Leadership / Contact: office bearers | Leadership & Contact | Public |
-| 4 | Officers' Corner: वेतनमान, समयमान, अवकाश नियम, कैडर संबंधी जानकारी, वरिष्ठता सूची | Officers' Corner | Rules public; seniority lists **members only** (personal data) |
+| 4 | Officers' Corner: वेतनमान, समयमान, अवकाश नियम, कैडर संबंधी जानकारी, वरिष्ठता सूची | Members' Corner | Rules public; seniority lists **members only** (personal data) |
 | 5 | Knowledge Centre: all Acts, bye-laws, constitution | Knowledge Centre | Public |
 | 6 | Grievance & suggestion portal | Grievance Portal | **Members only** (login, tracked by ticket number) |
 | 7 | संघ activities, meetings, photos | Activities | Public. Minutes are members only |
 | 8 | Sangh performance dashboard | Performance Dashboard | Public summary |
 | 9 | "हमारे प्रमुख मुद्दे एवं संकल्प": status of Cadre Restructuring, Pay Scale Upgradation, Promotion, Housing, Infrastructure, Training, Deputation | Key Issues & Resolutions tracker (feeds the dashboard) | Public status; internal notes members only |
 
-> **Decided (19 Dec 2026):** all State GST / State Tax **gazetted officers** of MP are eligible to join. Membership fee: **₹800**. "karishni" in point 7 is set aside for now.
+> **Decided (19 Dec 2026):** all State GST / State Tax **gazetted officers** of MP are eligible to join. Membership fee: **₹2,000**, plus an annual subscription of **₹5,000** (updated 25 Dec 2026; was ₹800). "karishni" in point 7 is set aside for now.
 
 ## 3. Sitemap
 
@@ -46,7 +46,7 @@ Leadership & Contact (नेतृत्व एवं संपर्क)
   ├─ State Office Bearers
   ├─ Divisional / District Representatives
   └─ Contact Us (address, map, phone, email)
-Officers' Corner (अधिकारी कोना)
+Members' Corner (सदस्य कोना)
   ├─ Pay Scales (वेतनमान)
   ├─ Time-scale Pay (समयमान वेतनमान)
   ├─ Leave Rules (अवकाश नियम)
@@ -64,6 +64,9 @@ Activities (गतिविधियाँ)
   ├─ Meetings & Proceedings (कार्यवाही)   [minutes members only]
   ├─ Events
   └─ Photo / Video Gallery
+Souvenir (स्मारिका)
+  ├─ Latest Edition
+  └─ Past Editions
 Dashboard (प्रदर्शन डैशबोर्ड)
 Grievance & Suggestions (शिकायत एवं सुझाव)   [members only]
 Join the Association (सदस्यता) · Member Login (सदस्य लॉगिन)
@@ -76,7 +79,7 @@ Footer: Disclaimer, Privacy Policy, Sitemap, Useful Links, social media
 2. **Header**: logo, full name in Hindi and English, main menu.
 3. **Latest Updates ticker**: new orders, notices and meetings.
 4. **Hero**: association name, logo, **Vision** and **Mission**, with two large buttons: **Join the Association** and **Member Login** (members' point 1).
-5. **Quick-access tiles**: Officers' Corner · Knowledge Centre · Seniority List · Grievance Portal · Key Issues · Gallery · Office Bearers · Contact.
+5. **Quick-access tiles**: Members' Corner · Knowledge Centre · Seniority List · Grievance Portal · Key Issues · Gallery · Office Bearers · Contact.
 6. **Key Issues snapshot**: 6–7 issue cards with coloured status chips (e.g. Cadre Restructuring: *Proposal with Govt*).
 7. **Dashboard counters**: members, meetings held, memoranda submitted, grievances resolved.
 8. **President's message**: photo, excerpt, "Read more".
@@ -88,7 +91,7 @@ Footer: Disclaimer, Privacy Policy, Sitemap, Useful Links, social media
 ## 5. Key features, in detail
 
 ### 5.1 Join the Association
-- Eligibility: all State GST / State Tax gazetted officers. Fee: **₹800**.
+- Eligibility: all State GST / State Tax gazetted officers. Fee: **₹2,000** membership + **₹5,000** a year.
 - Online form: name, designation, posting, employee code, mobile, email, date of joining service.
 - The application goes to an admin queue. An office bearer approves it, and approval creates the member's login.
 - Fee payment (UPI/Razorpay) is optional, in phase 3. Until then, show the bank/UPI details and let applicants upload a receipt.
@@ -120,7 +123,7 @@ Built automatically from the data above, so nobody keeps a separate tally:
 - Meetings held, memoranda submitted, orders achieved (this year / all time)
 - Membership growth
 
-### 5.6 Officers' Corner & Knowledge Centre
+### 5.6 Members' Corner & Knowledge Centre
 - A document library with categories, search, and a Hindi/English title for each item. Each item has a date, issuing authority, order number and PDF.
 - "New" badge for the last 30 days. Most recent items appear on the home page.
 
@@ -130,7 +133,8 @@ The palette comes from the logo:
 
 | Role | Colour | Use |
 |---|---|---|
-| Primary | Navy blue `#1B2A8A` | Header, menu, headings |
+| Base | Logo light blue `#35D3FC` | Main screen background |
+| Primary | Deep blue `#075A7D` (darker `#05405B`) | Side panel, menu, headings |
 | Accent | Saffron `#F26A1B` | Buttons (Join / Login), ticker |
 | Gold | `#E8B23A` | Thin borders, icons (sparingly) |
 | Green | `#138808` | "Achieved / Resolved" status |
@@ -200,7 +204,7 @@ Git workflow: `main` is always live. Work happens on feature branches with pull 
 
 **Phase 1: Public site** (about 2–3 weeks)
 - Home (name, logo, vision, mission, Join/Login buttons), About, Leadership & Contact
-- Officers' Corner + Knowledge Centre document library (public items)
+- Members' Corner + Knowledge Centre document library (public items)
 - Key Issues & Resolutions pages (content managed in files at first)
 - Activities + Gallery
 - Hindi + English, and go live on the domain
@@ -221,8 +225,8 @@ Git workflow: `main` is always live. Work happens on feature branches with pull 
 
 1. Can the logo keep the State Emblem, or should we design an emblem-free version?
 2. What is the exact registered name, in Hindi and English, and the registration number?
-3. Is the ₹800 fee one-time or annual? Can retired officers join?
-4. ~~Eligibility and fee~~ (decided: gazetted officers, ₹800)
+3. ~~Is the fee one-time or annual?~~ (decided: ₹2,000 once + ₹5,000 a year). Can retired officers join?
+4. ~~Eligibility and fee~~ (decided: gazetted officers, ₹2,000 + ₹5,000 a year)
 5. Should seniority lists and meeting minutes be **members only** or public?
 6. Who will handle grievances, and what response time should we promise?
 7. Who will be the editors/admins who keep content current?

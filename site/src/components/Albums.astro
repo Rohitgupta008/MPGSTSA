@@ -1,0 +1,6 @@
+---
+import T from './T.astro';
+import { albums, u } from '../data/site';
+const n = (i: number) => String(i).padStart(3, '0');
+---
+<div class="covers">{albums.map((a) => <a class="cover" href={u(`gallery/${a.slug}/`)}><img src={u(`img/albums/${a.slug}/${n(a.cover)}-t.webp`)} width="480" height="360" loading="lazy" alt="" /><div><T as="b" en={a.title[0]} hi={a.title[1]} /><T as="small" en={a.info[0]} hi={a.info[1]} /><T as="small" en={`${a.count} photos`} hi={`${a.count} फ़ोटो`} /></div></a>)}</div>

@@ -1,0 +1,12 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHead from '../../components/PageHead.astro';
+import IssueCard from '../../components/IssueCard.astro';
+import T from '../../components/T.astro';
+import { issues, timeline } from '../../data/issues';
+---
+<Layout title="Key Issues" section="issues/">
+<PageHead title={['Our Key Issues & Resolutions', 'हमारे प्रमुख मुद्दे एवं संकल्प']} intro={['The 11 issues placed before the Government on completing ten years of the GST regime, and where each one stands.', 'GST व्यवस्था के 10 वर्ष पूर्ण होने पर शासन के समक्ष रखे गए 11 मुद्दे एवं उनकी स्थिति।']} />
+<section><div class="wrap"><div class="tiles grid4">{issues.map((x) => <IssueCard issue={x} />)}</div></div></section>
+<section class="band-white" id="timeline"><div class="wrap prose"><T as="h2" en="Timeline" hi="समय-रेखा" /><ol class="steps">{timeline.map((s) => <li><T as="b" en={s.date[0]} hi={s.date[1]} /><T en={s.text[0]} hi={s.text[1]} /></li>)}</ol></div></section>
+</Layout>

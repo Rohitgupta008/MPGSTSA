@@ -1,0 +1,7 @@
+---
+// Bilingual text: the language button swaps data-en and data-hi.
+interface Props { en: string; hi?: string; as?: any; [k: string]: any }
+const { en, hi = en, as: Tag = 'span', ...rest } = Astro.props;
+const esc = (s: string) => s.replace(/&(?!\w+;)/g, '&amp;').replace(/<(?!br>)/g, '&lt;');
+---
+<Tag data-en={esc(en)} data-hi={esc(hi)} {...rest} set:html={esc(en)} />

@@ -1,0 +1,19 @@
+---
+import T from './T.astro';
+import { people, hasProfile } from '../data/people';
+import { u } from '../data/site';
+const { seats } = Astro.props as { seats: [string, [string, string]][] };
+---
+<ul class="people">
+  {seats.map(([id, role]) => {
+    const p = people[id];
+    const Box: any = hasProfile(id) ? 'a' : 'div';
+    return (
+      <li><Box class="person" href={hasProfile(id) ? u(`leadership/${id}/`) : undefined}>
+        {p.photo ? <img class="pic" src={u(`img/people/${id}.webp`)} width="320" height="320" loading="lazy" alt="" />
+          : <span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg></span>}
+        <div><T class="role" en={role[0]} hi={role[1]} /><T as="b" en={p.name[0]} hi={p.name[1]} /><T as="small" en={p.post[0]} hi={p.post[1]} /></div>
+      </Box></li>
+    );
+  })}
+</ul>

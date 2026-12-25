@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import members from '../data/members.json';
+const posts: Record<string, [string, string]> = { AdC: ['Additional Commissioner', 'अपर आयुक्त'], DC: ['Deputy Commissioner', 'उपायुक्त'], AC: ['Assistant Commissioner', 'सहायक आयुक्त'], CTO: ['Commercial Tax Officer', 'वाणिज्यिक कर अधिकारी'] };
+const count = (k: string) => members.filter((m) => m.post === k).length;
+---
+<Layout title="Member Directory" section="members-corner/">
+<PageHead title={['Member Directory', 'सदस्य सूची']} intro={[`${members.length} members. Names and postings are in Hindi, as in the association’s list.`, `${members.length} सदस्य।`]} trail={[['members-corner/', ["Members' Corner", 'सदस्य कोना']]]} />
+<section class="band-white"><div class="wrap">
+  <div class="find">
+    <label><T en="Search in Hindi, or by member number" hi="नाम, क्रमांक या पदस्थापना से खोजें" /><input type="search" id="q" placeholder="जैसे: इंदौर" autocomplete="off" /></label>
+    <label><T en="Designation" hi="पदनाम" /><select id="d"><option value="" data-en="All" data-hi="सभी">All</option>{Object.entries(posts).map(([k, v]) => <option value={k} data-en={`${v[0]} (${count(k)})`} data-hi={`${v[1]} (${count(k)})`}>{`${v[0]} (${count(k)})`}</option>)}</select></label>
+    <span id="n" role="status">{members.length}</span>
+  </div>
+  <div class="scroll"><table class="table"><thead><tr><th><T en="Member no." hi="सदस्यता क्रमांक" /></th><th><T en="Name" hi="नाम" /></th><th><T en="Designation" hi="पदनाम" /></th><th><T en="Posting" hi="पदस्थापना" /></th></tr></thead>
+  <tbody id="rows">{members.map((m) => <tr data-d={m.post}><td>{m.no}</td><td>{m.name}</td><td><T en={posts[m.post][0]} hi={posts[m.post][1]} /></td><td>{m.at}</td></tr>)}</tbody></table></div>
+  <p id="none" hidden><T en="No member matches. Try a shorter word." hi="कोई सदस्य नहीं मिला। छोटा शब्द लिखें।" /></p>
+</div></section>
+</Layout>
+<script is:inline>
+{
+  const q = document.getElementById('q'), d = document.getElementById('d'), rows = [...document.querySelectorAll('#rows tr')];
+  const run = () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/); let n = 0;
+    rows.forEach(r => { const t = r.textContent.toLowerCase(), ok = (!d.value || r.dataset.d === d.value) && words.every(w => t.includes(w)); r.hidden = !ok; n += ok; });
+    document.getElementById('n').textContent = n + ' / ' + rows.length;
+    document.getElementById('none').hidden = n > 0;
+  };
+  q.addEventListener('input', run); d.addEventListener('change', run); run();
+}
+</script>

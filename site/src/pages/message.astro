@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import { u } from '../data/site';
+---
+<Layout title="President's Message">
+<PageHead title={["President's Message", 'अध्यक्ष का संदेश']} />
+<section class="band-white"><div class="wrap profile">
+  <img src={u('img/people/sanjay-singh.webp')} width="320" height="320" alt="Dr. Sanjay Singh" />
+  <div class="prose"><T as="p" en="[Placeholder] The President’s full message will be added here once received." hi="[Placeholder] अध्यक्ष महोदय का पूरा संदेश प्राप्त होने पर यहाँ जोड़ा जाएगा।" />
+  <p><T as="b" en="Dr. Sanjay Singh" hi="डॉ. संजय सिंह" /><br /><T en="President, MPGSTSA" hi="अध्यक्ष, MPGSTSA" /></p>
+  <p class="btnrow"><a class="btn line" href={u('leadership/sanjay-singh/')}><T en="View profile →" hi="परिचय देखें →" /></a></p></div>
+</div></section>
+</Layout>
