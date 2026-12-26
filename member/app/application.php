@@ -197,8 +197,7 @@ function decide(array $member, array $a, string $action, string $note, string $m
         };
         if (!$done->rowCount()) { db()->rollBack(); return $taken; }
         if ($action === 'approve') {
-            query('INSERT INTO members (member_no, name, email, designation, posting) VALUES (?, ?, ?, ?, ?)',
-                [$member_no, $a['name'], $a['email'], $a['designation'], $a['posting']]);
+            add_member_row($member, ['member_no' => $member_no] + $a, $no);
         }
         log_action($id, (int) $member['id'], ['return' => 'returned', 'confirm' => 'payment_confirmed', 'approve' => 'approved', 'reject' => 'rejected'][$action], $needs_reason ? $note : '');
         db()->commit();

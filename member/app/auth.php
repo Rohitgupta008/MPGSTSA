@@ -72,17 +72,17 @@ function verify_code(string $code): ?string
     }
     session_regenerate_id(true);
     $_SESSION = ['since' => time(), 'seen' => time()]
-        + ($row['purpose'] === 'login' ? ['member_id' => (int) $row['member_id']] : ['applicant' => $row['email']]);
+        + ($row['purpose'] === 'login' ? ['member_id' => (int) $row['member_id'], 'email' => $row['email']] : ['applicant' => $row['email']]);
     return null;
 }
 
-/** The logged-in member, read fresh each time so that removing access works at once. */
+/** The logged-in member, read fresh each time so that removing access works at once. Changing the email address also logs out. */
 function current_member(): ?array
 {
     if (empty($_SESSION['member_id'])) return null;
     $now = time();
     $member = $now - $_SESSION['seen'] > IDLE_MINUTES * 60 || $now - $_SESSION['since'] > SESSION_HOURS * 3600 ? false
-        : query("SELECT * FROM members WHERE id = ? AND status = 'active'", [$_SESSION['member_id']])->fetch();
+        : query("SELECT * FROM members WHERE id = ? AND email = ? AND status = 'active'", [$_SESSION['member_id'], $_SESSION['email'] ?? ''])->fetch();
     if (!$member) { $_SESSION = []; return null; }
     $_SESSION['seen'] = $now;
     return $member;

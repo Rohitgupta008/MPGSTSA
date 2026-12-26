@@ -110,3 +110,17 @@ CREATE TABLE documents (
   KEY (kind, removed, dated),
   FOREIGN KEY (changed_by) REFERENCES members (id)
 ) DEFAULT CHARSET=utf8mb4;
+
+-- Every change an administrator makes to a member, kept for good.
+CREATE TABLE member_log (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  member_id  INT UNSIGNED NOT NULL,
+  changed_by INT UNSIGNED NOT NULL,
+  what       ENUM('added','member_no','name','email','designation','posting','position','removed','restored') NOT NULL,
+  old_value  VARCHAR(190) NOT NULL DEFAULT '',
+  new_value  VARCHAR(190) NOT NULL DEFAULT '',
+  note       VARCHAR(500) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (member_id) REFERENCES members (id),
+  FOREIGN KEY (changed_by) REFERENCES members (id)
+) DEFAULT CHARSET=utf8mb4;

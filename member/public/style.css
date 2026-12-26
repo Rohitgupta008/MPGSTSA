@@ -74,3 +74,12 @@ button.done{border-color:var(--green);background:var(--green)}
 h1{overflow-wrap:anywhere}
 .under{margin:-2px 0 16px 16px;color:var(--muted);font-size:.85rem}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.button.light{border:2px solid var(--saffron);padding:11px 22px;background:#fff;color:var(--saffron)}
+.log{padding:0;list-style:none}
+.log li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.log small{display:block;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:.9rem}
+th,td{padding:8px 12px;border:1px solid var(--line);text-align:left}

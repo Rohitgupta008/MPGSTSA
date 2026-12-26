@@ -9,7 +9,7 @@ OUT = HERE / 'outbox'
 failed = []
 
 def sql(text):
-    r = subprocess.run(['docker', 'compose', 'exec', '-T', 'db', 'mariadb', '-umpgstsa', '-plocal-test-only', '-N', 'mpgstsa', '-e', text],
+    r = subprocess.run(['docker', 'exec', 'mpgstsa-member-db-1', 'mariadb', '-umpgstsa', '-plocal-test-only', '-N', 'mpgstsa', '-e', text],
                        cwd=HERE.parent, capture_output=True, encoding='utf-8', check=True, timeout=30)
     return r.stdout.strip()
 

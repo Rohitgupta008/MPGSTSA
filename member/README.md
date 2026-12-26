@@ -21,6 +21,7 @@ Made-up members: `member@example.com`, `treasurer@example.com`, `gs@example.com`
     python dev/test_apply.py          check the membership application
     python dev/test_grievance.py      check grievances and suggestions
     python dev/test_document.py       check seniority lists and meeting minutes
+    python dev/test_member.py         check managing members
     docker compose down               stop
     docker compose down -v            stop and erase the test database
 
@@ -41,6 +42,16 @@ Any member can send one and gets a number such as `GRV-2026-0001`. Only the send
 ## Seniority lists and meeting minutes
 
 Every logged-in member can open them. Only the President and the General Secretary (`DOCUMENT_MANAGERS` in `app/document.php`) add, correct and remove them. PDF only, at most 10 MB. Removing deletes the file; the title and who removed it stay in the database.
+
+## Managing members
+
+The President and the General Secretary (`ADMINISTRATORS` in `app/member.php`) open "Manage members" to add members one by one or paste many from Excel, correct details, set the position (council or office), and remove or restore access. Every change is kept in the history.
+
+- Treasurer, General Secretary and President have one holder each. Giving the office to someone else asks first, then makes the earlier holder an ordinary member.
+- Nobody can change their own email, position or access, so an administrator always remains. After an election, one administrator appoints the other's successor, who then appoints the first one's.
+- Changing an email address logs that member out and tells both addresses.
+
+The first administrator on the hosting has to be added in the database by hand.
 
 ## What is where
 

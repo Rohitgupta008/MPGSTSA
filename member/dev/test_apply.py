@@ -8,7 +8,7 @@ from local import Browser, HERE, check, finish, last_code, mails, reset, sql
 ONE, TWO = 'apply-test-1@example.com', 'apply-test-2@example.com'
 
 def clean():
-    sql("DELETE FROM applications WHERE email LIKE 'apply-test-%'; DELETE FROM members WHERE email LIKE 'apply-test-%'")
+    sql("DELETE FROM applications WHERE email LIKE 'apply-test-%'; DELETE l FROM member_log l JOIN members m ON m.id = l.member_id WHERE m.email LIKE 'apply-test-%'; DELETE FROM members WHERE email LIKE 'apply-test-%'")
     reset()
 
 def png(shade):
@@ -109,6 +109,7 @@ try:
     g.go(url); g.post(url, action='approve', member_no='TEST-901')
     check('the General Secretary approves', state(ONE) == 'approved 1' and 'TEST-901' in newest())
     g2.post(url, action='approve', member_no='TEST-902')
+    check('the member history starts with the approval', sql(f"SELECT l.what, l.note = 'APP-{i.zfill(4)}' FROM member_log l JOIN members m ON m.id = l.member_id WHERE m.email='{ONE}'") == 'added\t1')
     check('approving twice makes only one member', sql(f"SELECT COUNT(*) FROM members WHERE email='{ONE}'") == '1')
     g.go(f'file.php?id={i}&kind=id_card'); check('documents close after approval', g.status == 403)
     sql(f"DELETE FROM login_codes WHERE email='{ONE}'"); new_member = enter(ONE)
