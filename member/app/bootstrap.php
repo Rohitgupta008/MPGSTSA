@@ -1,11 +1,15 @@
 <?php
 declare(strict_types=1);
 
-// Settings come from app/config.local.php on the hosting (never committed), or from compose.yaml locally.
+// On the hosting the code is in deploys/<version>/login, and every update replaces it. Settings and members' files are in
+// members/, beside deploys/, so they stay. Anywhere else they are in this folder.
+define('PRIVATE_DIR', basename(dirname(__DIR__, 3)) === 'deploys' ? dirname(__DIR__, 4) . '/members' : dirname(__DIR__));
+
+// Settings come from members/app/config.local.php on the hosting (never committed), or from compose.yaml locally.
 function config(string $key): string
 {
     static $file = null;
-    $file ??= is_file(__DIR__ . '/config.local.php') ? require __DIR__ . '/config.local.php' : [];
+    $file ??= is_file(PRIVATE_DIR . '/app/config.local.php') ? require PRIVATE_DIR . '/app/config.local.php' : [];
     $value = $file[$key] ?? getenv($key);
     if ($value === false || $value === '') throw new RuntimeException("Setting $key is missing");
     return (string) $value;
@@ -75,7 +79,7 @@ if (isset($_GET['lang'])) {
 
 // Uploads and logins are kept outside public/, so nobody can open them by web address. On shared hosting the
 // usual folder for logins may be shared with, or emptied by, other websites.
-const STORAGE = __DIR__ . '/../storage';
+const STORAGE = PRIVATE_DIR . '/storage';
 if (!is_dir(STORAGE . '/sessions')) @mkdir(STORAGE . '/sessions', 0700, true);
 
 session_name('mpgstsa');

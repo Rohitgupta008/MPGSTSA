@@ -28,11 +28,11 @@ function checks(): array
     foreach (['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASS', 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'APP_KEY'] as $k) {
         try { config($k); } catch (RuntimeException) { $empty[] = $k; }
     }
-    $add('Settings file', empty($empty), 'Fill in ' . implode(', ', $empty ?? []) . ' in app/config.local.php.');
+    $add('Settings file', empty($empty), 'Fill in ' . implode(', ', $empty ?? []) . ' in members/app/config.local.php.');
     if (empty($empty)) {
         try { $name = 'Database ' . query('SELECT VERSION()')->fetchColumn(); $why = ''; }
         catch (PDOException $e) { $name = 'Database'; $why = $e->getMessage(); }
-        $add($name, $why === '', "Check the database settings in app/config.local.php. The server said: $why");
+        $add($name, $why === '', "Check the database settings in members/app/config.local.php. The server said: $why");
     }
     return $list;
 }
@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($v as $k => $_) $v[$k] = is_string($_POST[$k] ?? null) ? $_POST[$k] : '';
     $office = is_string($_POST['office'] ?? null) ? $_POST['office'] : '';
     if (!hash_equals($setup_code, trim(is_string($_POST['setup_code'] ?? null) ? $_POST['setup_code'] : ''))) {
-        $error = 'That is not the SETUP_CODE in app/config.local.php.';
+        $error = 'That is not the SETUP_CODE in members/app/config.local.php.';
     } else {
         $list = checks();
         if (in_array('bad', array_column($list, 1), true)) {
@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$error) {
                 try {
                     smtp_send([[$v['email'], 'Your MPGSTSA member login', "Dear {$v['name']},\n\nYou are the first administrator of the MPGSTSA member area. Log in with this email address at https://members.mpgstsa.org. There is no password; we send a code each time."]]);
-                } catch (RuntimeException $e) { $error = 'The test email could not be sent, so nobody was added. Check the SMTP settings in app/config.local.php. ' . $e->getMessage(); }
+                } catch (RuntimeException $e) { $error = 'The test email could not be sent, so nobody was added. Check the SMTP settings in members/app/config.local.php. ' . $e->getMessage(); }
             }
             if (!$error) {
                 db()->beginTransaction();
@@ -105,7 +105,7 @@ if (!$done): ?>
 <p>This checks the settings and adds the first administrator, who can then add everyone else. It works only once.</p>
 <form method="post" action="setup.php">
   <?= csrf_field() ?>
-  <label for="setup_code">SETUP_CODE from app/config.local.php</label>
+  <label for="setup_code">SETUP_CODE from members/app/config.local.php</label>
   <input id="setup_code" name="setup_code" type="password" autocomplete="off" required>
 <?php foreach ($fields as $k => $label): ?>
   <label for="<?= $k ?>"><?= $label ?></label>

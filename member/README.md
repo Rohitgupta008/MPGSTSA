@@ -60,15 +60,15 @@ The President and the General Secretary (`ADMINISTRATORS` in `app/member.php`) o
 | `public/` | The only folder visitors can reach. On the hosting, the web address must point here |
 | `app/` | Login rules, page frame, settings |
 | `schema.sql` | Database tables |
-| `storage/` | Uploaded identity cards, photographs and members' documents. Created by itself, never on GitHub |
+| `storage/` | Uploaded identity cards, photographs and members' documents. Created by itself, never on GitHub. On the hosting it is in `members/`, outside the updated folders |
 | `dev/` | Local testing only. Do not upload |
 
 This repository is public. Never commit real members, uploaded documents, passwords or `app/config.local.php`.
 
 ## On the hosting
 
-[HOSTING.md](HOSTING.md) has every step. `public/setup.php` creates the tables and the first administrator there, once. `dev/package.py` makes the zip to upload.
+[HOSTING.md](HOSTING.md) has every step. `public/setup.php` creates the tables and the first administrator there, once. Updates go through GitHub, together with the public website.
 
 Emails are sent through a mailbox of the association (`app/mail.php`), after the page has been answered. A failed email is written in the PHP error log.
 
-After changes, `python dev/test_hosting.py` runs the package as the hosting would: https, an empty database and a pretend mail server. It cannot check MilesWeb's own settings.
+After changes, `python dev/test_hosting.py` runs the login as the hosting would: MilesWeb's folders, an update, https, an empty database and a pretend mail server. It cannot check MilesWeb's own settings.

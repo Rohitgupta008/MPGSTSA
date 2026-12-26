@@ -1,6 +1,6 @@
-"""Runs the upload package the way the hosting will: https, real settings, an empty database and a real (pretend) mail server.
+"""Runs the login the way the hosting will: MilesWeb's folders, https, real settings, an empty database and a pretend mail server.
 Uses its own containers, so the usual test database is not touched. Needs the image from `docker compose build`, and openssl."""
-import base64, email, email.policy, os, re, shutil, socket, ssl, subprocess, sys, threading, time, urllib.error, urllib.request, zipfile
+import base64, email, email.policy, os, re, shutil, socket, ssl, subprocess, sys, threading, time, urllib.error, urllib.request
 from pathlib import Path
 import local, package
 from local import Browser, check, finish
@@ -8,6 +8,7 @@ from local import Browser, check, finish
 SITE, PORT, PASSWORD = 'members.mpgstsa.org', 8443, 'mailbox-test-only'
 WEB, DB = 'mpgstsa-hosting-web', 'mpgstsa-hosting-db'
 WORK = package.ROOT / 'release/hosting-test'
+LINUX = sys.platform == 'linux'  # GitHub's computers; Docker Desktop needs none of the extras
 inbox, delay, seen = [], 0, {'logins': 0}
 os.environ['MSYS_NO_PATHCONV'] = '1'
 def run(*a, ok=True): return subprocess.run(a, capture_output=True, encoding='utf-8', check=ok, timeout=90).stdout.strip()
@@ -59,29 +60,31 @@ def main():
     global delay
     WORK.mkdir(parents=True)
     tmp = WORK
-    package.build(tmp / 'p.zip', True)
-    names = zipfile.ZipFile(tmp / 'p.zip').namelist()
+    # As on MilesWeb: each update is a folder in deploys/, "current" leads to the newest, and members/ is private and stays.
+    old, new, members = tmp / 'deploys/v1', tmp / 'deploys/v2', tmp / 'members'
+    package.build(old / 'login'); package.build(new / 'login')
+    (new / 'login/public/version.txt').write_text('v2')
+    package.settings(members / 'app/config.local.php')
+    names = [f.relative_to(old / 'login').as_posix() for f in (old / 'login').rglob('*') if f.is_file()]
     check('the package has only app, public and the tables', all(n.startswith(('app/', 'public/')) or n == 'schema.sql' for n in names))
     check('the package has the hidden settings of the web folder', {'public/.htaccess', 'public/.user.ini'} <= set(names))
-    package.build(tmp / 'u.zip', False)
-    check('an update never carries settings or storage', not [n for n in zipfile.ZipFile(tmp / 'u.zip').namelist() if 'config' in n or 'storage' in n])
-    members = tmp / 'members'
-    zipfile.ZipFile(tmp / 'p.zip').extractall(members)
+    check('an update never carries settings or storage', not [n for n in names if 'config' in n or 'storage' in n])
 
     subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-keyout', 'key.pem', '-out', 'cert.pem',
                     '-subj', '/CN=test', '-addext', f'subjectAltName=DNS:{SITE},DNS:host.docker.internal'], cwd=tmp, check=True, capture_output=True)
     (tmp / 'site.conf').write_text(f'''
-<Directory /var/www/members/public>
+<Directory /srv/deploys/>
+  Options FollowSymLinks
   AllowOverride All
   Require all granted
 </Directory>
 <VirtualHost *:80>
   ServerName {SITE}
-  DocumentRoot /var/www/members/public
+  DocumentRoot /srv/deploys/current/login/public
 </VirtualHost>
 <VirtualHost *:443>
   ServerName {SITE}
-  DocumentRoot /var/www/members/public
+  DocumentRoot /srv/deploys/current/login/public
   SSLEngine on
   SSLCertificateFile /tls/cert.pem
   SSLCertificateKeyFile /tls/key.pem
@@ -93,7 +96,7 @@ def main():
     ports = []
     socks = []
     for implicit in True, False:
-        s = socket.create_server(('127.0.0.1', 0)); socks.append(s); ports.append(s.getsockname()[1])
+        s = socket.create_server(('0.0.0.0' if LINUX else '127.0.0.1', 0)); socks.append(s); ports.append(s.getsockname()[1])
         threading.Thread(target=serve, args=(s, ctx, implicit), daemon=True).start()
 
     config = members / 'app/config.local.php'
@@ -109,9 +112,10 @@ def main():
         '-e', 'MARIADB_PASSWORD=db-test-only', '-e', 'MARIADB_RANDOM_ROOT_PASSWORD=1', 'mariadb:11.4')
     # Port 465 means "encrypted from the start", so inside the container it leads to the pretend server.
     run('docker', 'run', '-d', '--rm', '--name', WEB, '--network', WEB, '-p', f'127.0.0.1:{PORT}:443', '-p', '127.0.0.1:8081:80',
-        '-e', 'SSL_CERT_FILE=/tls/cert.pem', '-v', f'{members}:/var/www/members', '-v', f'{tmp}:/tls:ro',
+        *(['--add-host', 'host.docker.internal:host-gateway', '--add-host', 'gateway.docker.internal:host-gateway', '-e', f'APACHE_RUN_USER=#{os.getuid()}'] if LINUX else []),
+        '-e', 'SSL_CERT_FILE=/tls/cert.pem', '-v', f'{members}:/srv/members', '-v', f'{old}:/srv/deploys/v1', '-v', f'{new}:/srv/deploys/v2', '-v', f'{tmp}:/tls:ro',
         '-v', f'{tmp / "site.conf"}:/etc/apache2/sites-available/000-default.conf:ro',
-        'mpgstsa-member-web', 'sh', '-c', 'a2enmod -q ssl rewrite && apache2-foreground')
+        'mpgstsa-member-web', 'sh', '-c', 'ln -s v1 /srv/deploys/current && a2enmod -q ssl rewrite && apache2-foreground')
     for _ in range(60):
         if subprocess.run(['docker', 'exec', DB, 'mariadb', '-uu', '-pdb-test-only', 'd', '-e', 'SELECT 1'], capture_output=True).returncode == 0: break
         time.sleep(1)
@@ -136,7 +140,7 @@ def main():
     except urllib.error.HTTPError as e: where = e.headers.get('Location')
     check('http goes to https', where == f'https://{SITE}/login.php?x=1')
     b = browser()
-    for path in '.htaccess', '.user.ini', '../app/config.local.php', 'app/config.local.php', '.git/HEAD', 'storage/sessions/':
+    for path in '.htaccess', '.user.ini', '../app/config.local.php', 'app/config.local.php', '.git/HEAD', 'storage/sessions/', '../schema.sql', '../../website/index.html':
         b.go(path); check(f'{path} is not readable', b.status in (400, 403, 404))
     b.go('login.php')
     check('the pages say nothing of testing and lead to the real website', 'test-inbox' not in b.html and 'https://mpgstsa.org/' in b.html and 'localhost' not in b.html)
@@ -181,6 +185,13 @@ def main():
     check('the email follows the mail rules', max(map(len, got[0][2].split(b'\r\n'))) <= 78 and msg['Message-ID'].endswith('@mpgstsa.org>') and msg['Date'] is not None and got[0][2].isascii())
     m.post('verify.php', code=login); check('the code logs in', m.at('index.php') and 'आशा Test' in m.html)
     check('logins are kept in the private folder', any((members / 'storage/sessions').iterdir()))
+
+    # ---- an update
+    m.go('version.txt'); check('the update is not there yet', m.status == 404)
+    run('docker', 'exec', WEB, 'ln', '-sfn', 'v2', '/srv/deploys/current')
+    m.go('version.txt'); check('the update is live', m.html == 'v2')
+    m.go('index.php'); check('settings stay, and members stay logged in', m.at('index.php') and 'आशा Test' in m.html)
+    check('nothing private is ever put in a folder that updates replace', not [f for v in (old, new) for f in v.rglob('*') if 'config' in f.name or f.name == 'storage'])
 
     # ---- one bad address, and a broken mail server, never break a page
     m.go('member_edit.php')
