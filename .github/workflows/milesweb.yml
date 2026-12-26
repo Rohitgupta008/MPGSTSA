@@ -1,5 +1,8 @@
 name: Upload website to MilesWeb
-# Off until the repository variable MILESWEB_UPLOAD holds the name of the one branch that may upload.
+# The "live" job puts only the finished pages on the milesweb-live branch, which MilesWeb deploys. Never edit that branch by hand.
+# While we test it builds from milesweb-hosting. When this reaches main, change the branch name in that job to main.
+#
+# The FTP upload is the fallback. Off until the repository variable MILESWEB_UPLOAD holds the name of the one branch that may upload.
 # Needs the secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD. The upload account must reach only the website folder.
 on:
   push:
@@ -34,6 +37,42 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      - uses: actions/upload-artifact@v7
+        if: github.ref_name == 'milesweb-hosting'
+        with:
+          name: pages
+          path: site/dist
+          include-hidden-files: true
+          retention-days: 3
+  live:
+    needs: build
+    if: github.ref_name == 'milesweb-hosting'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: pages
+          path: pages
+      - name: Update the milesweb-live branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          test -f pages/index.html && test -f pages/.htaccess
+          cd pages
+          git init -q -b milesweb-live
+          git remote add origin "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          if [ -n "$(git ls-remote --heads origin milesweb-live)" ]; then
+            git fetch -q --depth 1 origin milesweb-live
+            git reset -q --soft FETCH_HEAD
+          fi
+          git add -A
+          if git diff --cached --quiet; then echo 'No page changed'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Website built from ${GITHUB_SHA::7}"
+          git push -q origin milesweb-live
   test-upload:
     if: github.ref_name != 'main'
     runs-on: ubuntu-latest
