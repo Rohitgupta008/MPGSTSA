@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import T from '../components/T.astro';
 import { u } from '../data/site';
-// The President's own words, exactly as supplied (English only so far).
+// The President's own words, exactly as supplied in English. The Hindi is our translation, not supplied by the President.
 ---
 <Layout title="President's Message">
 <PageHead title={["President's Message", 'अध्यक्ष का संदेश']} intro={['MPGSTSA: Welcoming 2027', 'MPGSTSA: वर्ष 2027 का स्वागत']} />
@@ -13,42 +13,42 @@ import { u } from '../data/site';
     <p><T as="b" en="Dr. Sanjay Singh" hi="डॉ. संजय सिंह" /><br /><T en="President, MPGSTSA" hi="अध्यक्ष, MPGSTSA" /></p>
     <p class="btnrow"><a class="btn line" href={u('leadership/sanjay-singh/')}><T en="View profile" hi="परिचय देखें" /></a><a class="btn line" href={u('docs/presidential-message-2027.pdf')} target="_blank"><T en="Message (PDF)" hi="संदेश (PDF)" /></a></p>
   </div>
-  <div class="prose letter" lang="en">
-    <p class="motto">A New Year • A New Vision • A Renewed Commitment</p>
-    <p><b>Respected Seniors, Esteemed Colleagues and Beloved Companions,</b></p>
-    <p>As we step into the New Year 2027, let us celebrate not merely the arrival of another year, but the beginning of a new era of progressive thinking, institutional transformation, collective aspirations and shared accomplishments.</p>
-    <p>Having inherited a glorious legacy of over five decades, we must now endeavour to build an even more vibrant, inclusive, innovative, responsive and futuristic Association.</p>
-    <h2>Our Vision for 2027 and Beyond</h2>
-    <h3>1. Welcoming New Ideas and Innovations</h3>
-    <p>Let us cultivate an institutional environment where new ideas are welcomed, innovations are encouraged, constructive differences are respected, and every meaningful aspiration finds an opportunity for expression and accomplishment.</p>
-    <h3>2. Executive Leadership under Experienced Guardianship</h3>
-    <p>Let us move forward through a dynamic and responsive Executive Council, enriched by the wisdom, experience and visionary guidance of our respected seniors through the Guardian Council — harmonising the wisdom of experience with the enthusiasm of emerging leadership.</p>
-    <h3>3. Inclusiveness through the Cadre Council</h3>
-    <p>Let us accord special attention to our beloved companions and fellow Assistant Commissioners — representing the foundational cadre of our Association, last in the cadre hierarchy but certainly never the least in our collective consciousness.</p>
-    <p>Through the Cadre Council, let us ensure their meaningful participation, rightful representation, professional advancement and institutional empowerment.</p>
-    <h2>From Individual Aspirations to Collective Accomplishments</h2>
-    <p>Let us envision an Association where:</p>
+  <div class="prose letter">
+    <T as="p" class="motto" en="A New Year • A New Vision • A Renewed Commitment" hi="नया वर्ष • नई दृष्टि • नवीन प्रतिबद्धता" />
+    <p><T as="b" en="Respected Seniors, Esteemed Colleagues and Beloved Companions," hi="आदरणीय वरिष्ठजन, सम्मानित सहकर्मीगण एवं प्रिय साथियो," /></p>
+    <T as="p" en="As we step into the New Year 2027, let us celebrate not merely the arrival of another year, but the beginning of a new era of progressive thinking, institutional transformation, collective aspirations and shared accomplishments." hi="नववर्ष 2027 में प्रवेश करते हुए आइए, हम केवल एक और वर्ष के आगमन का ही नहीं, बल्कि प्रगतिशील चिंतन, संस्थागत परिवर्तन, सामूहिक आकांक्षाओं और साझा उपलब्धियों के एक नए युग के आरंभ का उत्सव मनाएँ।" />
+    <T as="p" en="Having inherited a glorious legacy of over five decades, we must now endeavour to build an even more vibrant, inclusive, innovative, responsive and futuristic Association." hi="पाँच दशकों से अधिक की गौरवशाली विरासत हमें प्राप्त हुई है। अब हमें एक और भी अधिक जीवंत, समावेशी, नवाचारी, संवेदनशील एवं भविष्योन्मुखी संघ के निर्माण का प्रयास करना है।" />
+    <T as="h2" en="Our Vision for 2027 and Beyond" hi="2027 और उसके आगे के लिए हमारी दृष्टि" />
+    <T as="h3" en="1. Welcoming New Ideas and Innovations" hi="1. नए विचारों और नवाचारों का स्वागत" />
+    <T as="p" en="Let us cultivate an institutional environment where new ideas are welcomed, innovations are encouraged, constructive differences are respected, and every meaningful aspiration finds an opportunity for expression and accomplishment." hi="आइए, हम ऐसा संस्थागत वातावरण विकसित करें जहाँ नए विचारों का स्वागत हो, नवाचारों को प्रोत्साहन मिले, रचनात्मक मतभेदों का सम्मान हो और प्रत्येक सार्थक आकांक्षा को अभिव्यक्ति एवं सिद्धि का अवसर मिले।" />
+    <T as="h3" en="2. Executive Leadership under Experienced Guardianship" hi="2. अनुभवी संरक्षण में कार्यकारी नेतृत्व" />
+    <T as="p" en="Let us move forward through a dynamic and responsive Executive Council, enriched by the wisdom, experience and visionary guidance of our respected seniors through the Guardian Council — harmonising the wisdom of experience with the enthusiasm of emerging leadership." hi="आइए, हम एक गतिशील एवं संवेदनशील कार्यकारिणी के माध्यम से आगे बढ़ें, जो गार्जियन काउंसिल के द्वारा हमारे आदरणीय वरिष्ठजनों के ज्ञान, अनुभव और दूरदर्शी मार्गदर्शन से समृद्ध हो, और जिसमें अनुभव की परिपक्वता तथा उभरते नेतृत्व के उत्साह का समन्वय हो।" />
+    <T as="h3" en="3. Inclusiveness through the Cadre Council" hi="3. कैडर काउंसिल के माध्यम से समावेशिता" />
+    <T as="p" en="Let us accord special attention to our beloved companions and fellow Assistant Commissioners — representing the foundational cadre of our Association, last in the cadre hierarchy but certainly never the least in our collective consciousness." hi="आइए, हम अपने प्रिय साथियों, सहायक आयुक्तों पर विशेष ध्यान दें। वे हमारे संघ का आधारभूत संवर्ग हैं; संवर्ग के पदानुक्रम में भले ही अंतिम हों, पर हमारी सामूहिक चेतना में कदापि कमतर नहीं।" />
+    <T as="p" en="Through the Cadre Council, let us ensure their meaningful participation, rightful representation, professional advancement and institutional empowerment." hi="आइए, कैडर काउंसिल के माध्यम से हम उनकी सार्थक सहभागिता, न्यायोचित प्रतिनिधित्व, व्यावसायिक उन्नति और संस्थागत सशक्तीकरण सुनिश्चित करें।" />
+    <T as="h2" en="From Individual Aspirations to Collective Accomplishments" hi="व्यक्तिगत आकांक्षाओं से सामूहिक उपलब्धियों की ओर" />
+    <T as="p" en="Let us envision an Association where:" hi="आइए, हम ऐसे संघ की कल्पना करें जहाँ:" />
     <ul>
-      <li>Common concerns become our collective commitments.</li>
-      <li>Individual achievements become occasions of collective celebration.</li>
-      <li>Personal grievances are addressed with genuine empathy, sensitivity and solidarity.</li>
-      <li>Festivities are celebrated with shared enthusiasm, affection and fraternity.</li>
-      <li>Professional excellence is encouraged, recognised and honoured.</li>
-      <li>Every member feels heard, valued, respected and represented.</li>
+      <T as="li" en="Common concerns become our collective commitments." hi="साझा चिंताएँ हमारी सामूहिक प्रतिबद्धताएँ बनें।" />
+      <T as="li" en="Individual achievements become occasions of collective celebration." hi="व्यक्तिगत उपलब्धियाँ सामूहिक उत्सव के अवसर बनें।" />
+      <T as="li" en="Personal grievances are addressed with genuine empathy, sensitivity and solidarity." hi="व्यक्तिगत शिकायतों का समाधान सच्ची सहानुभूति, संवेदनशीलता और एकजुटता के साथ हो।" />
+      <T as="li" en="Festivities are celebrated with shared enthusiasm, affection and fraternity." hi="पर्व-त्योहार साझा उत्साह, स्नेह और बंधुत्व के साथ मनाए जाएँ।" />
+      <T as="li" en="Professional excellence is encouraged, recognised and honoured." hi="व्यावसायिक उत्कृष्टता को प्रोत्साहन, पहचान और सम्मान मिले।" />
+      <T as="li" en="Every member feels heard, valued, respected and represented." hi="प्रत्येक सदस्य यह अनुभव करे कि उसे सुना जाता है, महत्व दिया जाता है, उसका सम्मान होता है और उसका प्रतिनिधित्व होता है।" />
     </ul>
-    <p>Let us not merely be an Association of officers, but a fraternity of individuals connected by mutual respect, shared responsibilities, collective aspirations and an enduring sense of belonging.</p>
-    <p>Our institutional strength shall not be measured merely by the stature of our leadership, but by the dignity, confidence, happiness and empowerment of every member.</p>
-    <h2>Towards an Era of Shared Glories</h2>
-    <p>When wisdom guides our leadership, innovation inspires our actions, empathy defines our relationships, and solidarity strengthens our collective endeavours, our deserving EXCELLENCE, SUCCESS, JOY, HAPPINESS and ACHIEVEMENTS shall no longer remain mere aspirations.</p>
-    <p><b>They shall become the inevitable outcomes of our collective commitment, paving the way towards an era of emphatic and enduring GLORIES.</b></p>
-    <p>Let 2027 be remembered as the year in which we not only envisioned institutional transformation but collectively embarked upon its realisation.</p>
-    <p class="motto">Let us Think Together.<br />Let us Aspire Together.<br />Let us Endeavour Together.<br />Let us Achieve Together.<br />Let us Celebrate Together.</p>
-    <p>Because our individual aspirations find their greatest strength in our collective accomplishments.</p>
-    <p class="motto">I, You, We for Us.</p>
-    <p>Wishing every member and their beloved family a joyous, prosperous, healthy, harmonious and professionally fulfilling New Year 2027.</p>
-    <p>With profound regards, affection and unwavering commitment,</p>
-    <p><b>Dr. Sanjay Singh</b><br />President, MPGSTSA<br />Madhya Pradesh GST and State Taxation Service Association</p>
-    <p><i>Over Five Decades of Shared Glories and Commitment — Towards a More Glorious Tomorrow.</i></p>
+    <T as="p" en="Let us not merely be an Association of officers, but a fraternity of individuals connected by mutual respect, shared responsibilities, collective aspirations and an enduring sense of belonging." hi="आइए, हम केवल अधिकारियों का संघ ही न रहें, बल्कि परस्पर सम्मान, साझा उत्तरदायित्वों, सामूहिक आकांक्षाओं और अपनत्व की स्थायी भावना से जुड़े व्यक्तियों का एक बंधुत्व बनें।" />
+    <T as="p" en="Our institutional strength shall not be measured merely by the stature of our leadership, but by the dignity, confidence, happiness and empowerment of every member." hi="हमारी संस्थागत शक्ति का मापदंड केवल हमारे नेतृत्व का कद नहीं, बल्कि प्रत्येक सदस्य की गरिमा, आत्मविश्वास, प्रसन्नता और सशक्तीकरण होगा।" />
+    <T as="h2" en="Towards an Era of Shared Glories" hi="साझा गौरव के युग की ओर" />
+    <T as="p" en="When wisdom guides our leadership, innovation inspires our actions, empathy defines our relationships, and solidarity strengthens our collective endeavours, our deserving EXCELLENCE, SUCCESS, JOY, HAPPINESS and ACHIEVEMENTS shall no longer remain mere aspirations." hi="जब ज्ञान हमारे नेतृत्व का मार्गदर्शन करेगा, नवाचार हमारे कार्यों को प्रेरित करेगा, सहानुभूति हमारे संबंधों को परिभाषित करेगी और एकजुटता हमारे सामूहिक प्रयासों को सुदृढ़ करेगी, तब उत्कृष्टता, सफलता, आनंद, प्रसन्नता और उपलब्धियाँ, जिनके हम अधिकारी हैं, मात्र आकांक्षाएँ नहीं रह जाएँगी।" />
+    <p><T as="b" en="They shall become the inevitable outcomes of our collective commitment, paving the way towards an era of emphatic and enduring GLORIES." hi="वे हमारी सामूहिक प्रतिबद्धता के सुनिश्चित परिणाम बनेंगी और सशक्त एवं चिरस्थायी गौरव के युग का मार्ग प्रशस्त करेंगी।" /></p>
+    <T as="p" en="Let 2027 be remembered as the year in which we not only envisioned institutional transformation but collectively embarked upon its realisation." hi="वर्ष 2027 ऐसे वर्ष के रूप में स्मरण किया जाए, जिसमें हमने संस्थागत परिवर्तन की केवल कल्पना ही नहीं की, बल्कि उसे साकार करने की दिशा में मिलकर कदम भी बढ़ाए।" />
+    <T as="p" class="motto" en="Let us Think Together.<br>Let us Aspire Together.<br>Let us Endeavour Together.<br>Let us Achieve Together.<br>Let us Celebrate Together." hi="आइए, साथ मिलकर सोचें।<br>आइए, साथ मिलकर आकांक्षा करें।<br>आइए, साथ मिलकर प्रयास करें।<br>आइए, साथ मिलकर उपलब्धि पाएँ।<br>आइए, साथ मिलकर उत्सव मनाएँ।" />
+    <T as="p" en="Because our individual aspirations find their greatest strength in our collective accomplishments." hi="क्योंकि हमारी व्यक्तिगत आकांक्षाओं को सबसे बड़ी शक्ति हमारी सामूहिक उपलब्धियों में ही मिलती है।" />
+    <T as="p" class="motto" en="I, You, We for Us." hi="मैं, आप, हम: हम सबके लिए।" />
+    <T as="p" en="Wishing every member and their beloved family a joyous, prosperous, healthy, harmonious and professionally fulfilling New Year 2027." hi="प्रत्येक सदस्य एवं उनके प्रिय परिवार को आनंदमय, समृद्ध, स्वस्थ, सौहार्दपूर्ण और व्यावसायिक रूप से संतोषप्रद नववर्ष 2027 की हार्दिक शुभकामनाएँ।" />
+    <T as="p" en="With profound regards, affection and unwavering commitment," hi="गहन आदर, स्नेह और अटूट प्रतिबद्धता सहित," />
+    <p><T as="b" en="Dr. Sanjay Singh" hi="डॉ. संजय सिंह" /><br /><T en="President, MPGSTSA<br>Madhya Pradesh GST and State Taxation Service Association" hi="अध्यक्ष, MPGSTSA<br>मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ" /></p>
+    <p><T as="i" en="Over Five Decades of Shared Glories and Commitment — Towards a More Glorious Tomorrow." hi="साझा गौरव और प्रतिबद्धता के पाँच दशकों से अधिक: एक और भी गौरवशाली भविष्य की ओर।" /></p>
   </div>
 </div></section>
 </Layout>
