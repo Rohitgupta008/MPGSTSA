@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // The public website: the local copy when testing, so that Home and Join lead back to it.
-define('SITE_URL', is_local() ? 'http://localhost:4322/' : 'https://rohitgupta008.github.io/MPGSTSA/');
+define('SITE_URL', is_local() ? 'http://localhost:4322/' : 'https://mpgstsa.org/');
 
 function page_top(string $title, bool $wide = false): void
 { ?>

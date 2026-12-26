@@ -22,6 +22,7 @@ Made-up members: `member@example.com`, `treasurer@example.com`, `gs@example.com`
     python dev/test_grievance.py      check grievances and suggestions
     python dev/test_document.py       check seniority lists and meeting minutes
     python dev/test_member.py         check managing members
+    python dev/test_hosting.py        check the package for the hosting
     docker compose down               stop
     docker compose down -v            stop and erase the test database
 
@@ -51,7 +52,6 @@ The President and the General Secretary (`ADMINISTRATORS` in `app/member.php`) o
 - Nobody can change their own email, position or access, so an administrator always remains. After an election, one administrator appoints the other's successor, who then appoints the first one's.
 - Changing an email address logs that member out and tells both addresses.
 
-The first administrator on the hosting has to be added in the database by hand.
 
 ## What is where
 
@@ -65,10 +65,10 @@ The first administrator on the hosting has to be added in the database by hand.
 
 This repository is public. Never commit real members, uploaded documents, passwords or `app/config.local.php`.
 
-## Before it goes on the hosting
+## On the hosting
 
-- Decide how long identity cards are kept, and show a privacy notice on the form.
-- Check that `public/.user.ini` raises the upload limits there, and that `storage/` is included in backups.
-- Send real emails (`send_code` in `app/auth.php`), without the wait revealing who is a member.
-- Create `app/config.local.php` there, returning an array with `APP_ENV`, a long random `APP_KEY`, `DB_DSN`, `DB_USER` and `DB_PASS`.
-- Put the address in `memberArea` in `site/src/data/site.ts`. Until then the published website shows "coming soon".
+[HOSTING.md](HOSTING.md) has every step. `public/setup.php` creates the tables and the first administrator there, once. `dev/package.py` makes the zip to upload.
+
+Emails are sent through a mailbox of the association (`app/mail.php`), after the page has been answered. A failed email is written in the PHP error log.
+
+After changes, `python dev/test_hosting.py` runs the package as the hosting would: https, an empty database and a pretend mail server. It cannot check MilesWeb's own settings.

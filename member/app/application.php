@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 const MEMBERSHIP_FEE = '₹2,000';
 const MAX_FILE_MB = 5;
-const STORAGE = __DIR__ . '/../storage';  // outside public/, so files open only through file.php and document.php
 const FILE_TYPES = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'application/pdf' => 'pdf'];
 
 /** The points of the printed form, in its order and wording. Point 9, the email, is checked before the form opens. */

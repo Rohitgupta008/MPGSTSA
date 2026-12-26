@@ -8,7 +8,8 @@ services:
     environment:
       APP_ENV: local
       APP_KEY: local-test-key-not-for-the-real-website
-      DB_DSN: mysql:host=db;dbname=mpgstsa;charset=utf8mb4
+      DB_HOST: db
+      DB_NAME: mpgstsa
       DB_USER: mpgstsa
       DB_PASS: local-test-only
     depends_on:

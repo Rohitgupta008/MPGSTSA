@@ -16,7 +16,7 @@ function is_local(): bool { return config('APP_ENV') === 'local'; }
 function db(): PDO
 {
     static $pdo = null;
-    return $pdo ??= new PDO(config('DB_DSN'), config('DB_USER'), config('DB_PASS'), [
+    return $pdo ??= new PDO('mysql:host=' . config('DB_HOST') . ';dbname=' . config('DB_NAME') . ';charset=utf8mb4', config('DB_USER'), config('DB_PASS'), [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
@@ -65,6 +65,7 @@ header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
 header("Content-Security-Policy: default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+if (!is_local()) header('Strict-Transport-Security: max-age=31536000');
 
 if (isset($_GET['lang'])) {
     setcookie('lang', $_GET['lang'] === 'hi' ? 'hi' : 'en', ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax']);
@@ -72,8 +73,16 @@ if (isset($_GET['lang'])) {
     redirect(basename($_SERVER['SCRIPT_NAME']) . ($rest ? "?$rest" : ''));
 }
 
+// Uploads and logins are kept outside public/, so nobody can open them by web address. On shared hosting the
+// usual folder for logins may be shared with, or emptied by, other websites.
+const STORAGE = __DIR__ . '/../storage';
+if (!is_dir(STORAGE . '/sessions')) @mkdir(STORAGE . '/sessions', 0700, true);
+
 session_name('mpgstsa');
 session_start([
+    'save_path' => STORAGE . '/sessions',
+    'gc_probability' => 1,
+    'gc_divisor' => 100,
     'cookie_httponly' => true,
     'cookie_samesite' => 'Lax',
     'cookie_secure' => !is_local(),
