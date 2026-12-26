@@ -6,7 +6,7 @@ import T from '../components/T.astro';
 import { library } from '../data/library';
 import { issues } from '../data/issues';
 import { bearers, ecMembers, cadre, guardian } from '../data/people';
-import { albums, eligible, links, u } from '../data/site';
+import { albums, eligible, links, u, loginUrl } from '../data/site';
 const orders = library[0].docs.slice(0, 3);
 // captioned AGM photos lead the home gallery
 const featured = Object.entries(albums[0].captions ?? {});
@@ -83,7 +83,7 @@ const featured = Object.entries(albums[0].captions ?? {});
     <div class="h-members">
       <div class="m-top">
       <div class="cta">
-        <a href={u('login/')} class="login-link" data-en="MPGSTSA: Officials Login" data-hi="MPGSTSA: अधिकारी लॉगिन">MPGSTSA: Officials Login</a>
+        <a href={loginUrl} data-login class="login-link" data-en="MPGSTSA: Officials Login" data-hi="MPGSTSA: अधिकारी लॉगिन">MPGSTSA: Officials Login</a>
         <a href={u('join/')} class="btn primary" data-en="Join The MPGSTSA →" data-hi="MPGSTSA से जुड़ें →">Join The MPGSTSA →</a>
         <T as="p" class="elig" en={eligible[0]} hi={eligible[1]} />
       </div>

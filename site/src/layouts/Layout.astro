@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/pages.css';
-import { nav, u, contact } from '../data/site';
+import { nav, u, loginUrl, contact } from '../data/site';
 import Social from '../components/Social.astro';
 interface Props { title?: string; section?: string; description?: string }
 const { title, section = 'none', description = 'Madhya Pradesh GST and State Taxation Service Association' } = Astro.props;
@@ -37,7 +37,7 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
         <button class="lang on" data-lang="en">English</button>
         <button class="lang" data-lang="hi">हिंदी</button>
       </span>
-      <a href={u('login/')} class="login" data-en="MPGSTSA: Officials Login" data-hi="MPGSTSA: अधिकारी लॉगिन">MPGSTSA: Officials Login</a>
+      <a href={loginUrl} data-login class="login" data-en="MPGSTSA: Officials Login" data-hi="MPGSTSA: अधिकारी लॉगिन">MPGSTSA: Officials Login</a>
     </div>
   </div>
 </div>
@@ -56,7 +56,7 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
       <ul>
         {nav.map((n) => <li><a href={u(n.path)} class:list={{ active: n.path === section }} aria-current={n.path === section ? 'page' : undefined} data-en={n.label[0]} data-hi={n.label[1]}>{n.label[0]}</a></li>)}
         <li class="m-only"><a href={u('join/')} data-en="Join The MPGSTSA →" data-hi="MPGSTSA से जुड़ें →">Join The MPGSTSA →</a></li>
-        <li class="m-only"><a href={u('login/')} data-en="MPGSTSA: Officials Login" data-hi="MPGSTSA: अधिकारी लॉगिन">MPGSTSA: Officials Login</a></li>
+        <li class="m-only"><a href={loginUrl} data-login data-en="MPGSTSA: Officials Login" data-hi="MPGSTSA: अधिकारी लॉगिन">MPGSTSA: Officials Login</a></li>
       </ul>
     </nav>
   </div>
@@ -96,7 +96,7 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
   <a href={u('issues/')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span data-en="Issues" data-hi="मुद्दे">Issues</span></a>
   <a href={u('join/')} class="join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg><span data-en="Join" data-hi="जुड़ें">Join</span></a>
   <a href={u('grievance/')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-en="Grievance" data-hi="शिकायत">Grievance</span></a>
-  <a href={u('login/')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Login" data-hi="लॉगिन">Login</span></a>
+  <a href={loginUrl} data-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Login" data-hi="लॉगिन">Login</span></a>
 </nav>
 
 <script is:inline>
@@ -106,6 +106,7 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
     document.querySelectorAll('.lang').forEach(x => { x.classList.toggle('on', x.dataset.lang === l); x.setAttribute('aria-pressed', x.dataset.lang === l); });
     document.documentElement.lang = l;
     document.querySelectorAll('[data-' + l + ']').forEach(el => { el.innerHTML = el.dataset[l]; });
+    document.querySelectorAll('a[data-login]').forEach(a => { if (a.host !== location.host) a.search = '?lang=' + l; }); // the member area opens in the same language
     store.set('lang', l);
   };
   document.querySelectorAll('.lang').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));

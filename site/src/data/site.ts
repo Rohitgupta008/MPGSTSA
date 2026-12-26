@@ -4,6 +4,11 @@ import counts from './album-counts.json';
 /** Site-relative link that keeps working when the site is served from a sub-folder. */
 export const u = (path = '') => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + path;
 
+/** Address of the member area. Empty on the published website, so login links show the "coming soon" page.
+ *  When the hosting is ready, put its address in place of '' (ending in /). While developing it is the local copy. */
+const memberArea = import.meta.env.DEV ? 'http://localhost:8090/' : '';
+export const loginUrl = memberArea ? `${memberArea}login.php` : u('login/');
+
 export const nav: { path: string; label: Pair }[] = [
   { path: '', label: ['Home', 'मुखपृष्ठ'] },
   { path: 'about/', label: ['About Us', 'हमारे बारे में'] },
