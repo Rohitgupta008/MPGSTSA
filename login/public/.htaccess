@@ -1,0 +1,13 @@
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Hidden files stay hidden. .well-known is needed to renew the security certificate.
+  RewriteRule (^|/)\.(?!well-known/) - [F]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} ^members\.mpgstsa\.org$ [NC]
+  RewriteRule !^\.well-known/ https://members.mpgstsa.org%{REQUEST_URI} [R=301,L]
+</IfModule>
