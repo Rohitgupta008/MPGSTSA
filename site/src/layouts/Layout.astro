@@ -13,6 +13,7 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title ? `${title} · MPGSTSA` : 'MPGSTSA: Madhya Pradesh GST and State Taxation Service Association'}</title>
 <meta name="description" content={description}>
+{Astro.site && !Astro.url.pathname.startsWith('/404') && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href}>}
 <link rel="icon" type="image/webp" href={u('img/logo-128.webp')}>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

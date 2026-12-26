@@ -30,6 +30,13 @@ for p, t in pages.items():
         if re.sub(r'\s', '', m) != '9039890969': bad.append((p, m, 'phone number?'))
     for m in re.findall(r'[\w.+-]+@[\w-]+\.\w+', text):
         if m.lower() != 'mpgstsa@gmail.com': bad.append((p, m, 'email?'))
+# built for mpgstsa.org: the addresses given to search engines are real pages
+if os.path.isfile(root + '/sitemap.xml'):
+    page = lambda a: root + re.sub(r'^https://[^/]+', '', a) + 'index.html'
+    listed = {page(a) for a in re.findall(r'<loc>([^<]+)</loc>', open(root + '/sitemap.xml', encoding='utf-8').read())}
+    for p in listed ^ {p for p in pages if not p.endswith('/404.html')}: bad.append((p, 'sitemap.xml', 'page and sitemap differ'))
+    for p in listed & set(pages):
+        if [page(a) for a in re.findall(r'<link rel="canonical" href="([^"]+)"', pages[p])] != [p]: bad.append((p, 'canonical', 'wrong address'))
 print(len(pages), 'pages,', n, 'links and images checked,', len(bad), 'problems')
 for b in bad[:40]: print(*b, sep=' | ')
 sys.exit(bool(bad) or not pages)

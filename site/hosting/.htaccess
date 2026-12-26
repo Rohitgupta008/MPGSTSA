@@ -1,0 +1,4 @@
+# MilesWeb settings for the public website. HTTPS is switched on in the MilesWeb panel, not here.
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes

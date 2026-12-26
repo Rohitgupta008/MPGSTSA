@@ -1,0 +1,43 @@
+name: Upload website to MilesWeb
+# Off until the repository variable MILESWEB_UPLOAD holds the name of the one branch that may upload.
+# Needs the secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD. The upload account must reach only the website folder.
+on:
+  push:
+    branches: [main, milesweb-hosting]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: milesweb-${{ github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: https://mpgstsa.org
+      - name: Check links and private details
+        run: python3 scripts/check.py dist /
+      - name: Upload
+        if: vars.MILESWEB_UPLOAD == github.ref_name
+        run: python3 scripts/upload.py dist
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+  test-upload:
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq pure-ftpd
+      - run: bash site/scripts/test_upload.sh
