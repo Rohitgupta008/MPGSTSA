@@ -94,3 +94,19 @@ CREATE TABLE grievance_messages (
   FOREIGN KEY (grievance_id) REFERENCES grievances (id) ON DELETE CASCADE,
   FOREIGN KEY (member_id) REFERENCES members (id)
 ) DEFAULT CHARSET=utf8mb4;
+
+-- Seniority lists and meeting minutes. Members read; the President and General Secretary add, correct and remove.
+-- When one is removed its file is deleted, but the row stays to show who removed it.
+CREATE TABLE documents (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  kind       ENUM('seniority','minutes') NOT NULL,
+  title      VARCHAR(150) NOT NULL,
+  dated      DATE         NOT NULL,
+  file       VARCHAR(40)  NOT NULL,
+  size       INT UNSIGNED NOT NULL,
+  removed    TINYINT(1)   NOT NULL DEFAULT 0,
+  changed_by INT UNSIGNED NOT NULL,
+  changed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  KEY (kind, removed, dated),
+  FOREIGN KEY (changed_by) REFERENCES members (id)
+) DEFAULT CHARSET=utf8mb4;

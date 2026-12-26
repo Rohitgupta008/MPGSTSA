@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 const MEMBERSHIP_FEE = '₹2,000';
 const MAX_FILE_MB = 5;
-const STORAGE = __DIR__ . '/../storage';  // outside public/, so files open only through file.php
+const STORAGE = __DIR__ . '/../storage';  // outside public/, so files open only through file.php and document.php
 const FILE_TYPES = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'application/pdf' => 'pdf'];
 
 /** The points of the printed form, in its order and wording. Point 9, the email, is checked before the form opens. */
@@ -73,7 +73,7 @@ function check_files(array $files, bool $required): array
         if (!is_int($code)) $code = UPLOAD_ERR_PARTIAL;
         if ($code === UPLOAD_ERR_NO_FILE) {
             if ($required) $errors[$key] = t('Please choose a file.', 'कृपया फ़ाइल चुनें।');
-        } elseif ($code === UPLOAD_ERR_INI_SIZE) {
+        } elseif ($code === UPLOAD_ERR_INI_SIZE || ($code === UPLOAD_ERR_OK && $files[$key]['size'] > MAX_FILE_MB * 1048576)) {
             $errors[$key] = t('The file is larger than ' . MAX_FILE_MB . ' MB.', 'फ़ाइल ' . MAX_FILE_MB . ' MB से बड़ी है।');
         } elseif ($code !== UPLOAD_ERR_OK) {
             $errors[$key] = t('The file did not arrive completely. Please choose it again.', 'फ़ाइल पूरी नहीं पहुँची। कृपया पुनः चुनें।');

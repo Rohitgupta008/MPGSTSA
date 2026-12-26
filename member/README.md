@@ -20,6 +20,7 @@ Made-up members: `member@example.com`, `treasurer@example.com`, `gs@example.com`
     python dev/test_login.py          check the login
     python dev/test_apply.py          check the membership application
     python dev/test_grievance.py      check grievances and suggestions
+    python dev/test_document.py       check seniority lists and meeting minutes
     docker compose down               stop
     docker compose down -v            stop and erase the test database
 
@@ -37,6 +38,10 @@ After `schema.sql` changes, recreate the test database: `docker compose down -v`
 
 Any member can send one and gets a number such as `GRV-2026-0001`. Only the sender and the core members can open it: office bearers, Executive Council and Cadre Council (the `council` column of `members`, or an office bearer's role). The General Secretary or the President replies, and marks it in progress or closed; closing needs a reply. The sender can write again, which opens a closed one. The General Secretary is emailed about new ones (the President, when the General Secretary is the sender). Emails carry only the number, never the contents. Topics are in `app/grievance.php`.
 
+## Seniority lists and meeting minutes
+
+Every logged-in member can open them. Only the President and the General Secretary (`DOCUMENT_MANAGERS` in `app/document.php`) add, correct and remove them. PDF only, at most 10 MB. Removing deletes the file; the title and who removed it stay in the database.
+
 ## What is where
 
 | Folder | Contents |
@@ -44,7 +49,7 @@ Any member can send one and gets a number such as `GRV-2026-0001`. Only the send
 | `public/` | The only folder visitors can reach. On the hosting, the web address must point here |
 | `app/` | Login rules, page frame, settings |
 | `schema.sql` | Database tables |
-| `storage/` | Uploaded identity cards and photographs. Created by itself, never on GitHub |
+| `storage/` | Uploaded identity cards, photographs and members' documents. Created by itself, never on GitHub |
 | `dev/` | Local testing only. Do not upload |
 
 This repository is public. Never commit real members, uploaded documents, passwords or `app/config.local.php`.

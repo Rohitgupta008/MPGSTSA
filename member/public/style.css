@@ -39,8 +39,8 @@ textarea{width:100%;padding:12px;border:1px solid #8a9aa1;border-radius:8px;font
 .task{display:flex;justify-content:space-between;padding:14px 18px;border:2px solid var(--deep);border-radius:8px;font-weight:700;text-decoration:none}
 .task b{min-width:28px;padding:0 8px;border-radius:99px;background:var(--saffron);color:#fff;text-align:center}
 .queue{margin:16px 0;padding:0;list-style:none}
-.queue a{display:block;margin-bottom:10px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
-.queue a:hover{border-color:var(--deep)}
+.queue li>a{display:block;margin-bottom:10px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.queue li>a:hover{border-color:var(--deep)}
 .queue small{color:var(--muted)}
 .stack{grid-template-columns:1fr;gap:2px}
 .stack dd{margin-bottom:12px}
@@ -72,3 +72,5 @@ input[type=radio]{width:20px!important;height:20px;flex:none;margin:2px 0 0;padd
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
 button.done{border-color:var(--green);background:var(--green)}
 h1{overflow-wrap:anywhere}
+.under{margin:-2px 0 16px 16px;color:var(--muted);font-size:.85rem}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

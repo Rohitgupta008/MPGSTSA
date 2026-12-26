@@ -11,6 +11,7 @@ export const loginUrl = memberArea ? `${memberArea}login.php` : u('login/');
 /** Online application; empty until the member area is live, and the Join page then shows only the printed form. */
 export const applyUrl = memberArea && `${memberArea}apply.php`;
 export const grievanceUrl = memberArea ? `${memberArea}grievances.php` : u('grievance/');
+export const documentsUrl = memberArea ? `${memberArea}documents.php` : u('seniority/');
 
 export const nav: { path: string; label: Pair }[] = [
   { path: '', label: ['Home', 'मुखपृष्ठ'] },
