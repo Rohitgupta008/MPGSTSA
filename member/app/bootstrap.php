@@ -20,6 +20,7 @@ function db(): PDO
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES => false,
+        PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+05:30'",
     ]);
 }
 
@@ -57,6 +58,7 @@ set_exception_handler(function (Throwable $e) {
     echo 'Something went wrong. Please try again later. / कुछ गड़बड़ हुई। कृपया बाद में पुनः प्रयास करें।';
 });
 ini_set('display_errors', '0');
+date_default_timezone_set('Asia/Kolkata');
 
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -65,7 +67,8 @@ header("Content-Security-Policy: default-src 'self'; style-src 'self' https://fo
 
 if (isset($_GET['lang'])) {
     setcookie('lang', $_GET['lang'] === 'hi' ? 'hi' : 'en', ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax']);
-    redirect(basename($_SERVER['SCRIPT_NAME']));
+    $rest = http_build_query(array_diff_key($_GET, ['lang' => 1]));
+    redirect(basename($_SERVER['SCRIPT_NAME']) . ($rest ? "?$rest" : ''));
 }
 
 session_name('mpgstsa');
@@ -74,7 +77,10 @@ session_start([
     'cookie_samesite' => 'Lax',
     'cookie_secure' => !is_local(),
     'use_strict_mode' => true,
+    'gc_maxlifetime' => 7200,
 ]);
 
+require __DIR__ . '/mail.php';
 require __DIR__ . '/auth.php';
+require __DIR__ . '/application.php';
 require __DIR__ . '/layout.php';

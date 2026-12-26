@@ -102,15 +102,17 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
 <script is:inline>
   // language and text size: remembered from page to page
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  // links to the member area open it in the same language
+  const memberLang = l => document.querySelectorAll('a[data-login]').forEach(a => { if (a.host !== location.host) a.search = '?lang=' + l; });
   const setLang = l => {
     document.querySelectorAll('.lang').forEach(x => { x.classList.toggle('on', x.dataset.lang === l); x.setAttribute('aria-pressed', x.dataset.lang === l); });
     document.documentElement.lang = l;
     document.querySelectorAll('[data-' + l + ']').forEach(el => { el.innerHTML = el.dataset[l]; });
-    document.querySelectorAll('a[data-login]').forEach(a => { if (a.host !== location.host) a.search = '?lang=' + l; }); // the member area opens in the same language
+    memberLang(l);
     store.set('lang', l);
   };
   document.querySelectorAll('.lang').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  if (store.get('lang') === 'hi') setLang('hi');
+  if (store.get('lang') === 'hi') setLang('hi'); else memberLang('en');
   let fs = Number(store.get('fs')) || 16;
   const setFs = v => { fs = Math.min(20, Math.max(14, v)); document.documentElement.style.setProperty('--fs', fs + 'px'); store.set('fs', fs); };
   document.getElementById('fs-up').onclick = () => setFs(fs + 1);

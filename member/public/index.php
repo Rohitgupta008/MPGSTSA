@@ -7,13 +7,13 @@ $roles = [
     'general_secretary' => t('General Secretary', 'महासचिव'),
     'president' => t('President', 'अध्यक्ष'),
 ];
-// What each role will do here, from the association's decisions of 26 December 2026. None of it is built yet.
+// What each role will do here, from the association's decisions of 26 December 2026. These parts are not built yet.
 $grievances = t('Reply to grievances', 'शिकायतों का उत्तर देना');
 $admin = t('Manage members and documents', 'सदस्यों एवं दस्तावेज़ों का प्रबंधन');
 $duties = [
     'member' => [],
-    'treasurer' => [t('Confirm membership payments', 'सदस्यता भुगतान की पुष्टि')],
-    'general_secretary' => [t('Approve new members', 'नए सदस्यों का अनुमोदन'), $grievances, $admin],
+    'treasurer' => [],
+    'general_secretary' => [$grievances, $admin],
     'president' => [$grievances, $admin],
 ][$m['role']];
 $coming = array_merge($duties, [
@@ -31,6 +31,9 @@ page_top(t('Welcome, ', 'स्वागत है, ') . $m['name'], true);
   <dt><?= t('Email', 'ईमेल') ?></dt><dd><?= h($m['email']) ?></dd>
   <dt><?= t('Membership', 'सदस्यता') ?></dt><dd><span class="chip"><?= t('Active', 'सक्रिय') ?></span></dd>
 </dl>
+<?php if (in_array($m['role'], ['treasurer', 'general_secretary'], true)): ?>
+<p><a class="task" href="applications.php"><?= queue_title($m['role']) ?> <b><?= count(queue($m['role'])) ?></b></a></p>
+<?php endif ?>
 <h2><?= t('Coming to this page', 'इस पृष्ठ पर शीघ्र') ?></h2>
 <ul><?php foreach ($coming as $c): ?><li><?= $c ?></li><?php endforeach ?></ul>
 <form method="post" action="logout.php"><?= csrf_field() ?><button class="line"><?= t('Log out', 'लॉगआउट') ?></button></form>

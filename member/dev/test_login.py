@@ -1,49 +1,7 @@
 """Checks the login from start to finish against the local copy (docker compose up -d first).
 Usage: python dev/test_login.py    Clears the local login codes; touches nothing else."""
-import glob, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
-from http.cookiejar import CookieJar
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-URL = 'http://127.0.0.1:8090/'  # not localhost: Windows tries IPv6 first and waits 2 seconds each time
-OUT = HERE / 'outbox'
-failed = 0
-
-def sql(text):
-    r = subprocess.run(['docker', 'compose', 'exec', '-T', 'db', 'mariadb', '-umpgstsa', '-plocal-test-only', '-N', 'mpgstsa', '-e', text],
-                       cwd=HERE.parent, capture_output=True, text=True, check=True, timeout=30)
-    return r.stdout.strip()
-
-def reset(): sql('DELETE FROM login_codes')
-def mails(): return sorted(glob.glob(str(OUT / '*.txt')))
-
-def check(name, ok):
-    global failed
-    failed += not ok
-    print('ok  ' if ok else 'FAIL', name)
-
-class Browser:
-    def __init__(self):
-        self.jar = CookieJar()
-        self.o = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar))
-    def go(self, path, data=None):
-        body = urllib.parse.urlencode(data).encode() if data is not None else None
-        try: r = self.o.open(URL + path, body, timeout=15)
-        except urllib.error.HTTPError as e: r = e
-        self.url, self.status, self.html = r.geturl(), r.status, r.read().decode()
-        return self.html
-    def post(self, path, **data):
-        page = self.html if hasattr(self, 'html') else self.go(path)
-        m = re.search(r'name="csrf" value="(\w+)"', page)
-        return self.go(path, {'csrf': m[1] if m else '', **data})
-    def ask(self, email):
-        self.go('login.php')
-        self.post('login.php', email=email)
-        return self
-    def at(self, page): return self.url.endswith(page)
-
-def last_code(): return re.search(r'code is (\d{6})', Path(mails()[-1]).read_text(encoding='utf-8'))[1]
-def wrong(code): return str((int(code) + 1) % 10**6).zfill(6)
+import re
+from local import Browser, check, finish, last_code, mails, reset, sql, wrong
 
 reset()
 b = Browser(); b.go('')
@@ -79,13 +37,13 @@ for _ in range(5): r.post('verify.php', code=wrong(code))
 check('after 5 wrong tries even the right code is refused', 'too many times' in r.post('verify.php', code=code))
 reset(); e = Browser().ask('member@example.com'); sql('UPDATE login_codes SET expires_at = NOW() - INTERVAL 1 SECOND')
 check('an expired code is refused', 'expired' in e.post('verify.php', code=last_code()))
-sql("INSERT INTO login_codes (email, code_hash, ip, created_at, expires_at) SELECT 'member@example.com', '', '', NOW() - INTERVAL 1 HOUR, NOW() FROM members m1 JOIN members m2 LIMIT 10")
+sql("INSERT INTO login_codes (email, purpose, usable, code_hash, ip, created_at, expires_at) SELECT 'member@example.com', 'login', 1, '', '', NOW() - INTERVAL 1 HOUR, NOW() FROM members m1 JOIN members m2 LIMIT 10")
 sql('DELETE FROM login_codes WHERE created_at > NOW() - INTERVAL 1 MINUTE')
 check('more than 10 codes a day are refused', 'Too many codes' in Browser().ask('member@example.com').html)
 
-for who, duty in [('treasurer', 'Confirm membership payments'), ('gs', 'Approve new members'), ('president', 'Manage members')]:
+for who, duty in [('treasurer', 'Membership payments to confirm'), ('gs', 'Applications to approve'), ('president', 'Manage members')]:
     p = Browser().ask(who + '@example.com'); p.post('verify.php', code=last_code())
-    check(f'{who} logs in and sees the right duties', duty in p.html and ('Approve new members' in p.html) == (who == 'gs'))
+    check(f'{who} logs in and sees the right duties', duty in p.html and ('Applications to approve' in p.html) == (who == 'gs'))
 p.go('logout.php', {'csrf': 'wrong'}); p.go('index.php')
 check('a forged logout request is ignored', p.at('index.php'))
 p.post('logout.php'); p.go('index.php')
@@ -95,5 +53,4 @@ check('a forged login request is refused', 'expired' in x.html)
 for path in ['app/auth.php', '../app/auth.php', 'schema.sql', 'dev/outbox/', '%2e%2e/schema.sql']:
     x.go(path); check(f'{path} cannot be opened', x.status in (400, 403, 404))
 reset()
-print('\nAll passed' if not failed else f'\n{failed} failed')
-sys.exit(bool(failed))
+finish()

@@ -22,11 +22,26 @@ function page_top(string $title, bool $wide = false): void
 <header>
   <a class="brand" href="<?= SITE_URL ?>"><img src="logo.webp" width="56" height="56" alt="">
     <span><b>MPGSTSA</b><?= t('Madhya Pradesh GST and State Taxation Service Association', 'मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ') ?></span></a>
-  <nav><a href="?lang=en" lang="en"<?= lang() === 'en' ? ' aria-current="true"' : '' ?>>English</a><a href="?lang=hi" lang="hi"<?= lang() === 'hi' ? ' aria-current="true"' : '' ?>>हिंदी</a></nav>
+  <nav><a href="<?= lang_link('en') ?>" lang="en"<?= lang() === 'en' ? ' aria-current="true"' : '' ?>>English</a><a href="<?= lang_link('hi') ?>" lang="hi"<?= lang() === 'hi' ? ' aria-current="true"' : '' ?>>हिंदी</a></nav>
 </header>
 <main class="card<?= $wide ? ' wide' : '' ?>">
 <h1><?= h($title) ?></h1>
 <?php }
+
+function lang_link(string $lang): string
+{
+    $keep = array_filter($_GET, 'is_string');
+    return h('?' . http_build_query(['lang' => $lang] + $keep));
+}
+
+function not_allowed(): never
+{
+    http_response_code(403);
+    page_top(t('Not available', 'उपलब्ध नहीं'));
+    echo '<p>' . t('This page is not open to your account, or it does not exist.', 'यह पृष्ठ आपके खाते हेतु उपलब्ध नहीं है, या मौजूद नहीं है।') . '</p><p><a href="index.php">' . t('My page', 'मेरा पृष्ठ') . '</a></p>';
+    page_end();
+    exit;
+}
 
 function page_end(): void
 { ?>

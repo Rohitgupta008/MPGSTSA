@@ -17,9 +17,20 @@ To start from the home page, also run the website from the `site` folder (first 
 
 Made-up members: `member@example.com`, `treasurer@example.com`, `gs@example.com`, `president@example.com`, and `former@example.com`, whose access was removed. No email leaves your computer.
 
-    python dev/test_login.py          check that everything works
+    python dev/test_login.py          check the login
+    python dev/test_apply.py          check the membership application
     docker compose down               stop
     docker compose down -v            stop and erase the test database
+
+## Membership application
+
+1. The officer opens http://localhost:8090/apply.php (or "Apply online" on the Join page), checks an email address with a code, and sends the form with an identity card, photograph and payment reference. Any made-up `...@example.com` address works.
+2. The Treasurer confirms the payment. The Treasurer sees only the name, designation, posting and payment.
+3. The General Secretary sees everything, and enters a member number to approve.
+
+Either can return the application with a reason; the applicant corrects it on the same page. A confirmed payment stays confirmed unless its details change. Every step is kept in the history.
+
+After `schema.sql` changes, recreate the test database: `docker compose down -v`, then start again.
 
 ## What is where
 
@@ -28,12 +39,15 @@ Made-up members: `member@example.com`, `treasurer@example.com`, `gs@example.com`
 | `public/` | The only folder visitors can reach. On the hosting, the web address must point here |
 | `app/` | Login rules, page frame, settings |
 | `schema.sql` | Database tables |
+| `storage/` | Uploaded identity cards and photographs. Created by itself, never on GitHub |
 | `dev/` | Local testing only. Do not upload |
 
-This repository is public. Never commit real members, passwords or `app/config.local.php`.
+This repository is public. Never commit real members, uploaded documents, passwords or `app/config.local.php`.
 
 ## Before it goes on the hosting
 
+- Decide how long identity cards are kept, and show a privacy notice on the form.
+- Check that `public/.user.ini` raises the upload limits there, and that `storage/` is included in backups.
 - Send real emails (`send_code` in `app/auth.php`), without the wait revealing who is a member.
 - Create `app/config.local.php` there, returning an array with `APP_ENV`, a long random `APP_KEY`, `DB_DSN`, `DB_USER` and `DB_PASS`.
 - Put the address in `memberArea` in `site/src/data/site.ts`. Until then the published website shows "coming soon".

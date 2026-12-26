@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import T from '../components/T.astro';
-import { bank, eligible, fees, upi, u } from '../data/site';
+import { bank, eligible, fees, upi, u, applyUrl } from '../data/site';
 ---
 <Layout title="Join The MPGSTSA">
 <PageHead title={['Join The MPGSTSA', 'MPGSTSA से जुड़ें']} intro={eligible} />
@@ -14,6 +14,11 @@ import { bank, eligible, fees, upi, u } from '../data/site';
   <div class="prose">
     <T as="h2" en="New membership" hi="नवीन सदस्यता" />
     <T as="p" en="To become a member, submit the prescribed application form. The application is valid only with the membership fee of ₹2,000, paid into the association's bank account. The annual contribution of ₹5,000 is separate and compulsory for members." hi="MPGSTSA की नवीन सदस्यता ग्रहण करने हेतु निर्धारित आवेदन पत्र प्रस्तुत करना अनिवार्य है। आवेदन की वैधता हेतु ₹2,000 सदस्यता शुल्क संघ के बैंक खाते में जमा करना आवश्यक है। सदस्यों के लिए ₹5,000 का अनिवार्य वार्षिक अंशदान पृथक से देय होगा।" />
+    {applyUrl && <>
+      <T as="p" en="Apply online: check your email address, fill in the form, and add your identity card, photograph and payment reference. You can follow the progress on the same page." hi="ऑनलाइन आवेदन करें: ईमेल पते की जाँच करें, आवेदन पत्र भरें, तथा पहचान-पत्र, छायाचित्र एवं भुगतान संदर्भ जोड़ें। आवेदन की स्थिति उसी पृष्ठ पर देख सकते हैं।" />
+      <p class="btnrow"><a class="btn primary" href={applyUrl} data-login><T en="Apply online" hi="ऑनलाइन आवेदन करें" /></a></p>
+      <T as="h2" en="Or use the printed form" hi="अथवा मुद्रित आवेदन पत्र का उपयोग करें" />
+    </>}
     <ol>
       <T as="li" en="Download and print the form, then fill in all 12 points and sign it." hi="आवेदन पत्र डाउनलोड कर प्रिंट करें, सभी 12 बिंदु भरें एवं हस्ताक्षर करें।" />
       <T as="li" en="Deposit the membership fee into the bank account shown here." hi="यहाँ दिए गए बैंक खाते में सदस्यता शुल्क जमा करें।" />
@@ -21,7 +26,7 @@ import { bank, eligible, fees, upi, u } from '../data/site';
       <T as="li" en="The Treasurer confirms the payment." hi="कोषाध्यक्ष भुगतान की पुष्टि करेंगे।" />
       <T as="li" en="The General Secretary confirms that the membership is approved." hi="महासचिव सदस्यता स्वीकृत होने की पुष्टि करेंगे।" />
     </ol>
-    <p class="btnrow"><a class="btn primary" href={u('docs/membership-form.pdf')} target="_blank"><T en="Download the form (PDF)" hi="आवेदन पत्र डाउनलोड करें (PDF)" /></a></p>
+    <p class="btnrow"><a class:list={['btn', applyUrl ? 'line' : 'primary']} href={u('docs/membership-form.pdf')} target="_blank"><T en="Download the form (PDF)" hi="आवेदन पत्र डाउनलोड करें (PDF)" /></a></p>
   </div>
   <div class="tile">
     <T as="h2" en="Bank account for payment" hi="भुगतान हेतु बैंक खाता" />

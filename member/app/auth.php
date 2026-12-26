@@ -8,8 +8,9 @@ const CODES_PER_IP_HOUR = 60;  // high, because a whole office can share one int
 const IDLE_MINUTES = 30;       // logged out after this long without activity
 const SESSION_HOURS = 12;      // and always after this long
 
-/** Creates a code and emails it if the address belongs to an active member. Returns an error message, or null. */
-function request_code(string $email): ?string
+/** Creates a code and emails it: to log in, only to an active member; to apply, only to someone who is not one.
+ *  Returns an error message, or null. */
+function request_code(string $email, string $purpose): ?string
 {
     $email = strtolower(trim($email));
     if (strlen($email) > 190 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -32,20 +33,23 @@ function request_code(string $email): ?string
 
     $member = query("SELECT id, name FROM members WHERE email = ? AND status = 'active'", [$email])->fetch();
     $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-    query('INSERT INTO login_codes (email, member_id, code_hash, ip, created_at, expires_at)
-           VALUES (?, ?, ?, ?, NOW(), NOW() + INTERVAL ' . CODE_MINUTES . ' MINUTE)',
-        [$email, $member['id'] ?? null, code_hash($code), $ip]);
+    $usable = $purpose === 'login' ? (bool) $member : !$member;
+    query('INSERT INTO login_codes (email, purpose, member_id, usable, code_hash, ip, created_at, expires_at)
+           VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW() + INTERVAL ' . CODE_MINUTES . ' MINUTE)',
+        [$email, $purpose, $member['id'] ?? null, (int) $usable, code_hash($code), $ip]);
 
     // The code only works in the browser that asked for it.
     $_SESSION['code_id'] = (int) db()->lastInsertId();
     $_SESSION['code_email'] = $email;
-    if ($member) send_code($email, $member['name'], $code);
+    $_SESSION['code_purpose'] = $purpose;
+    if ($usable) mail_code($email, $member['name'] ?? '', $code);
+    elseif ($purpose === 'apply') mail_already_member($email, $member['name']);
     return null;
 }
 
 function code_hash(string $code): string { return hash_hmac('sha256', $code, config('APP_KEY')); }
 
-/** Logs the member in if the code is right. Returns an error message, or null. */
+/** Logs the member in, or lets the applicant continue, if the code is right. Returns an error message, or null. */
 function verify_code(string $code): ?string
 {
     $id = $_SESSION['code_id'] ?? 0;
@@ -56,16 +60,17 @@ function verify_code(string $code): ?string
     if (!$open) {
         return t('This code has expired or was tried too many times. Please ask for a new one.', 'इस कोड की अवधि समाप्त हो गई है या बहुत बार गलत दर्ज हुआ है। कृपया नया कोड माँगें।');
     }
-    $row = query('SELECT member_id, code_hash FROM login_codes WHERE id = ?', [$id])->fetch();
+    $row = query('SELECT email, purpose, member_id, usable, code_hash FROM login_codes WHERE id = ?', [$id])->fetch();
     $right = hash_equals($row['code_hash'], code_hash($code));
-    if (!$right || !$row['member_id']) {
+    if (!$right || !$row['usable']) {
         return t('That code is not correct. Please check it and try again.', 'यह कोड सही नहीं है। कृपया जाँचकर पुनः दर्ज करें।');
     }
     if (!query('UPDATE login_codes SET used_at = NOW() WHERE id = ? AND used_at IS NULL', [$id])->rowCount()) {
         return t('This code was already used. Please ask for a new one.', 'यह कोड उपयोग हो चुका है। कृपया नया कोड माँगें।');
     }
     session_regenerate_id(true);
-    $_SESSION = ['member_id' => (int) $row['member_id'], 'since' => time(), 'seen' => time()];
+    $_SESSION = ['since' => time(), 'seen' => time()]
+        + ($row['purpose'] === 'login' ? ['member_id' => (int) $row['member_id']] : ['applicant' => $row['email']]);
     return null;
 }
 
@@ -81,30 +86,17 @@ function current_member(): ?array
     return $member;
 }
 
-function require_member(): array
+function require_member(string ...$roles): array
 {
-    return current_member() ?? redirect('login.php');
+    $member = current_member() ?? redirect('login.php');
+    if ($roles && !in_array($member['role'], $roles, true)) not_allowed();
+    return $member;
 }
 
-function send_code(string $email, string $name, string $code): void
+/** The checked email address of the person applying, for up to two hours. */
+function current_applicant(): ?string
 {
-    // Real sending is added once the hosting and the office mailbox exist.
-    if (!is_local()) throw new RuntimeException('Email sending is not set up yet');
-    $minutes = CODE_MINUTES;
-    $dir = __DIR__ . '/../dev/outbox';
-    if (!is_dir($dir)) mkdir($dir, 0777, true);
-    file_put_contents($dir . '/' . sprintf('%.6f', microtime(true)) . '.txt', <<<MAIL
-        To: $email
-        Subject: $code is your MPGSTSA login code
-
-        Dear $name,
-
-        Your login code is $code. It works once and expires in $minutes minutes.
-        आपका लॉगिन कोड $code है। यह एक बार काम करेगा और $minutes मिनट में समाप्त हो जाएगा।
-
-        Do not share this code with anyone. If you did not ask for it, ignore this email.
-        यह कोड किसी को न बताएँ। यदि आपने इसे नहीं माँगा है, तो इस ईमेल को अनदेखा करें।
-
-        MPGSTSA
-        MAIL);
+    if (empty($_SESSION['applicant'])) return null;
+    if (time() - $_SESSION['since'] > 7200) { $_SESSION = []; return null; }
+    return $_SESSION['applicant'];
 }

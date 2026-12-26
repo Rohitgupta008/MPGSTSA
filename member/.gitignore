@@ -1,3 +1,5 @@
-# real settings and test emails never go to GitHub
+# settings, test emails and uploaded documents never go to GitHub
 app/config.local.php
 dev/outbox/
+dev/__pycache__/
+storage/

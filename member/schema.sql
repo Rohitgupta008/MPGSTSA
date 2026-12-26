@@ -10,12 +10,14 @@ CREATE TABLE members (
   created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) DEFAULT CHARSET=utf8mb4;
 
--- One row for every code asked for. Unregistered addresses get a row too (member_id empty, nothing emailed),
+-- One row for every code asked for. An address that cannot use its code gets a row too (usable = 0, no code emailed),
 -- so the website behaves the same and does not reveal who is a member.
 CREATE TABLE login_codes (
   id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   email      VARCHAR(190) NOT NULL,
+  purpose    ENUM('login','apply') NOT NULL,
   member_id  INT UNSIGNED NULL,
+  usable     TINYINT(1)   NOT NULL,
   code_hash  CHAR(64)     NOT NULL,
   ip         VARCHAR(45)  NOT NULL,
   attempts   TINYINT UNSIGNED NOT NULL DEFAULT 0,
@@ -25,4 +27,41 @@ CREATE TABLE login_codes (
   KEY (email, created_at),
   KEY (ip, created_at),
   FOREIGN KEY (member_id) REFERENCES members (id) ON DELETE CASCADE
+) DEFAULT CHARSET=utf8mb4;
+
+-- One application for each email address. The applicant can change it only while it is returned.
+CREATE TABLE applications (
+  id                INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email             VARCHAR(190) NOT NULL UNIQUE,
+  name              VARCHAR(120) NOT NULL,
+  joined_on         DATE         NOT NULL,
+  first_post        VARCHAR(200) NOT NULL,
+  cadre_on          DATE         NOT NULL,
+  cadre_posting     VARCHAR(200) NOT NULL,
+  posting           VARCHAR(120) NOT NULL,
+  designation       VARCHAR(120) NOT NULL,
+  mobile            VARCHAR(15)  NOT NULL,
+  address           VARCHAR(500) NOT NULL,
+  interests         TEXT         NOT NULL,
+  introduction      TEXT         NOT NULL,
+  payment_ref       VARCHAR(40)  NOT NULL,
+  payment_on        DATE         NOT NULL,
+  id_card           VARCHAR(40)  NOT NULL,
+  photo             VARCHAR(40)  NOT NULL,
+  status            ENUM('submitted','returned','approved') NOT NULL DEFAULT 'submitted',
+  payment_confirmed TINYINT(1)   NOT NULL DEFAULT 0,
+  KEY (status, payment_confirmed),
+  KEY (payment_ref)
+) DEFAULT CHARSET=utf8mb4;
+
+-- Who did what, and when. member_id is empty when the applicant did it.
+CREATE TABLE application_log (
+  id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  application_id INT UNSIGNED NOT NULL,
+  member_id      INT UNSIGNED NULL,
+  action         ENUM('submitted','payment_confirmed','returned','approved') NOT NULL,
+  note           VARCHAR(500) NOT NULL DEFAULT '',
+  created_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (application_id) REFERENCES applications (id) ON DELETE CASCADE,
+  FOREIGN KEY (member_id) REFERENCES members (id)
 ) DEFAULT CHARSET=utf8mb4;

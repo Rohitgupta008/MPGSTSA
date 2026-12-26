@@ -7,7 +7,7 @@ $email = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();
     $email = is_string($_POST['email'] ?? null) ? $_POST['email'] : '';
-    $error = request_code($email);
+    $error = request_code($email, 'login');
     if (!$error) redirect('verify.php');
 }
 page_top(t('Member login', 'सदस्य लॉगिन'));
