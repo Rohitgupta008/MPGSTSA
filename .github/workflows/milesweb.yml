@@ -1,9 +1,11 @@
-name: Upload website to MilesWeb
-# The "live" job puts only the finished pages on the milesweb-live branch, which MilesWeb deploys. Never edit that branch by hand.
-# While we test it builds from milesweb-hosting. When this reaches main, change the branch name in that job to main.
+name: Update MilesWeb
+# Tests the website and the member login, then puts both on the milesweb-live branch, which MilesWeb deploys.
+# Never edit that branch by hand. While we test, it is made from milesweb-hosting. When this reaches main, change
+# that name in this file to main.
 #
-# The FTP upload is the fallback. Off until the repository variable MILESWEB_UPLOAD holds the name of the one branch that may upload.
-# Needs the secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD. The upload account must reach only the website folder.
+# The FTP upload of the public website is the fallback. Off until the repository variable MILESWEB_UPLOAD holds the
+# name of the one branch that may upload. Needs the secrets FTP_SERVER, FTP_USERNAME and FTP_PASSWORD. The upload
+# account must reach only the website folder.
 on:
   push:
     branches: [main, milesweb-hosting]
@@ -13,6 +15,12 @@ permissions:
 concurrency:
   group: milesweb-${{ github.ref_name }}
   cancel-in-progress: false
+env:
+  # What goes on milesweb-live:
+  #   move  the website both at the top and in website/, without the login. Only until the document root of
+  #         mpgstsa.org is deploys/current/website; before that, the login code would be inside the public website.
+  #   both  website/ and login/
+  LAYOUT: move
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -44,35 +52,25 @@ jobs:
           path: site/dist
           include-hidden-files: true
           retention-days: 3
-  live:
-    needs: build
-    if: github.ref_name == 'milesweb-hosting'
+  test-login:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: member
     steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: pages
-          path: pages
-      - name: Update the milesweb-live branch
-        env:
-          TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v7
+      - name: Start the test login
         run: |
-          test -f pages/index.html && test -f pages/.htaccess
-          cd pages
-          git init -q -b milesweb-live
-          git remote add origin "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
-          if [ -n "$(git ls-remote --heads origin milesweb-live)" ]; then
-            git fetch -q --depth 1 origin milesweb-live
-            git reset -q --soft FETCH_HEAD
-          fi
-          git add -A
-          if git diff --cached --quiet; then echo 'No page changed'; exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -q -m "Website built from ${GITHUB_SHA::7}"
-          git push -q origin milesweb-live
+          echo "APACHE_RUN_USER=#$(id -u)" >> "$GITHUB_ENV"
+          export APACHE_RUN_USER="#$(id -u)"
+          docker compose up -d --build --quiet-pull
+      - run: python3 dev/test_hosting.py
+      - run: python3 dev/test_login.py
+      - run: python3 dev/test_apply.py
+      - run: python3 dev/test_grievance.py
+      - run: python3 dev/test_document.py
+      - run: python3 dev/test_member.py
   test-upload:
     if: github.ref_name != 'main'
     runs-on: ubuntu-latest
@@ -80,3 +78,51 @@ jobs:
       - uses: actions/checkout@v7
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq pure-ftpd
       - run: bash site/scripts/test_upload.sh
+  live:
+    needs: [build, test-login]
+    if: github.ref_name == 'milesweb-hosting'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: code
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: pages
+          path: pages
+      - name: Put the website and the login side by side
+        run: |
+          mkdir live
+          test -f pages/index.html && test -f pages/.htaccess
+          cp -a pages live/website
+          case $LAYOUT in
+            move) cp -a pages/. live/ ;;
+            both) python3 code/member/dev/package.py live/login; test -f live/login/public/.htaccess ;;
+            *) echo "Unknown LAYOUT $LAYOUT"; exit 1 ;;
+          esac
+      - name: Update the milesweb-live branch
+        env:
+          TOKEN: ${{ github.token }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          cd live
+          git init -q -b milesweb-live
+          git remote add origin "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY"
+          if [ -n "$(git ls-remote --heads origin milesweb-live)" ]; then
+            git fetch -q --depth 1 origin milesweb-live
+            git reset -q --soft FETCH_HEAD
+            if [ -f login/schema.sql ] && git cat-file -e FETCH_HEAD:login/schema.sql 2>/dev/null \
+              && ! git show FETCH_HEAD:login/schema.sql | cmp -s - login/schema.sql && [[ "$MESSAGE" != *'[database updated]'* ]]; then
+              echo '::error::schema.sql changed. Change the database on MilesWeb first, then commit with [database updated] in the message.'
+              exit 1
+            fi
+          fi
+          git add -A
+          if git diff --cached --quiet; then echo 'Nothing changed'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "Built from ${GITHUB_SHA::7}"
+          git push -q origin milesweb-live
