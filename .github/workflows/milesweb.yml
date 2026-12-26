@@ -72,7 +72,7 @@ jobs:
             echo "::group::test_$t"
             if ! python3 -u dev/test_$t.py 2>&1 | tee log.txt; then
               echo '::endgroup::'
-              echo "::error title=test_$t failed::$( (grep '^FAIL' log.txt; tail -n 12 log.txt) | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+              echo "::error title=test_$t failed::$( (grep -E '^FAIL|<small>' log.txt; tail -n 5 log.txt) | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
               exit 1
             fi
             echo '::endgroup::'
