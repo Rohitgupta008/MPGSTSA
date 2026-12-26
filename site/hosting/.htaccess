@@ -4,3 +4,6 @@ ErrorDocument 404 /404.html
 Options -Indexes
 # never show the hosting's copy of the GitHub folder
 RedirectMatch 404 "/\.git"
+# the same again as a rewrite rule, the only kind some LiteSpeed servers read
+RewriteEngine On
+RewriteRule (^|/)\.git - [F,L]
