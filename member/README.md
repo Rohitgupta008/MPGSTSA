@@ -15,7 +15,7 @@ To start from the home page, also run the website from the `site` folder (first 
 
     npm run dev:login
 
-Made-up members: `member@example.com`, `treasurer@example.com`, `gs@example.com`, `president@example.com`, and `former@example.com`, whose access was removed. No email leaves your computer.
+Made-up members: `member@example.com`, `treasurer@example.com`, `gs@example.com`, `president@example.com`, `executive@example.com` and `cadre@example.com` (council members), `other@example.com`, and `former@example.com`, whose access was removed. No email leaves your computer.
 
     python dev/test_login.py          check the login
     python dev/test_apply.py          check the membership application
@@ -35,7 +35,7 @@ After `schema.sql` changes, recreate the test database: `docker compose down -v`
 
 ## Grievances and suggestions
 
-Any member can send one and gets a number such as `GRV-2026-0001`. Only the sender, the General Secretary and the President can open it. Either of them replies, and marks it in progress or closed; closing needs a reply. The sender can write again, which opens a closed one. The General Secretary is emailed about new ones (the President, when the General Secretary is the sender). Emails carry only the number, never the contents. Topics are in `app/grievance.php`.
+Any member can send one and gets a number such as `GRV-2026-0001`. Only the sender and the core members can open it: office bearers, Executive Council and Cadre Council (the `council` column of `members`, or an office bearer's role). The General Secretary or the President replies, and marks it in progress or closed; closing needs a reply. The sender can write again, which opens a closed one. The General Secretary is emailed about new ones (the President, when the General Secretary is the sender). Emails carry only the number, never the contents. Topics are in `app/grievance.php`.
 
 ## What is where
 

@@ -11,8 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 page_top(t('Send a grievance or suggestion', 'शिकायत या सुझाव भेजें'), true);
 show_error($error); ?>
-<?php $readers = implode(', ', array_map(fn($r) => role_names()[$r], REPLIERS)) ?>
-<p><?= t("Your name is recorded and shown with it. Besides you, only these office bearers can read it: $readers.", "आपका नाम इसके साथ दर्ज होगा और दिखेगा। आपके अतिरिक्त केवल ये पदाधिकारी इसे पढ़ सकते हैं: {$readers}।") ?></p>
+<p><?= t('Your name is recorded and shown with it. Besides you, only the core members can read it: the office bearers, the Executive Council and the Cadre Council. The General Secretary or the President replies.', 'आपका नाम इसके साथ दर्ज होगा और दिखेगा। आपके अतिरिक्त केवल कोर सदस्य इसे पढ़ सकते हैं: पदाधिकारी, कार्यकारिणी एवं कैडर काउंसिल। उत्तर महासचिव या अध्यक्ष देंगे।') ?></p>
 <form method="post" action="grievance_new.php">
   <?= csrf_field() ?>
   <fieldset><legend><?= t('This is a', 'यह है') ?></legend>

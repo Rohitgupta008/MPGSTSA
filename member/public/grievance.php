@@ -2,6 +2,7 @@
 require __DIR__ . '/../app/bootstrap.php';
 $m = require_member();
 $g = grievance_for($m, (int) filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT)) ?? not_allowed();
+$replier = in_array($m['role'], REPLIERS, true);
 $own = (int) $g['member_id'] === (int) $m['id'];
 $here = "grievance.php?id={$g['id']}";
 $input = fn(string $k): string => is_string($_POST[$k] ?? null) ? trim(str_replace("\r\n", "\n", $_POST[$k])) : '';
@@ -26,6 +27,7 @@ show_error($error); ?>
 <?php if ($x['body'] !== ''): ?>  <p><?= nl2br(h($x['body'])) ?></p><?php endif ?>
 </article>
 <?php endforeach ?>
+<?php if ($own || $replier): ?>
 <form method="post" action="<?= $here ?>">
   <?= csrf_field() ?>
 <?php if ($own): ?>
@@ -42,5 +44,8 @@ show_error($error); ?>
   </div>
 <?php endif ?>
 </form>
+<?php else: ?>
+<p class="small"><?= t('You can read this as a core member. The General Secretary or the President replies.', 'आप इसे कोर सदस्य के रूप में पढ़ सकते हैं। उत्तर महासचिव या अध्यक्ष देंगे।') ?></p>
+<?php endif ?>
 <p><a href="grievances.php">← <?= t('Back to the list', 'सूची पर वापस') ?></a></p>
 <?php page_end();

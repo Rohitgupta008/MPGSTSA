@@ -1,9 +1,15 @@
 <?php
 declare(strict_types=1);
 
-// The "core members": who can read and answer every grievance, with the sender's name. To let another office
-// bearer in, add the role here; pages and access follow this list.
-const REPLIERS = ['general_secretary', 'president'];
+const REPLIERS = ['general_secretary', 'president'];  // who answers
+
+/** Core members can read every grievance, with the sender's name: office bearers, Executive Council and Cadre Council
+ *  (decided 26 December 2026). Ordinary members and the Guardian Council cannot. */
+function is_core(array $m): bool
+{
+    return $m['council'] !== 'none' || $m['role'] !== 'member';
+}
+
 const MESSAGES_PER_DAY = 20;   // from one sender
 const MESSAGE_LENGTH = 5000;
 
@@ -49,10 +55,10 @@ function my_grievances(array $me): array
     return query(GRIEVANCE_LIST . ' WHERE g.member_id = ? ORDER BY g.id DESC', [$me['id']])->fetchAll();
 }
 
-/** Everything the General Secretary or President can answer: all but their own. Waiting ones first, oldest on top. */
+/** Everything a core member can read: all but their own. Waiting ones first, oldest on top. */
 function others_grievances(array $me): array
 {
-    if (!in_array($me['role'], REPLIERS, true)) return [];
+    if (!is_core($me)) return [];
     return query(GRIEVANCE_LIST . " WHERE g.member_id <> ? ORDER BY g.status = 'closed', waiting DESC, last_at", [$me['id']])->fetchAll();
 }
 
@@ -62,7 +68,7 @@ function waiting_count(array $me): int { return (int) array_sum(array_column(oth
 function grievance_for(array $me, int $id): ?array
 {
     $g = query(GRIEVANCE_LIST . ' WHERE g.id = ?', [$id])->fetch();
-    return $g && ((int) $g['member_id'] === (int) $me['id'] || in_array($me['role'], REPLIERS, true)) ? $g : null;
+    return $g && ((int) $g['member_id'] === (int) $me['id'] || is_core($me)) ? $g : null;
 }
 
 function check_message(string $body, bool $required): ?string
@@ -121,6 +127,7 @@ function write_again(array $me, array $g, string $body): ?string
 /** The General Secretary or President replies, changes the status, or both. */
 function reply(array $me, array $g, string $status, string $body): ?string
 {
+    if (!in_array($me['role'], REPLIERS, true)) not_allowed();
     if (!in_array($status, ['in_progress', 'closed'], true)) return t('Please choose the status.', 'कृपया स्थिति चुनें।');
     $changed = $status !== $g['status'];
     if ($error = check_message($body, $status === 'closed' || !$changed)) return $error;

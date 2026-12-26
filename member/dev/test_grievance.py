@@ -18,7 +18,8 @@ try:
     check('visitors are sent to the login', x.at('login.php'))
     x.post('login.php', email='member@example.com'); x.post('verify.php', code=last_code())
     check('and come back to the page after logging in', x.at('grievances.php'))
-    m, t, g, p = x, enter('treasurer'), enter('gs'), enter('president')
+    m, t, g, p, o = x, enter('treasurer'), enter('gs'), enter('president'), enter('other')
+    core = {'Treasurer': t, 'Executive Council member': enter('executive'), 'Cadre Council member': enter('cadre')}
 
     for what, change in [('no type', dict(kind='')), ('an unknown topic', dict(topic='x')), ('no title', dict(subject=' ')), ('a title too long', dict(subject='a' * 151)), ('no details', dict(body='')), ('details too long', dict(body='a' * 5001))]:
         m.go('grievance_new.php'); m.post('grievance_new.php', **{**NEW, **change})
@@ -30,9 +31,15 @@ try:
     check('the emails do not reveal the contents or, to the officer, the sender', 'posting' not in newest(2) and 'Private' not in newest(2) and 'Test Member' not in newest())
     check('typed text cannot insert code into the page', '<script>alert' not in m.html and '<i>posting' not in m.html and '&lt;script&gt;' in m.html)
 
-    t.go(url); check('the Treasurer cannot open it', t.status == 403)
-    t.post(url, body='x', status='closed'); check('or answer it', status(i) == 'received')
-    t.go('grievances.php'); check('or see it in the list', 'posting' not in t.html)
+    o.go(url); check('another ordinary member cannot open it', o.status == 403)
+    o.go('grievances.php'); check('or see it in the list', 'posting' not in o.html)
+    for who, c in core.items():
+        c.go('grievances.php'); seen = 'posting' in c.html and 'Test Member' in c.html
+        c.go(url); check(f'the {who} can read it, with the name', seen and 'second line' in c.html and 'Test Member' in c.html)
+        check(f'the {who} has no reply form', 'name="body"' not in c.html)
+        c.go('grievance_new.php'); c.post(url, body='x', status='closed'); check(f'and cannot reply', c.status == 403 and status(i) == 'received')
+    sql("UPDATE members SET council='none' WHERE member_no='TEST-007'"); c.go(url); check('leaving the council ends access at once', c.status == 403)
+    sql("UPDATE members SET council='cadre' WHERE member_no='TEST-007'")
     out = Browser(); out.go(url)
     check('a visitor cannot open it', out.at('login.php'))
     g.go('grievances.php'); p.go('grievances.php')
@@ -51,12 +58,13 @@ try:
     j = sql("SELECT MAX(id) FROM grievances"); own = f'grievance.php?id={j}'
     check("the General Secretary's own suggestion goes to the President", 'SUG-' in g.html and 'president@example.com' in newest())
     g.go(own); g.post(own, body='me', status='closed'); check('and cannot be closed by its sender', status(j) == 'received')
-    m.go(own); check('a member cannot open it', m.status == 403)
+    m.go(own); check("a member cannot open it", m.status == 403)
     m.go(url); m.go(url, {'csrf': 'wrong', 'body': 'forged'}); check('a forged message is refused', sql(f"SELECT COUNT(*) FROM grievance_messages WHERE grievance_id={i} AND body='forged'") == '0')
     sql(f"INSERT INTO grievance_messages (grievance_id, member_id, author, body) SELECT {i}, g.member_id, 'sender', 'fill' FROM grievances g JOIN (SELECT 1 FROM members a JOIN members b LIMIT 20) z WHERE g.id={i}")
     m.go(url); m.post(url, body='one more'); check('more than 20 messages a day are refused', 'many messages today' in m.html)
-    for l, names in (('en', 'General Secretary, President.'), ('hi', 'महासचिव, अध्यक्ष।')):
+    for l, names in (('en', 'the Executive Council and the Cadre Council.'), ('hi', 'पदाधिकारी, कार्यकारिणी एवं कैडर काउंसिल।')):
         m.go('grievance_new.php?lang=' + l); check(f'the form says who can read it ({l})', names in m.html)
     m.go(url + '&lang=hi'); check('the Hindi page works', 'स्थानांतरण' in m.html and 'प्राप्त' in m.html)
-finally: clean()
+finally:
+    sql("UPDATE members SET council='cadre' WHERE member_no='TEST-007'"); clean()
 finish()

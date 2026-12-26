@@ -3,7 +3,6 @@ require __DIR__ . '/../app/bootstrap.php';
 $m = require_member();
 $mine = my_grievances($m);
 $others = others_grievances($m);
-$replier = in_array($m['role'], REPLIERS, true);
 
 function show_list(array $list, bool $names): void
 {
@@ -17,7 +16,7 @@ function show_list(array $list, bool $names): void
 }
 
 page_top(t('Grievances and suggestions', 'शिकायतें एवं सुझाव'), true);
-if ($replier):
+if (is_core($m)):
     $open = array_filter($others, fn($g) => $g['status'] !== 'closed');
     $closed = array_reverse(array_filter($others, fn($g) => $g['status'] === 'closed')); ?>
 <h2><?= t('From members', 'सदस्यों से') ?></h2>

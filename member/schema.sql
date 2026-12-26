@@ -6,6 +6,8 @@ CREATE TABLE members (
   designation VARCHAR(120) NOT NULL DEFAULT '',
   posting     VARCHAR(120) NOT NULL DEFAULT '',
   role        ENUM('member','treasurer','general_secretary','president') NOT NULL DEFAULT 'member',
+  -- Makes someone a core member, who can read grievances. The Treasurer, General Secretary and President always are.
+  council     ENUM('none','office_bearer','executive','cadre') NOT NULL DEFAULT 'none',
   status      ENUM('active','inactive') NOT NULL DEFAULT 'active',
   created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) DEFAULT CHARSET=utf8mb4;
@@ -66,7 +68,7 @@ CREATE TABLE application_log (
   FOREIGN KEY (member_id) REFERENCES members (id)
 ) DEFAULT CHARSET=utf8mb4;
 
--- Grievances and suggestions. Only the sender, the General Secretary and the President can open one.
+-- Grievances and suggestions. Only the sender and the core members can open one.
 CREATE TABLE grievances (
   id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   member_id  INT UNSIGNED NOT NULL,
