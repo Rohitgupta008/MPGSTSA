@@ -62,15 +62,14 @@ jobs:
       - uses: actions/checkout@v7
       - name: Start the test login
         run: |
-          echo "APACHE_RUN_USER=#$(id -u)" >> "$GITHUB_ENV"
-          export APACHE_RUN_USER="#$(id -u)"
+          chmod -R a+rwX .
           docker compose up -d --build --quiet-pull
       - name: Test the login
         run: |
           set -o pipefail
           for t in hosting login apply grievance document member; do
             echo "::group::test_$t"
-            if ! python3 -u dev/test_$t.py 2>&1 | tee log.txt; then
+            if ! sudo python3 -u dev/test_$t.py 2>&1 | tee log.txt; then
               echo '::endgroup::'
               echo "::error title=test_$t failed::$( (grep -E '^FAIL|<small>' log.txt; tail -n 5 log.txt) | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
               exit 1

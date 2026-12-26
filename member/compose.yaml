@@ -7,7 +7,6 @@ services:
     volumes: [".:/var/www/member"]
     environment:
       APP_ENV: local
-      APACHE_RUN_USER: ${APACHE_RUN_USER:-www-data}  # GitHub's tests set this, to share files with the server
       APP_KEY: local-test-key-not-for-the-real-website
       DB_HOST: db
       DB_NAME: mpgstsa

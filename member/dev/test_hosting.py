@@ -107,12 +107,13 @@ def main():
         config.write_text(s, encoding='utf-8')
         time.sleep(3.5)  # PHP may keep the earlier file for up to three seconds
 
+    if LINUX: run('chmod', '-R', 'a+rwX', str(tmp))  # the server in the container is another user
     run('docker', 'network', 'create', WEB)
     run('docker', 'run', '-d', '--rm', '--name', DB, '--network', WEB, '-e', 'MARIADB_DATABASE=d', '-e', 'MARIADB_USER=u',
         '-e', 'MARIADB_PASSWORD=db-test-only', '-e', 'MARIADB_RANDOM_ROOT_PASSWORD=1', 'mariadb:11.4')
     # Port 465 means "encrypted from the start", so inside the container it leads to the pretend server.
     run('docker', 'run', '-d', '--rm', '--name', WEB, '--network', WEB, '-p', f'127.0.0.1:{PORT}:443', '-p', '127.0.0.1:8081:80',
-        *(['--add-host', 'host.docker.internal:host-gateway', '--add-host', 'gateway.docker.internal:host-gateway', '-e', f'APACHE_RUN_USER=#{os.getuid()}'] if LINUX else []),
+        *(['--add-host', 'host.docker.internal:host-gateway', '--add-host', 'gateway.docker.internal:host-gateway'] if LINUX else []),
         '-e', 'SSL_CERT_FILE=/tls/cert.pem', '-v', f'{members}:/srv/members', '-v', f'{old}:/srv/deploys/v1', '-v', f'{new}:/srv/deploys/v2', '-v', f'{tmp}:/tls:ro',
         '-v', f'{tmp / "site.conf"}:/etc/apache2/sites-available/000-default.conf:ro',
         'mpgstsa-member-web', 'sh', '-c', 'ln -s v1 /srv/deploys/current && a2enmod -q ssl rewrite && apache2-foreground')
