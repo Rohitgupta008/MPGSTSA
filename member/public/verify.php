@@ -22,4 +22,5 @@ $email = '<b>' . h($_SESSION['code_email']) . '</b>';
   <button><?= $applying ? t('Continue', 'आगे बढ़ें') : t('Log in', 'लॉगिन करें') ?></button>
 </form>
 <p class="small"><a href="<?= $applying ? 'apply.php' : 'login.php' ?>"><?= t('Use another email or ask for a new code', 'दूसरा ईमेल दें या नया कोड माँगें') ?></a></p>
+<?php if (!$applying): ?><p class="small"><?= t('Applied, but not approved yet? Login opens after approval.', 'आवेदन किया है, पर अभी स्वीकृत नहीं? लॉगिन स्वीकृति के बाद खुलेगा।') ?> <a href="apply.php?status=1"><?= t('Check application status', 'आवेदन की स्थिति देखें') ?></a></p><?php endif ?>
 <?php page_end();

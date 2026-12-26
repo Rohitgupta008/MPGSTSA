@@ -52,3 +52,4 @@ summary{cursor:pointer;color:var(--deep);font-weight:600}
 .steps li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border:2px solid #b9c6cb;border-radius:50%}
 .steps .done{color:var(--ink);font-weight:600}
 .steps .done::before{content:"✓";border-color:var(--green);background:var(--green);color:#fff;font-size:.8rem;line-height:17px;text-align:center}
+button.danger{width:auto;border-color:#b3261e;background:#b3261e}

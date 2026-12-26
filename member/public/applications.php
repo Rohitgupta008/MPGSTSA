@@ -11,5 +11,10 @@ if (!$list) echo '<p>' . t('Nothing is waiting for you.', 'आपके लि�
     <small><?= h($a['designation']) ?>, <?= h($a['posting']) ?> · <?= t('sent', 'प्रेषित') ?> <?= show_date($a['sent_at']) ?></small></a></li>
 <?php endforeach ?>
 </ul>
+<?php $rejected = $m['role'] === 'general_secretary' ? query("SELECT * FROM applications WHERE status = 'rejected' ORDER BY id DESC")->fetchAll() : [];
+if ($rejected): ?>
+<details><summary><?= t('Rejected applications', 'अस्वीकृत आवेदन') ?> (<?= count($rejected) ?>)</summary>
+<ul class="queue"><?php foreach ($rejected as $a): ?><li><a href="application.php?id=<?= $a['id'] ?>"><b><?= h($a['name']) ?></b> <?= application_no($a) ?></a></li><?php endforeach ?></ul></details>
+<?php endif ?>
 <p><a href="index.php">← <?= t('My page', 'मेरा पृष्ठ') ?></a></p>
 <?php page_end();

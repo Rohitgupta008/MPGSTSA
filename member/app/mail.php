@@ -36,6 +36,18 @@ function mail_code(string $email, string $name, string $code): void
         MAIL);
 }
 
+/** For someone who tries the member login before their application is approved. */
+function mail_not_yet_member(array $a): void
+{
+    $no = application_no($a);
+    send_mail($a['email'], "Your MPGSTSA application $no", <<<MAIL
+        Dear {$a['name']},
+
+        You tried Member login, but it opens only after your membership is approved. To see your application $no, choose "Check application status" on the login page and enter this email address.
+        आपने सदस्य लॉगिन का प्रयास किया, परंतु यह सदस्यता स्वीकृत होने के बाद ही खुलेगा। अपना आवेदन $no देखने हेतु लॉगिन पृष्ठ पर "आवेदन की स्थिति देखें" चुनें और यही ईमेल पता दर्ज करें।
+        MAIL);
+}
+
 function mail_already_member(string $email, string $name): void
 {
     send_mail($email, 'You are already a member of MPGSTSA', <<<MAIL

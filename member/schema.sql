@@ -48,7 +48,7 @@ CREATE TABLE applications (
   payment_on        DATE         NOT NULL,
   id_card           VARCHAR(40)  NOT NULL,
   photo             VARCHAR(40)  NOT NULL,
-  status            ENUM('submitted','returned','approved') NOT NULL DEFAULT 'submitted',
+  status            ENUM('submitted','returned','approved','rejected') NOT NULL DEFAULT 'submitted',
   payment_confirmed TINYINT(1)   NOT NULL DEFAULT 0,
   KEY (status, payment_confirmed),
   KEY (payment_ref)
@@ -59,7 +59,7 @@ CREATE TABLE application_log (
   id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   application_id INT UNSIGNED NOT NULL,
   member_id      INT UNSIGNED NULL,
-  action         ENUM('submitted','payment_confirmed','returned','approved') NOT NULL,
+  action         ENUM('submitted','payment_confirmed','returned','approved','rejected') NOT NULL,
   note           VARCHAR(500) NOT NULL DEFAULT '',
   created_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (application_id) REFERENCES applications (id) ON DELETE CASCADE,

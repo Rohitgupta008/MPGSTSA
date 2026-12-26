@@ -160,6 +160,19 @@ function waiting_for(string $role, int $id): ?array
     return $a && $a['status'] === 'submitted' && (bool) $a['payment_confirmed'] === ($role === 'general_secretary') ? $a : null;
 }
 
+/** A rejected application, which only the General Secretary can open again, by returning it to the applicant. */
+function rejected_one(string $role, int $id): ?array
+{
+    $a = application_by('id', $id);
+    return $a && $a['status'] === 'rejected' && $role === 'general_secretary' ? $a : null;
+}
+
+/** The latest reason given for returning or rejecting an application. */
+function last_reason(array $a): string
+{
+    return (string) query("SELECT note FROM application_log WHERE application_id = ? AND action = ? ORDER BY id DESC LIMIT 1", [$a['id'], $a['status']])->fetchColumn();
+}
+
 /** The Treasurer's or General Secretary's decision. Returns an error message, or null. */
 function decide(array $member, array $a, string $action, string $note, string $member_no): ?string
 {
@@ -167,8 +180,10 @@ function decide(array $member, array $a, string $action, string $note, string $m
     $paid = (int) $a['payment_confirmed'];
     $no = application_no($a);
     $taken = t('This application has already been dealt with.', 'इस आवेदन पर कार्यवाही हो चुकी है।');
-    $still = "WHERE id = ? AND status = 'submitted' AND payment_confirmed = $paid";
-    if ($action === 'return' && ($note === '' || mb_strlen($note) > 500)) return t('Please write the reason, in at most 500 characters.', 'कृपया कारण लिखें, अधिकतम 500 अक्षरों में।');
+    $from = $action === 'return' && $a['status'] === 'rejected' ? 'rejected' : 'submitted';
+    $still = "WHERE id = ? AND status = '$from' AND payment_confirmed = $paid";
+    $needs_reason = in_array($action, ['return', 'reject'], true);
+    if ($needs_reason && ($note === '' || mb_strlen($note) > 500)) return t('Please write the reason, in at most 500 characters.', 'कृपया कारण लिखें, अधिकतम 500 अक्षरों में।');
     if ($action === 'approve' && !preg_match('/^[A-Za-z0-9\/-]{1,20}$/', $member_no)) return t('Please enter the new member number.', 'कृपया नया सदस्य क्रमांक दर्ज करें।');
 
     db()->beginTransaction();
@@ -177,6 +192,7 @@ function decide(array $member, array $a, string $action, string $note, string $m
             $action === 'return' => query("UPDATE applications SET status = 'returned' $still", [$id]),
             $action === 'confirm' && $member['role'] === 'treasurer' => query("UPDATE applications SET payment_confirmed = 1 $still", [$id]),
             $action === 'approve' && $member['role'] === 'general_secretary' => query("UPDATE applications SET status = 'approved' $still", [$id]),
+            $action === 'reject' && $member['role'] === 'general_secretary' => query("UPDATE applications SET status = 'rejected' $still", [$id]),
             default => not_allowed(),
         };
         if (!$done->rowCount()) { db()->rollBack(); return $taken; }
@@ -184,7 +200,7 @@ function decide(array $member, array $a, string $action, string $note, string $m
             query('INSERT INTO members (member_no, name, email, designation, posting) VALUES (?, ?, ?, ?, ?)',
                 [$member_no, $a['name'], $a['email'], $a['designation'], $a['posting']]);
         }
-        log_action($id, (int) $member['id'], ['return' => 'returned', 'confirm' => 'payment_confirmed', 'approve' => 'approved'][$action], $action === 'return' ? $note : '');
+        log_action($id, (int) $member['id'], ['return' => 'returned', 'confirm' => 'payment_confirmed', 'approve' => 'approved', 'reject' => 'rejected'][$action], $needs_reason ? $note : '');
         db()->commit();
     } catch (PDOException $e) {
         db()->rollBack();
@@ -193,6 +209,7 @@ function decide(array $member, array $a, string $action, string $note, string $m
     }
     if ($action === 'confirm') notify_role('general_secretary', "Application to approve: $no", 'The Treasurer has confirmed the payment for a membership application. It is waiting for your approval. Please log in to the member area.');
     if ($action === 'return') notify($a['email'], "Please correct your application $no", "Dear {$a['name']},\n\nYour membership application $no was returned for correction. Reason:\nआपका सदस्यता आवेदन $no सुधार हेतु लौटाया गया है। कारण:\n\n$note\n\nPlease open the application page again with this email address, correct it and send it.\nकृपया इसी ईमेल पते से आवेदन पृष्ठ पुनः खोलें, सुधार करें और भेजें।");
+    if ($action === 'reject') notify($a['email'], "Your application $no was not accepted", "Dear {$a['name']},\n\nYour membership application $no was not accepted. Reason:\nआपका सदस्यता आवेदन $no स्वीकार नहीं किया गया है। कारण:\n\n$note\n\nIf you have a question about this or about the fee you paid, please contact the association.\nइस संबंध में या जमा शुल्क के संबंध में प्रश्न हो तो कृपया संघ से संपर्क करें।");
     if ($action === 'approve') notify($a['email'], 'Your MPGSTSA membership is approved', "Dear {$a['name']},\n\nYour membership is approved. Your member number is $member_no. You can now log in with this email address.\nआपकी सदस्यता स्वीकृत हो गई है। आपका सदस्य क्रमांक $member_no है। अब आप इस ईमेल पते से लॉगिन कर सकते हैं।");
     return null;
 }

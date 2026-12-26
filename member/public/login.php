@@ -20,5 +20,6 @@ show_error($error);
   <input id="email" name="email" type="email" autocomplete="email" maxlength="190" required autofocus value="<?= h($email) ?>">
   <button><?= t('Send login code', 'लॉगिन कोड भेजें') ?></button>
 </form>
+<p class="small"><?= t('Applied for membership?', 'सदस्यता हेतु आवेदन किया है?') ?> <a href="apply.php?status=1"><?= t('Check application status', 'आवेदन की स्थिति देखें') ?></a></p>
 <p class="small"><?= t('Not a member yet?', 'अभी सदस्य नहीं हैं?') ?> <a href="<?= SITE_URL ?>join/"><?= t('How to join', 'सदस्य कैसे बनें') ?></a></p>
 <?php page_end();

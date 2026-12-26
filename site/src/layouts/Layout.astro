@@ -103,7 +103,7 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
   // language and text size: remembered from page to page
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   // links to the member area open it in the same language
-  const memberLang = l => document.querySelectorAll('a[data-login]').forEach(a => { if (a.host !== location.host) a.search = '?lang=' + l; });
+  const memberLang = l => document.querySelectorAll('a[data-login]').forEach(a => { if (a.host !== location.host) { const q = new URLSearchParams(a.search); q.set('lang', l); a.search = q; } });
   const setLang = l => {
     document.querySelectorAll('.lang').forEach(x => { x.classList.toggle('on', x.dataset.lang === l); x.setAttribute('aria-pressed', x.dataset.lang === l); });
     document.documentElement.lang = l;

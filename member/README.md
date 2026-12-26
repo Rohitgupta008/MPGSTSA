@@ -28,7 +28,7 @@ Made-up members: `member@example.com`, `treasurer@example.com`, `gs@example.com`
 2. The Treasurer confirms the payment. The Treasurer sees only the name, designation, posting and payment.
 3. The General Secretary sees everything, and enters a member number to approve.
 
-Either can return the application with a reason; the applicant corrects it on the same page. A confirmed payment stays confirmed unless its details change. Every step is kept in the history.
+Either can return the application with a reason; the applicant corrects it on the same page. The General Secretary can also reject it with a reason, and can open a rejected one again by returning it. Applicants follow their progress under "Check application status" on the Join and login pages. A confirmed payment stays confirmed unless its details change. Every step is kept in the history.
 
 After `schema.sql` changes, recreate the test database: `docker compose down -v`, then start again.
 

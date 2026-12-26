@@ -15,8 +15,8 @@ import { bank, eligible, fees, upi, u, applyUrl } from '../data/site';
     <T as="h2" en="New membership" hi="नवीन सदस्यता" />
     <T as="p" en="To become a member, submit the prescribed application form. The application is valid only with the membership fee of ₹2,000, paid into the association's bank account. The annual contribution of ₹5,000 is separate and compulsory for members." hi="MPGSTSA की नवीन सदस्यता ग्रहण करने हेतु निर्धारित आवेदन पत्र प्रस्तुत करना अनिवार्य है। आवेदन की वैधता हेतु ₹2,000 सदस्यता शुल्क संघ के बैंक खाते में जमा करना आवश्यक है। सदस्यों के लिए ₹5,000 का अनिवार्य वार्षिक अंशदान पृथक से देय होगा।" />
     {applyUrl && <>
-      <T as="p" en="Apply online: check your email address, fill in the form, and add your identity card, photograph and payment reference. You can follow the progress on the same page." hi="ऑनलाइन आवेदन करें: ईमेल पते की जाँच करें, आवेदन पत्र भरें, तथा पहचान-पत्र, छायाचित्र एवं भुगतान संदर्भ जोड़ें। आवेदन की स्थिति उसी पृष्ठ पर देख सकते हैं।" />
-      <p class="btnrow"><a class="btn primary" href={applyUrl} data-login><T en="Apply online" hi="ऑनलाइन आवेदन करें" /></a></p>
+      <T as="p" en="Apply online: check your email address, fill in the form, and add your identity card, photograph and payment reference. Already applied? Use Check application status." hi="ऑनलाइन आवेदन करें: ईमेल पते की जाँच करें, आवेदन पत्र भरें, तथा पहचान-पत्र, छायाचित्र एवं भुगतान संदर्भ जोड़ें। पहले आवेदन कर चुके हैं? आवेदन की स्थिति देखें चुनें।" />
+      <p class="btnrow"><a class="btn primary" href={applyUrl} data-login><T en="Apply online" hi="ऑनलाइन आवेदन करें" /></a><a class="btn line" href={`${applyUrl}?status=1`} data-login><T en="Check application status" hi="आवेदन की स्थिति देखें" /></a></p>
       <T as="h2" en="Or use the printed form" hi="अथवा मुद्रित आवेदन पत्र का उपयोग करें" />
     </>}
     <ol>

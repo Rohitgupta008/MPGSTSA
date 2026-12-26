@@ -44,6 +44,8 @@ function request_code(string $email, string $purpose): ?string
     $_SESSION['code_purpose'] = $purpose;
     if ($usable) mail_code($email, $member['name'] ?? '', $code);
     elseif ($purpose === 'apply') mail_already_member($email, $member['name']);
+    // Only the owner of the address learns of the application; the page says the same to everyone.
+    elseif (($a = application_by('email', $email)) && $a['status'] !== 'approved') mail_not_yet_member($a);
     return null;
 }
 
