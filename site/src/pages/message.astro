@@ -3,13 +3,52 @@ import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import T from '../components/T.astro';
 import { u } from '../data/site';
+// The President's own words, exactly as supplied (English only so far).
 ---
 <Layout title="President's Message">
-<PageHead title={["President's Message", 'अध्यक्ष का संदेश']} />
+<PageHead title={["President's Message", 'अध्यक्ष का संदेश']} intro={['MPGSTSA: Welcoming 2027', 'MPGSTSA: वर्ष 2027 का स्वागत']} />
 <section class="band-white"><div class="wrap profile">
-  <img src={u('img/people/sanjay-singh.webp')} width="320" height="320" alt="Dr. Sanjay Singh" />
-  <div class="prose"><T as="p" en="[Placeholder] The President’s full message will be added here once received." hi="[Placeholder] अध्यक्ष महोदय का पूरा संदेश प्राप्त होने पर यहाँ जोड़ा जाएगा।" />
-  <p><T as="b" en="Dr. Sanjay Singh" hi="डॉ. संजय सिंह" /><br /><T en="President, MPGSTSA" hi="अध्यक्ष, MPGSTSA" /></p>
-  <p class="btnrow"><a class="btn line" href={u('leadership/sanjay-singh/')}><T en="View profile →" hi="परिचय देखें →" /></a></p></div>
+  <div>
+    <img class="portrait" src={u('img/people/sanjay-singh.webp')} width="320" height="320" alt="Dr. Sanjay Singh" />
+    <p><T as="b" en="Dr. Sanjay Singh" hi="डॉ. संजय सिंह" /><br /><T en="President, MPGSTSA" hi="अध्यक्ष, MPGSTSA" /></p>
+    <p class="btnrow"><a class="btn line" href={u('leadership/sanjay-singh/')}><T en="View profile" hi="परिचय देखें" /></a><a class="btn line" href={u('docs/presidential-message-2027.pdf')} target="_blank"><T en="Message (PDF)" hi="संदेश (PDF)" /></a></p>
+  </div>
+  <div class="prose letter" lang="en">
+    <p class="motto">A New Year • A New Vision • A Renewed Commitment</p>
+    <p><b>Respected Seniors, Esteemed Colleagues and Beloved Companions,</b></p>
+    <p>As we step into the New Year 2027, let us celebrate not merely the arrival of another year, but the beginning of a new era of progressive thinking, institutional transformation, collective aspirations and shared accomplishments.</p>
+    <p>Having inherited a glorious legacy of over five decades, we must now endeavour to build an even more vibrant, inclusive, innovative, responsive and futuristic Association.</p>
+    <h2>Our Vision for 2027 and Beyond</h2>
+    <h3>1. Welcoming New Ideas and Innovations</h3>
+    <p>Let us cultivate an institutional environment where new ideas are welcomed, innovations are encouraged, constructive differences are respected, and every meaningful aspiration finds an opportunity for expression and accomplishment.</p>
+    <h3>2. Executive Leadership under Experienced Guardianship</h3>
+    <p>Let us move forward through a dynamic and responsive Executive Council, enriched by the wisdom, experience and visionary guidance of our respected seniors through the Guardian Council — harmonising the wisdom of experience with the enthusiasm of emerging leadership.</p>
+    <h3>3. Inclusiveness through the Cadre Council</h3>
+    <p>Let us accord special attention to our beloved companions and fellow Assistant Commissioners — representing the foundational cadre of our Association, last in the cadre hierarchy but certainly never the least in our collective consciousness.</p>
+    <p>Through the Cadre Council, let us ensure their meaningful participation, rightful representation, professional advancement and institutional empowerment.</p>
+    <h2>From Individual Aspirations to Collective Accomplishments</h2>
+    <p>Let us envision an Association where:</p>
+    <ul>
+      <li>Common concerns become our collective commitments.</li>
+      <li>Individual achievements become occasions of collective celebration.</li>
+      <li>Personal grievances are addressed with genuine empathy, sensitivity and solidarity.</li>
+      <li>Festivities are celebrated with shared enthusiasm, affection and fraternity.</li>
+      <li>Professional excellence is encouraged, recognised and honoured.</li>
+      <li>Every member feels heard, valued, respected and represented.</li>
+    </ul>
+    <p>Let us not merely be an Association of officers, but a fraternity of individuals connected by mutual respect, shared responsibilities, collective aspirations and an enduring sense of belonging.</p>
+    <p>Our institutional strength shall not be measured merely by the stature of our leadership, but by the dignity, confidence, happiness and empowerment of every member.</p>
+    <h2>Towards an Era of Shared Glories</h2>
+    <p>When wisdom guides our leadership, innovation inspires our actions, empathy defines our relationships, and solidarity strengthens our collective endeavours, our deserving EXCELLENCE, SUCCESS, JOY, HAPPINESS and ACHIEVEMENTS shall no longer remain mere aspirations.</p>
+    <p><b>They shall become the inevitable outcomes of our collective commitment, paving the way towards an era of emphatic and enduring GLORIES.</b></p>
+    <p>Let 2027 be remembered as the year in which we not only envisioned institutional transformation but collectively embarked upon its realisation.</p>
+    <p class="motto">Let us Think Together.<br />Let us Aspire Together.<br />Let us Endeavour Together.<br />Let us Achieve Together.<br />Let us Celebrate Together.</p>
+    <p>Because our individual aspirations find their greatest strength in our collective accomplishments.</p>
+    <p class="motto">I, You, We for Us.</p>
+    <p>Wishing every member and their beloved family a joyous, prosperous, healthy, harmonious and professionally fulfilling New Year 2027.</p>
+    <p>With profound regards, affection and unwavering commitment,</p>
+    <p><b>Dr. Sanjay Singh</b><br />President, MPGSTSA<br />Madhya Pradesh GST and State Taxation Service Association</p>
+    <p><i>Over Five Decades of Shared Glories and Commitment — Towards a More Glorious Tomorrow.</i></p>
+  </div>
 </div></section>
 </Layout>

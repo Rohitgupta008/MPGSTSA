@@ -50,7 +50,18 @@ export const people: Record<string, Person> = {
     office: 'AEB-A, Indore', education: 'B.Com', interests: 'Basketball',
   },
   'shiv-pratap-singh': { name: ['Shri Shiv Pratap Singh', 'श्री शिव प्रताप सिंह'], post: AC },
-  'seemant-saxena': { name: ['Shri Seemant Saxena', 'श्री सीमांत सक्सेना'], post: AC },
+  'simant-saxena': {
+    name: ['Shri Simant Saxena', 'श्री सीमांत सक्सेना'], post: AC, photo: true, joined: '4 January 2018',
+    office: 'AEB Bhopal', education: 'MBA (Finance and International Business Management)',
+    interests: 'Playing tennis and squash, listening to music',
+    about: ['Eternal optimist.'],
+    achievements: [
+      'University Gold Medalist in graduation and post-graduation.',
+      'Awarded the National Scholarship for post-graduation studies by the HRD Ministry, Government of India.',
+      'Governor’s Scholarship holder for post-graduation studies.',
+      'Participated in the Republic Day Camp (NCC), Rajpath, New Delhi.',
+    ],
+  },
   'akhilesh-yaduvanshi': {
     name: ['Shri Akhilesh Yaduvanshi', 'श्री अखिलेश यदुवंशी'], post: AC, photo: true, joined: '2 April 2018',
     office: 'Office of the Assistant Commissioner, State Tax, Circle 1, Indore', education: 'MA History', interests: 'Cricket, badminton',
@@ -133,7 +144,7 @@ export const bearers: Seat[] = [
   ['shailendra-singh-bundela', ['Treasurer', 'कोषाध्यक्ष']],
   ['vinay-rawat', ['Auditor', 'अंकेक्षक']],
   ['shiv-pratap-singh', ['Joint Secretary', 'संयुक्त सचिव']],
-  ['seemant-saxena', ['Joint Secretary', 'संयुक्त सचिव']],
+  ['simant-saxena', ['Joint Secretary', 'संयुक्त सचिव']],
 ];
 export const ecMembers: Seat[] = [
   ['akhilesh-yaduvanshi', M], ['mohammad-yusuf-khan', M], ['indresh-tiwari', M], ['raunak-dubey', M],

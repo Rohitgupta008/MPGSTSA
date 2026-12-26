@@ -7,12 +7,12 @@ import { bearers, ecMembers, cadre, guardian, general, divisions } from '../../d
 ---
 <Layout title="Leadership" section="leadership/">
 <PageHead title={['Leadership', 'नेतृत्व']} intro={['Office bearers and members of the councils. Select a person with a photo to see their profile.', 'पदाधिकारी एवं काउंसिल सदस्य। परिचय देखने हेतु फ़ोटो वाले सदस्य को चुनें।']} />
-<section class="band-white" id="executive"><div class="wrap">
+<section class="band-white" id="bearers"><div class="wrap">
   <T as="h2" class="h2" en="Office Bearers" hi="पदाधिकारी" /><People seats={bearers} />
-  <T as="h2" class="h2" en="Executive Council members" hi="कार्यकारिणी सदस्य" /><People seats={ecMembers} />
 </div></section>
+<section class="band-pale" id="guardian"><div class="wrap"><T class="tag" en="Proposed" hi="प्रस्तावित" /><T as="h2" class="h2" en="Guardian Council" hi="गार्जियन काउंसिल" /><T as="p" en="Proposed under Section 14(B) of the Constitution by way of amendment." hi="संविधान की धारा 14(B) के अंतर्गत संशोधन द्वारा प्रस्तावित।" /><People seats={guardian} /></div></section>
+<section class="band-white" id="executive"><div class="wrap"><T as="h2" class="h2" en="Executive Council members" hi="कार्यकारिणी सदस्य" /><People seats={ecMembers} /></div></section>
 <section class="band-pale" id="cadre"><div class="wrap"><T as="h2" class="h2" en="Cadre Council" hi="कैडर काउंसिल" /><T as="p" en="Formerly the Assistant Commissioners Subcommittee." hi="पूर्व में सहायक आयुक्त उपसमिति।" /><People seats={cadre} /></div></section>
-<section class="band-white" id="guardian"><div class="wrap"><T class="tag" en="Proposed" hi="प्रस्तावित" /><T as="h2" class="h2" en="Guardian Council" hi="गार्जियन काउंसिल" /><T as="p" en="Proposed under Section 14(B) of the Constitution by way of amendment." hi="संविधान की धारा 14(B) के अंतर्गत संशोधन द्वारा प्रस्तावित।" /><People seats={guardian} /></div></section>
 <section id="divisions"><div class="wrap">
   <T as="h2" class="h2" en="Headquarters Council and 15 Divisional Councils" hi="मुख्यालय काउंसिल एवं 15 संभागीय काउंसिल" />
   <T as="p" en="[Placeholder] Names will be added after election or nomination. Each council has a Chairman, a Secretary and three Members." hi="[Placeholder] निर्वाचन या मनोनयन के बाद नाम जोड़े जाएँगे। प्रत्येक काउंसिल में अध्यक्ष, सचिव एवं तीन सदस्य होंगे।" />

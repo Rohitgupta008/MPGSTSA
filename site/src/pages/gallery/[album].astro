@@ -1,17 +1,20 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHead from '../../components/PageHead.astro';
+import T from '../../components/T.astro';
 import { albums, u } from '../../data/site';
 export function getStaticPaths() { return albums.map((a) => ({ params: { album: a.slug }, props: { a } })); }
 const { a } = Astro.props;
-// photos named in `first` lead the album; the rest follow in number order
+// an album can be split into titled groups; otherwise it is shown in number order
 const nums = Array.from({ length: a.count }, (_, i) => i + 1);
-const order = [...(a.first ?? []), ...nums.filter((n) => !a.first?.includes(n))];
-const list = order.map((n) => u(`img/albums/${a.slug}/${String(n).padStart(3, '0')}`));
+const groups = a.groups ?? [[null, nums] as const];
+const all = groups.flatMap(([, n]) => [...n]);
+if (new Set(all).size !== a.count || all.length !== a.count) throw new Error(`Album ${a.slug}: groups must list every photo once`);
+const src = (n: number) => u(`img/albums/${a.slug}/${String(n).padStart(3, '0')}`);
 ---
 <Layout title={a.title[0]} section="activities/">
 <PageHead title={a.title} intro={a.info} trail={[['activities/', ['Activities', 'गतिविधियाँ']], ['gallery/', ['Photo Gallery', 'फ़ोटो गैलरी']]]} />
-<section class="band-white"><div class="wrap"><div class="album">{list.map((s, i) => <button type="button" data-full={`${s}.webp`} aria-label={`Open photo ${i + 1} of ${a.count}`}><img src={`${s}-t.webp`} width="480" height="360" loading="lazy" alt="" /></button>)}</div></div></section>
+<section class="band-white"><div class="wrap">{groups.map(([title, list]) => <>{title && <T as="h2" class="h2" en={title[0]} hi={title[1]} />}<div class="album">{list.map((n) => <button type="button" data-full={`${src(n)}.webp`} aria-label={`Open photo ${all.indexOf(n) + 1} of ${a.count}`}><img src={`${src(n)}-t.webp`} width="480" height="360" loading="lazy" alt="" /></button>)}</div></>)}</div></section>
 <dialog class="box" id="box" aria-label="Photo viewer"><div class="bar2"><span id="pos"></span><button type="button" id="prev" aria-label="Previous photo">←</button><button type="button" id="next" aria-label="Next photo">→</button><button type="button" id="shut">Close</button></div><img id="big" alt="" /></dialog>
 </Layout>
 <script is:inline>

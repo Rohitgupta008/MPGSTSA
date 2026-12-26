@@ -3,9 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import T from '../components/T.astro';
 import { u } from '../data/site';
-const strength = [['Executive Council (EC)', 1, 25], ['Guardian Council (GC)', 1, 11], ['Cadre Council (CC)', 1, 11], ['Headquarters Council (HC)', 1, 5], ['Divisional Councils (DCs)', 15, 75], ['Total', 19, 127], ['Less: common ex officio positions', '', '−6'], ['Net positions', '', 121]];
+const strength = [['Guardian Council (GC)', 1, 11], ['Executive Council (EC)', 1, 25], ['Cadre Council (CC)', 1, 11], ['Headquarters Council (HC)', 1, 5], ['Divisional Councils (DCs)', 15, 75], ['Total', 19, 127], ['Less: common ex officio positions', '', '−6'], ['Net positions', '', 121]];
 const ec = [['President', 1], ['Vice-Presidents', 2], ['General Secretary', 1], ['Treasurer', 1], ['Auditor', 1], ['Joint Secretaries', 2], ['Elected Members', 11], ['Ex officio: Chairman, Vice-Chairman and Secretary of the Guardian Council', 3], ['Ex officio: Chairman, Vice-Chairman and Secretary of the Cadre Council', 3], ['Total', 25]];
-const change = [['EC elected office bearers', 8, 8], ['EC elected members', 7, 11], ['EC ex officio members', 2, 6], ['Executive Council strength', 17, 25], ['Cadre Council strength', 9, 11], ['Guardian Council strength', 11, 11]];
+const change = [['Guardian Council strength', 11, 11], ['EC elected office bearers', 8, 8], ['EC elected members', 7, 11], ['EC ex officio members', 2, 6], ['Executive Council strength', 17, 25], ['Cadre Council strength', 9, 11]];
 ---
 <Layout title="Organisational Structure" section="about/">
 <PageHead title={['Organisational Structure', 'संगठनात्मक संरचना']} intro={['Proposed constitutional amendments, December 2026', 'प्रस्तावित संवैधानिक संशोधन, दिसंबर 2026']} trail={[['about/', ['About Us', 'हमारे बारे में']]]} />
@@ -18,9 +18,10 @@ const change = [['EC elected office bearers', 8, 8], ['EC elected members', 7, 1
   </div>
 </div></section>
 <section class="band-pale"><div class="wrap">
-  <div class="tiles">
-    <div class="tile"><h3>Cadre Council: 11</h3><p>Chairman, Vice-Chairman, Secretary and 8 Members. The three office bearers are ex officio members of the Executive Council.</p></div>
+  <div class="tiles grid4">
     <div class="tile"><h3>Guardian Council: 11</h3><p>Chairman, Vice-Chairman, Secretary and 8 Members: four Additional Commissioners and seven Joint Commissioners. The three office bearers are ex officio members of the Executive Council.</p></div>
+    <div class="tile"><h3>Executive Council: 25</h3><p>Eight elected office bearers, 11 elected members, and six ex officio members from the Guardian and Cadre Councils.</p></div>
+    <div class="tile"><h3>Cadre Council: 11</h3><p>Chairman, Vice-Chairman, Secretary and 8 Members. The three office bearers are ex officio members of the Executive Council.</p></div>
     <div class="tile"><h3>Headquarters and Divisional Councils: 5 each</h3><p>Chairman, Secretary and 3 Members. One Headquarters Council and 15 Divisional Councils.</p></div>
   </div>
 </div></section>

@@ -15,8 +15,15 @@ export const nav: { path: string; label: Pair }[] = [
   { path: 'contact/', label: ['Contact', 'संपर्क'] },
 ];
 
-export const albums: { slug: string; title: Pair; info: Pair; cover: number; count: number; first?: number[] }[] = [
-  { slug: 'agm-2026', title: ['Annual General Meeting (AGM) 2026', 'वार्षिक अधिवेशन (AGM) 2026'], info: ['2 October 2026 · DAVV Auditorium, Takshashila Parisar, Khandwa Road, Indore', '2 अक्टूबर 2026 · DAVV सभागार, तक्षशिला परिसर, खंडवा रोड, इंदौर'], cover: 20, count: counts['agm-2026'], first: [86, 87, 88] },
+export const albums: { slug: string; title: Pair; info: Pair; cover: number; count: number; groups?: [Pair, number[]][] }[] = [
+  { slug: 'agm-2026', title: ['Annual General Meeting (AGM) 2026', 'वार्षिक अधिवेशन (AGM) 2026'], info: ['2 October 2026 · DAVV Auditorium, Takshashila Parisar, Khandwa Road, Indore', '2 अक्टूबर 2026 · DAVV सभागार, तक्षशिला परिसर, खंडवा रोड, इंदौर'], cover: 20, count: counts['agm-2026'], groups: [
+    [['Voting and election desk', 'मतदान एवं निर्वाचन डेस्क'], [86, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 35, 49, 1, 2, 3]],
+    [['Speeches and stage', 'उद्बोधन एवं मंच'], [87, 88, 6, 16, 17, 21, 22, 31, 32, 55, 56, 57, 58, 59]],
+    [['Lamp lighting', 'दीप प्रज्वलन'], [8, 9, 10, 11, 12]],
+    [['Welcome and felicitation', 'स्वागत एवं सम्मान'], [13, 14, 15, 26, 50, 51, 52, 53, 54]],
+    [['Certificate presentation', 'प्रमाण-पत्र वितरण'], [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82]],
+    [['Members and group photos', 'सदस्य एवं समूह चित्र'], [84, 85, 83, 4, 5, 7, 18, 19, 20, 23, 24, 25, 27, 28, 29, 30]],
+  ] },
   { slug: 'gcl-2026', title: ['GCL 2026', 'GCL 2026'], info: ['Cricket event for members, 2026', 'सदस्यों हेतु क्रिकेट आयोजन, 2026'], cover: 4, count: counts['gcl-2026'] },
 ];
 
@@ -39,6 +46,29 @@ export const fees: { membership: Pair; annual: Pair } = {
   annual: ['₹5,000', '₹5,000'],
 };
 
+/** UPI ID for payments. Leave empty until the association confirms it; the Join page then shows it. */
+export const upi = '';
+
+/** Who handles what (association's decision, 26 December 2026). Ids are from people.ts. */
+export const duties: { work: Pair; who: [string, Pair][]; note?: Pair }[] = [
+  { work: ['Confirming payments', 'भुगतान की पुष्टि'], who: [['shailendra-singh-bundela', ['Treasurer', 'कोषाध्यक्ष']]] },
+  { work: ['Approving membership', 'सदस्यता की स्वीकृति'], who: [['vijay-rawat', ['General Secretary', 'महासचिव']]] },
+  { work: ['Replying to grievances', 'शिकायतों का उत्तर'], who: [['vijay-rawat', ['General Secretary', 'महासचिव']], ['sanjay-singh', ['President', 'अध्यक्ष']]], note: ['Primarily the General Secretary', 'मुख्यतः महासचिव द्वारा'] },
+  { work: ['Website administrators', 'वेबसाइट प्रशासक'], who: [['sanjay-singh', ['President', 'अध्यक्ष']], ['vijay-rawat', ['General Secretary', 'महासचिव']]] },
+];
+
+/** Who can join, in the association's own words. */
+export const eligible: Pair = ['Eligible Cadres: Gazetted Officers not below the rank of Assistant Commissioners and Others U/S: 3 - Membership', 'पात्र संवर्ग: सहायक आयुक्त से अनिम्न स्तर के राजपत्रित अधिकारी एवं धारा 3 (सदस्यता) के अंतर्गत अन्य'];
+
+/** Bank account for the membership fee and the annual contribution. */
+export const bank: [Pair, Pair][] = [
+  [["Account holder's name", 'खाताधारक का नाम'], ['MP Sales Tax Gazetted Officers Association, Indore', 'MP Sales Tax Gazetted Officers Association, Indore']],
+  [['Account number', 'खाता क्रमांक'], ['53007398181', '53007398181']],
+  [['Bank', 'बैंक'], ['State Bank of India (SBI)', 'भारतीय स्टेट बैंक (SBI)']],
+  [['Branch', 'शाखा'], ['Market Branch, Indore', 'मार्केट ब्रांच, इंदौर']],
+  [['IFSC code', 'IFSC कोड'], ['SBIN0004241', 'SBIN0004241']],
+];
+
 export const links: [string, string][] = [
   ['MP Commercial Tax Dept', 'https://mptax.mp.gov.in/'],
   ['GST Portal', 'https://www.gst.gov.in/'],
@@ -54,7 +84,7 @@ export const links: [string, string][] = [
 export const soon: { slug: string; title: Pair; text: Pair; login?: boolean; anchors?: [string, Pair][] }[] = [
   { slug: 'souvenir', title: ['Souvenir', 'स्मारिका'], text: ['The latest and past editions of the souvenir will be available here to read and download.', 'स्मारिका के नवीनतम एवं पिछले अंक यहाँ पढ़ने एवं डाउनलोड करने हेतु उपलब्ध होंगे।'], anchors: [['latest', ['Latest Edition', 'नवीनतम अंक']], ['past', ['Past Editions', 'पिछले अंक']]] },
   { slug: 'seniority', login: true, title: ['Seniority List', 'वरिष्ठता सूची'], text: ['Cadre-wise seniority lists will be available here to logged-in members.', 'कैडरवार वरिष्ठता सूचियाँ लॉगिन के बाद सदस्यों को यहाँ उपलब्ध होंगी।'] },
-  { slug: 'grievance', login: true, title: ['Grievance & Suggestion', 'शिकायत एवं सुझाव'], text: ['Members will be able to submit a grievance or suggestion here and follow its progress.', 'सदस्य यहाँ शिकायत या सुझाव दर्ज कर उसकी स्थिति देख सकेंगे।'] },
-  { slug: 'login', login: true, title: ['Member Login', 'सदस्य लॉगिन'], text: ['Member login opens in the next step of this website.', 'सदस्य लॉगिन वेबसाइट के अगले चरण में प्रारंभ होगा।'] },
+  { slug: 'grievance', login: true, title: ['Grievance & Suggestion', 'शिकायत एवं सुझाव'], text: ['Members will be able to submit a grievance or suggestion here and follow its progress. Replies will come primarily from the General Secretary, or from the President.', 'सदस्य यहाँ शिकायत या सुझाव दर्ज कर उसकी स्थिति देख सकेंगे। उत्तर मुख्यतः महासचिव अथवा अध्यक्ष द्वारा दिए जाएँगे।'] },
+  { slug: 'login', login: true, title: ['MPGSTSA: Officials Login', 'MPGSTSA: अधिकारी लॉगिन'], text: ['Officials login opens in the next step of this website.', 'अधिकारी लॉगिन वेबसाइट के अगले चरण में प्रारंभ होगा।'] },
   { slug: 'privacy', title: ['Privacy Policy', 'गोपनीयता नीति'], text: ['The privacy policy will be added once approved by the association.', 'संघ के अनुमोदन के बाद गोपनीयता नीति जोड़ी जाएगी।'] },
 ];

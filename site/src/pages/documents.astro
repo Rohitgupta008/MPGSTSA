@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/PageHead.astro';
+import T from '../components/T.astro';
+import { library } from '../data/library';
+import { u } from '../data/site';
+const ready = [
+  ['Constitution 1977', 'संविधान 1977', 'constitution-1977.pdf'], ['Constitution 1989', 'संविधान 1989', 'constitution-1989.pdf'],
+  ['Constitution 2027 (draft)', 'संविधान 2027 (प्रारूप)', 'constitution-2027-draft.pdf'], ['Membership form', 'सदस्यता आवेदन पत्र', 'membership-form.pdf'],
+  ["President's Message 2027", 'अध्यक्ष का संदेश 2027', 'presidential-message-2027.pdf'], ['Karishini: concept paper', 'करीषिणी: अवधारणा-पत्र', 'karishini-concept-paper.pdf'],
+];
+---
+<Layout title="Documents" section="knowledge/">
+<PageHead title={['Documents', 'दस्तावेज़']} intro={['Read or download. New documents are added as they become available.', 'पढ़ें या डाउनलोड करें। दस्तावेज़ उपलब्ध होने पर जोड़े जाएँगे।']} trail={[['knowledge/', ['Knowledge Centre', 'ज्ञान केंद्र']]]} />
+<section class="band-pale"><div class="wrap tiles">
+  <div class="tile" id="association"><T as="h2" en="Association Documents" hi="संघ के दस्तावेज़" /><ul class="doclist">{ready.map(([e, h, f]) => <li><a href={u(`docs/${f}`)} target="_blank"><T en={e} hi={h} /></a></li>)}</ul></div>
+  {library.map((c) => <div class="tile" id={c.id}><T as="h2" en={c.title[0]} hi={c.title[1]} />
+    {c.docs.length ? <ul class="doclist">{c.docs.map((d) => <li><a href={u(d.href)} target="_blank">{d.name}</a>{d.date && <small>{d.date}</small>}</li>)}</ul>
+      : <T as="p" class="none" en="To be uploaded when available." hi="उपलब्ध होने पर अपलोड किए जाएँगे।" />}</div>)}
+</div></section>
+</Layout>

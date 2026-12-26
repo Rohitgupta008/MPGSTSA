@@ -91,5 +91,5 @@ export const issues: Issue[] = [
 export const timeline: { date: Pair; text: Pair }[] = [
   { date: ['27 October 2026', '27 अक्टूबर 2026'], text: ['Requests sent to the Deputy Chief Minister and Finance & Commercial Tax Minister (GOA/New/Req/23), the Principal Secretary, Commercial Tax (GOA/New/Req/22) and the Commissioner, Commercial Tax (GOA/New/Req/21).', 'माननीय उप मुख्यमंत्री एवं वित्त एवं वाणिज्यिक कर मंत्री (GOA/New/Req/23), प्रमुख सचिव वाणिज्यिक कर (GOA/New/Req/22) एवं आयुक्त वाणिज्यिक कर (GOA/New/Req/21) को अनुरोध पत्र।'] },
   { date: ['10 December 2026', '10 दिसंबर 2026'], text: ['Letter to the Hon’ble Chief Minister (GSTSA/New/Req/24).', 'माननीय मुख्यमंत्री जी को पत्र (GSTSA/New/Req/24)।'] },
-  { date: ['January 2027 (proposed)', 'जनवरी 2027 (प्रस्तावित)'], text: ['To be taken up at the Special General Assembly.', 'विशेष आमसभा में विचारार्थ।'] },
+  { date: ['Present position', 'वर्तमान स्थिति'], text: ['Replies to these letters are awaited. The issues will be taken up at SGM-2027, which is under discussion.', 'इन पत्रों के उत्तर प्रतीक्षित हैं। मुद्दे SGM-2027 में विचारार्थ रखे जाएँगे, जो विचाराधीन है।'] },
 ];

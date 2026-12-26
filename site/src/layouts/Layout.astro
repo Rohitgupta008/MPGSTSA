@@ -37,7 +37,7 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
         <button class="lang on" data-lang="en">English</button>
         <button class="lang" data-lang="hi">हिंदी</button>
       </span>
-      <a href={u('login/')} class="login" data-en="Member Login" data-hi="सदस्य लॉगिन">Member Login</a>
+      <a href={u('login/')} class="login" data-en="MPGSTSA: Officials Login" data-hi="MPGSTSA: अधिकारी लॉगिन">MPGSTSA: Officials Login</a>
     </div>
   </div>
 </div>
@@ -47,16 +47,16 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
     <a href={u('')} class="brand">
       <img src={u('img/logo-128.webp')} width="64" height="64" alt="MPGSTSA logo">
       <div>
-        <div class="hi">मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ</div>
-        <div class="en">Madhya Pradesh GST &amp; State Taxation Service Association</div>
+        <div class="en">MPGSTSA: Madhya Pradesh GST and State Taxation Service Association</div>
+        <div class="hi" lang="hi">मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ</div>
       </div>
     </a>
     <button class="burger" aria-label="Open menu" id="burger">☰</button>
     <nav class="menu" id="menu">
       <ul>
         {nav.map((n) => <li><a href={u(n.path)} class:list={{ active: n.path === section }} aria-current={n.path === section ? 'page' : undefined} data-en={n.label[0]} data-hi={n.label[1]}>{n.label[0]}</a></li>)}
-        <li class="m-only"><a href={u('join/')} data-en="Join the Association →" data-hi="संघ से जुड़ें →">Join the Association →</a></li>
-        <li class="m-only"><a href={u('login/')} data-en="Member Login" data-hi="सदस्य लॉगिन">Member Login</a></li>
+        <li class="m-only"><a href={u('join/')} data-en="Join The MPGSTSA →" data-hi="MPGSTSA से जुड़ें →">Join The MPGSTSA →</a></li>
+        <li class="m-only"><a href={u('login/')} data-en="MPGSTSA: Officials Login" data-hi="MPGSTSA: अधिकारी लॉगिन">MPGSTSA: Officials Login</a></li>
       </ul>
     </nav>
   </div>
@@ -68,16 +68,16 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
   <div class="wrap grid">
     <div>
       <h4>MPGSTSA</h4>
-      <p style="margin:0">मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ<br>Madhya Pradesh GST &amp; State Taxation Service Association</p>
+      <p style="margin:0">Madhya Pradesh GST and State Taxation Service Association<br>मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ</p>
       <p><span data-en="Commercial Tax Headquarters, Moti Bangla Compound,<br>Mahatma Gandhi (MG) Road, Indore – 452007" data-hi="वाणिज्यिक कर मुख्यालय, मोती बँगला कम्पाउण्ड,<br>महात्मा गांधी (MG) रोड, इन्दौर – 452007">Commercial Tax Headquarters, Moti Bangla Compound,<br>Mahatma Gandhi (MG) Road, Indore – 452007</span><br><span data-en="Reg. No. 2135 / 2366 · Since 14 September 1971" data-hi="पंजीयन क्र. 2135 / 2366 · 14 सितंबर 1971 से">Reg. No. 2135 / 2366 · Since 14 September 1971</span></p>
     </div>
     <div>
       <h4 data-en="Association" data-hi="संघ">Association</h4>
-      <ul><li><a href={u('about/')} data-en="About Us" data-hi="हमारे बारे में">About Us</a></li><li><a href={u('constitution/')} data-en="Constitution" data-hi="संविधान">Constitution</a></li><li><a href={u('structure/')} data-en="Organisational Structure" data-hi="संगठनात्मक संरचना">Organisational Structure</a></li><li><a href={u('leadership/')} data-en="Office Bearers" data-hi="पदाधिकारी">Office Bearers</a></li><li><a href={u('join/')} data-en="Join the Association" data-hi="संघ से जुड़ें">Join the Association</a></li></ul>
+      <ul><li><a href={u('about/')} data-en="About Us" data-hi="हमारे बारे में">About Us</a></li><li><a href={u('constitution/')} data-en="Constitution" data-hi="संविधान">Constitution</a></li><li><a href={u('structure/')} data-en="Organisational Structure" data-hi="संगठनात्मक संरचना">Organisational Structure</a></li><li><a href={u('leadership/')} data-en="Office Bearers" data-hi="पदाधिकारी">Office Bearers</a></li><li><a href={u('join/')} data-en="Join The MPGSTSA" data-hi="MPGSTSA से जुड़ें">Join The MPGSTSA</a></li></ul>
     </div>
     <div>
       <h4 data-en="For Officers" data-hi="अधिकारियों हेतु">For Officers</h4>
-      <ul><li><a href={u('members-corner/')} data-en="Members' Corner" data-hi="सदस्य कोना">Members' Corner</a></li><li><a href={u('directory/')} data-en="Member Directory" data-hi="सदस्य सूची">Member Directory</a></li><li><a href={u('knowledge/')} data-en="Knowledge Centre" data-hi="ज्ञान केंद्र">Knowledge Centre</a></li><li><a href={u('grievance/')} data-en="Grievance Portal" data-hi="शिकायत पोर्टल">Grievance Portal</a></li><li><a href={u('issues/')} data-en="Key Issues" data-hi="प्रमुख मुद्दे">Key Issues</a></li></ul>
+      <ul><li><a href={u('members-corner/')} data-en="Members' Corner" data-hi="सदस्य कोना">Members' Corner</a></li><li><a href={u('directory/')} data-en="Member Directory" data-hi="सदस्य सूची">Member Directory</a></li><li><a href={u('knowledge/')} data-en="Knowledge Centre" data-hi="ज्ञान केंद्र">Knowledge Centre</a></li><li><a href={u('documents/')} data-en="Documents" data-hi="दस्तावेज़">Documents</a></li><li><a href={u('grievance/')} data-en="Grievance Portal" data-hi="शिकायत पोर्टल">Grievance Portal</a></li><li><a href={u('issues/')} data-en="Key Issues" data-hi="प्रमुख मुद्दे">Key Issues</a></li></ul>
     </div>
     <div>
       <h4 data-en="Contact" data-hi="संपर्क">Contact</h4>
@@ -87,7 +87,7 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
   </div>
   <div class="wrap bottom">
     <span>© 2026 MPGSTSA. All rights reserved. <span data-en="This is not an official Government website." data-hi="यह शासन की आधिकारिक वेबसाइट नहीं है।">This is not an official Government website.</span></span>
-    <span><a href={u('disclaimer/')}>Disclaimer</a> · <a href={u('privacy/')}>Privacy Policy</a> · <a href={u('sitemap/')}>Sitemap</a> · Last updated: 25 Dec 2026</span>
+    <span><a href={u('disclaimer/')}>Disclaimer</a> · <a href={u('privacy/')}>Privacy Policy</a> · <a href={u('sitemap/')}>Sitemap</a> · Last updated: 26 Dec 2026</span>
   </div>
 </footer>
 

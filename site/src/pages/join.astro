@@ -2,20 +2,37 @@
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import T from '../components/T.astro';
-import { fees, u } from '../data/site';
+import { bank, eligible, fees, upi, u } from '../data/site';
 ---
-<Layout title="Join the Association">
-<PageHead title={['Join the Association', 'संघ से जुड़ें']} intro={['Open to all State GST / State Tax gazetted officers of Madhya Pradesh.', 'मध्यप्रदेश के सभी राज्य जीएसटी / राज्य कर राजपत्रित अधिकारियों हेतु।']} />
+<Layout title="Join The MPGSTSA">
+<PageHead title={['Join The MPGSTSA', 'MPGSTSA से जुड़ें']} intro={eligible} />
 <section class="band-pale"><div class="wrap pair">
   <div class="tile"><T as="h2" en="Membership fee" hi="सदस्यता शुल्क" /><div class="pay">{fees.membership[0]}</div><T as="p" en="One-time, on joining" hi="एक बार, सदस्यता के समय" /></div>
-  <div class="tile"><T as="h2" en="Annual subscription" hi="वार्षिक अंशदान" /><div class="pay">{fees.annual[0]}</div><T as="p" en="Every year" hi="प्रतिवर्ष" /></div>
+  <div class="tile"><T as="h2" en="Annual contribution" hi="वार्षिक अंशदान" /><div class="pay">{fees.annual[0]}</div><T as="p" en="Every year" hi="प्रतिवर्ष" /></div>
 </div></section>
-<section class="band-white"><div class="wrap prose">
+<section class="band-white"><div class="wrap split">
+  <div class="prose">
+    <T as="h2" en="New membership" hi="नवीन सदस्यता" />
+    <T as="p" en="To become a member, submit the prescribed application form. The application is valid only with the membership fee of ₹2,000, paid into the association's bank account. The annual contribution of ₹5,000 is separate and compulsory for members." hi="MPGSTSA की नवीन सदस्यता ग्रहण करने हेतु निर्धारित आवेदन पत्र प्रस्तुत करना अनिवार्य है। आवेदन की वैधता हेतु ₹2,000 सदस्यता शुल्क संघ के बैंक खाते में जमा करना आवश्यक है। सदस्यों के लिए ₹5,000 का अनिवार्य वार्षिक अंशदान पृथक से देय होगा।" />
+    <ol>
+      <T as="li" en="Download and print the form, then fill in all 12 points and sign it." hi="आवेदन पत्र डाउनलोड कर प्रिंट करें, सभी 12 बिंदु भरें एवं हस्ताक्षर करें।" />
+      <T as="li" en="Deposit the membership fee into the bank account shown here." hi="यहाँ दिए गए बैंक खाते में सदस्यता शुल्क जमा करें।" />
+      <T as="li" en="Submit the form with your departmental identity card and a recent passport-size photograph." hi="विभागीय पहचान-पत्र एवं हाल के पासपोर्ट आकार के छायाचित्र सहित आवेदन पत्र प्रस्तुत करें।" />
+      <T as="li" en="The Treasurer confirms the payment." hi="कोषाध्यक्ष भुगतान की पुष्टि करेंगे।" />
+      <T as="li" en="The General Secretary confirms that the membership is approved." hi="महासचिव सदस्यता स्वीकृत होने की पुष्टि करेंगे।" />
+    </ol>
+    <p class="btnrow"><a class="btn primary" href={u('docs/membership-form.pdf')} target="_blank"><T en="Download the form (PDF)" hi="आवेदन पत्र डाउनलोड करें (PDF)" /></a></p>
+  </div>
+  <div class="tile">
+    <T as="h2" en="Bank account for payment" hi="भुगतान हेतु बैंक खाता" />
+    <dl class="facts bank">{bank.map(([k, v], i) => <><T as="dt" en={k[0]} hi={k[1]} /><T as="dd" class={i === 1 || i === 4 ? 'num' : ''} en={v[0]} hi={v[1]} /></>)}
+      <dt>UPI</dt>{upi ? <dd class="num">{upi}</dd> : <T as="dd" class="none" en="To be added later. Please use the bank account for now." hi="बाद में जोड़ा जाएगा। अभी कृपया बैंक खाते का उपयोग करें।" />}</dl>
+  </div>
+</div></section>
+<section class="band-pale"><div class="wrap prose">
   <T as="h2" en="Who can join" hi="कौन जुड़ सकता है" />
   <T as="p" en="All eligible gazetted officers of the GST and State Taxation Service of Madhya Pradesh, including the Administrative Officer, the Technical Officer and those on deputation elsewhere." hi="मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा के सभी पात्र राजपत्रित अधिकारी, प्रशासकीय अधिकारी, तकनीकी अधिकारी तथा अन्यत्र प्रतिनियुक्ति पर कार्यरत अधिकारी सहित।" />
   <T as="p" en="Fees paid are not refundable, except an amount paid wrongly, by mistake or in excess." hi="जमा शुल्क वापसी योग्य नहीं है, सिवाय त्रुटिवश या अधिक जमा राशि के।" />
-  <T as="h2" en="How to join" hi="कैसे जुड़ें" />
-  <T as="p" en="[Placeholder] The online application form and payment details will be added in the next step." hi="[Placeholder] ऑनलाइन आवेदन एवं भुगतान विवरण अगले चरण में जोड़े जाएँगे।" />
   <p class="btnrow"><a class="btn line" href={u('contact/')}><T en="Contact the association" hi="संघ से संपर्क करें" /></a><a class="btn line" href={u('constitution/')}><T en="Read the constitution" hi="संविधान पढ़ें" /></a></p>
 </div></section>
 </Layout>

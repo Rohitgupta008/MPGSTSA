@@ -11,12 +11,15 @@ const past = [...timeline].slice(0, 2).reverse();
 <PageHead title={['Activities', 'गतिविधियाँ']} intro={['Meetings, events and photos of the association.', 'संघ की बैठकें, कार्यक्रम एवं फ़ोटो।']} />
 <section class="band-white"><div class="wrap pair">
   <div id="meetings"><T as="h2" class="h2" en="Upcoming" hi="आगामी" /><ol class="steps">
-    <li><T as="b" en="January 2027 (proposed)" hi="जनवरी 2027 (प्रस्तावित)" /><T en="Special General Assembly 2027. The draft constitution gives 16 January 2027; the final date and venue are to be announced." hi="विशेष आमसभा 2027। प्रारूप संविधान में 16 जनवरी 2027 उल्लिखित है; अंतिम तिथि एवं स्थान की घोषणा शेष है।" /></li>
-    <li><T as="b" en="[Placeholder] Date to be added" hi="[Placeholder] तिथि जोड़ी जानी है" /><T en="Annual STS Meet" hi="वार्षिक STS मीट" /></li>
+    <li><T as="b" en="SGM-2027 (Special General Meeting)" hi="SGM-2027 (विशेष आमसभा)" /><T en="Under discussion" hi="विचाराधीन" /></li>
+    <li><T as="b" en="AGM-2027 (Annual General Meeting)" hi="AGM-2027 (वार्षिक अधिवेशन)" /><T en="Under discussion" hi="विचाराधीन" /></li>
+    <li><T as="b" en="STS Meet-2027" hi="STS मीट-2027" /><T en="Under discussion" hi="विचाराधीन" /></li>
   </ol></div>
   <div id="recent"><T as="h2" class="h2" en="Recent" hi="हाल की" /><ol class="steps">
+    <li><T as="b" en="Present position" hi="वर्तमान स्थिति" /><T en="Replies to the request letters are awaited." hi="अनुरोध पत्रों के उत्तर प्रतीक्षित हैं।" /></li>
     {past.map((s) => <li><T as="b" en={s.date[0]} hi={s.date[1]} /><a href={u('issues/')}><T en={s.text[0]} hi={s.text[1]} /></a></li>)}
     <li><T as="b" en="2 October 2026" hi="2 अक्टूबर 2026" /><a href={u('gallery/agm-2026/')}><T en="Annual General Meeting (AGM) 2026, DAVV Auditorium, Indore. See photos →" hi="वार्षिक अधिवेशन (AGM) 2026, DAVV सभागार, इंदौर। फ़ोटो देखें →" /></a></li>
+    <li><T as="b" en="2 October 2026" hi="2 अक्टूबर 2026" /><T en="Executive Council meeting, Indore." hi="कार्यकारिणी बैठक, इंदौर।" /></li>
   </ol></div>
 </div></section>
 <section class="band-pale" id="photos"><div class="wrap"><T as="h2" class="h2" en="Photo albums" hi="फ़ोटो एल्बम" /><Albums /></div></section>

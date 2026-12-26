@@ -3,7 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import T from '../components/T.astro';
 import Social from '../components/Social.astro';
-import { u, contact } from '../data/site';
+import { u, contact, duties } from '../data/site';
+import { people } from '../data/people';
 const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Commercial Tax Headquarters, Moti Bangla Compound, MG Road, Indore 452007');
 ---
 <Layout title="Contact" section="contact/">
@@ -14,5 +15,8 @@ const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICompon
     <p class="reach"><a href={contact.tel}>☎ {contact.phone}</a><a href={`mailto:${contact.email}`}>✉ {contact.email}</a></p>
     <p class="btnrow"><a class="btn line" href={contact.whatsapp} target="_blank" rel="noopener"><T en="Message on WhatsApp ↗" hi="WhatsApp पर संदेश भेजें ↗" /></a><a class="btn line" href={u('leadership/')}><T en="See office bearers" hi="पदाधिकारी देखें" /></a></p></div>
 </div></section>
-<section class="band-white" id="social"><div class="wrap"><T as="h2" class="h2" en="Official accounts" hi="आधिकारिक अकाउंट" /><Social full /></div></section>
+<section class="band-white" id="duties"><div class="wrap"><T as="h2" class="h2" en="Who handles what" hi="किस कार्य हेतु कौन" /><div class="tiles grid4">
+  {duties.map((d) => <div class="tile"><T as="h3" en={d.work[0]} hi={d.work[1]} />{d.who.map(([id, post]) => <p><a class="more" href={u(`leadership/${id}/`)}><T en={people[id].name[0]} hi={people[id].name[1]} /></a><br /><T en={post[0]} hi={post[1]} /></p>)}{d.note && <T as="p" class="none" en={d.note[0]} hi={d.note[1]} />}</div>)}
+</div></div></section>
+<section class="band-pale" id="social"><div class="wrap"><T as="h2" class="h2" en="Official accounts" hi="आधिकारिक अकाउंट" /><Social full /></div></section>
 </Layout>

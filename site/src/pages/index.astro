@@ -3,9 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import IssueCard from '../components/IssueCard.astro';
 import People from '../components/People.astro';
 import T from '../components/T.astro';
+import { library } from '../data/library';
 import { issues } from '../data/issues';
-import { bearers, ecMembers, cadre } from '../data/people';
-import { links, u } from '../data/site';
+import { bearers, ecMembers, cadre, guardian } from '../data/people';
+import { eligible, links, u } from '../data/site';
+const orders = library[0].docs.slice(0, 3);
 ---
 <Layout section="">
 <div class="ticker">
@@ -13,34 +15,34 @@ import { links, u } from '../data/site';
   <div class="track">
     <div class="items">
       <a href={u('issues/')}><span data-en="Letter on 11 key issues sent to the Hon'ble Chief Minister, 10 December 2026" data-hi="11 प्रमुख मुद्दों पर माननीय मुख्यमंत्री जी को पत्र प्रेषित, 10 दिसंबर 2026">Letter on 11 key issues sent to the Hon'ble Chief Minister, 10 December 2026</span><span class="new">NEW</span></a>
-      <a href={u('activities/#meetings')}><span data-en="Special General Assembly proposed for January 2027" data-hi="विशेष आमसभा जनवरी 2027 में प्रस्तावित">Special General Assembly proposed for January 2027</span></a>
+      <a href={u('activities/#meetings')}><span data-en="SGM-2027 and AGM-2027: under discussion" data-hi="SGM-2027 एवं AGM-2027: विचाराधीन">SGM-2027 and AGM-2027: under discussion</span></a>
       <a href={u('gallery/agm-2026/')}><span data-en="AGM 2026 held at Indore on 2 October 2026: see photos" data-hi="AGM 2026 इंदौर में 2 अक्टूबर 2026 को संपन्न: फ़ोटो देखें">AGM 2026 held at Indore on 2 October 2026: see photos</span></a>
-      <a href={u('members-corner/#orders')}><span data-en="[Sample] Government order or circular" data-hi="[Sample] शासकीय आदेश या परिपत्र">[Sample] Government order or circular</span></a>
+      <a href={u('activities/#meetings')}><span data-en="STS Meet-2027: under discussion" data-hi="STS मीट-2027: विचाराधीन">STS Meet-2027: under discussion</span></a>
       <a href={u('issues/')}><span data-en="Letter on 11 key issues sent to the Hon'ble Chief Minister, 10 December 2026" data-hi="11 प्रमुख मुद्दों पर माननीय मुख्यमंत्री जी को पत्र प्रेषित, 10 दिसंबर 2026">Letter on 11 key issues sent to the Hon'ble Chief Minister, 10 December 2026</span><span class="new">NEW</span></a>
-      <a href={u('activities/#meetings')}><span data-en="Special General Assembly proposed for January 2027" data-hi="विशेष आमसभा जनवरी 2027 में प्रस्तावित">Special General Assembly proposed for January 2027</span></a>
+      <a href={u('activities/#meetings')}><span data-en="SGM-2027 and AGM-2027: under discussion" data-hi="SGM-2027 एवं AGM-2027: विचाराधीन">SGM-2027 and AGM-2027: under discussion</span></a>
       <a href={u('gallery/agm-2026/')}><span data-en="AGM 2026 held at Indore on 2 October 2026: see photos" data-hi="AGM 2026 इंदौर में 2 अक्टूबर 2026 को संपन्न: फ़ोटो देखें">AGM 2026 held at Indore on 2 October 2026: see photos</span></a>
-      <a href={u('members-corner/#orders')}><span data-en="[Sample] Government order or circular" data-hi="[Sample] शासकीय आदेश या परिपत्र">[Sample] Government order or circular</span></a>
+      <a href={u('activities/#meetings')}><span data-en="STS Meet-2027: under discussion" data-hi="STS मीट-2027: विचाराधीन">STS Meet-2027: under discussion</span></a>
     </div>
   </div>
 </div>
 
 <div class="hero">
-  <h1 class="sr-only" data-en="Madhya Pradesh GST &amp; State Taxation Service Association" data-hi="मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ">Madhya Pradesh GST &amp; State Taxation Service Association</h1>
+  <h1 class="sr-only" data-en="Madhya Pradesh GST and State Taxation Service Association" data-hi="मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा संघ">Madhya Pradesh GST and State Taxation Service Association</h1>
   <div class="wrap">
     <ul class="side h-public">
       <li class="has-sub"><button type="button" class="bar" aria-expanded="false" aria-controls="sub0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-en="Members' Corner" data-hi="सदस्य कोना">Members' Corner</span><i class="chev" aria-hidden="true"></i></button>
         <ul class="sub" id="sub0">
-          <li><a href={u('members-corner/#pay-scales')}><span data-en="Pay Scales" data-hi="वेतनमान">Pay Scales</span></a></li>
+          <li><a href={u('documents/#pay-scales')}><span data-en="Pay Scales" data-hi="वेतनमान">Pay Scales</span></a></li>
           <li><a href={u('members-corner/#time-scale-pay')}><span data-en="Time-scale Pay" data-hi="समयमान वेतनमान">Time-scale Pay</span></a></li>
-          <li><a href={u('members-corner/#leave-rules')}><span data-en="Leave Rules" data-hi="अवकाश नियम">Leave Rules</span></a></li>
+          <li><a href={u('documents/#leave-rules')}><span data-en="Leave Rules" data-hi="अवकाश नियम">Leave Rules</span></a></li>
           <li><a href={u('members-corner/#cadre')}><span data-en="Cadre Information" data-hi="कैडर संबंधी जानकारी">Cadre Information</span></a></li>
-          <li><a href={u('members-corner/#orders')}><span data-en="Government Orders &amp; Circulars" data-hi="शासकीय आदेश एवं परिपत्र">Government Orders &amp; Circulars</span></a></li>
+          <li><a href={u('documents/#orders')}><span data-en="Government Orders &amp; Circulars" data-hi="शासकीय आदेश एवं परिपत्र">Government Orders &amp; Circulars</span></a></li>
         </ul></li>
       <li class="has-sub"><button type="button" class="bar" aria-expanded="false" aria-controls="sub1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-en="Knowledge Centre" data-hi="ज्ञान केंद्र">Knowledge Centre</span><i class="chev" aria-hidden="true"></i></button>
         <ul class="sub" id="sub1">
           <li><a href={u('knowledge/#acts')}><span data-en="Acts" data-hi="अधिनियम">Acts</span></a></li>
           <li><a href={u('knowledge/#rules')}><span data-en="Rules &amp; Notifications" data-hi="नियम एवं अधिसूचनाएँ">Rules &amp; Notifications</span></a></li>
-          <li><a href={u('knowledge/#service-rules')}><span data-en="Service Rules" data-hi="सेवा नियम">Service Rules</span></a></li>
+          <li><a href={u('documents/#service-rules')}><span data-en="Service Rules" data-hi="सेवा नियम">Service Rules</span></a></li>
           <li><a href={u('constitution/')}><span data-en="Bye-laws &amp; Constitution" data-hi="उपनियम एवं संविधान">Bye-laws &amp; Constitution</span></a></li>
         </ul></li>
       <li class="has-sub"><button type="button" class="bar" aria-expanded="false" aria-controls="sub2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span data-en="Key Issues" data-hi="प्रमुख मुद्दे">Key Issues</span><i class="chev" aria-hidden="true"></i></button>
@@ -79,10 +81,11 @@ import { links, u } from '../data/site';
     <div class="h-members">
       <div class="m-top">
       <div class="cta">
-        <a href={u('join/')} class="btn primary" data-en="Join the Association →" data-hi="संघ से जुड़ें →">Join the Association →</a>
-        <a href={u('login/')} class="btn ghost" data-en="Member Login" data-hi="सदस्य लॉगिन">Member Login</a>
+        <a href={u('login/')} class="login-link" data-en="MPGSTSA: Officials Login" data-hi="MPGSTSA: अधिकारी लॉगिन">MPGSTSA: Officials Login</a>
+        <a href={u('join/')} class="btn primary" data-en="Join The MPGSTSA →" data-hi="MPGSTSA से जुड़ें →">Join The MPGSTSA →</a>
+        <T as="p" class="elig" en={eligible[0]} hi={eligible[1]} />
       </div>
-      <div class="fee" data-en="Open to all State GST / State Tax gazetted officers of MP<br>Membership fee ₹2,000<br>Annual subscription ₹5,000" data-hi="मध्यप्रदेश के सभी राज्य जीएसटी / राज्य कर राजपत्रित अधिकारियों हेतु<br>सदस्यता शुल्क ₹2,000<br>वार्षिक अंशदान ₹5,000">Open to all State GST / State Tax gazetted officers of MP<br>Membership fee ₹2,000<br>Annual subscription ₹5,000</div>
+      <div class="fee" data-en="Membership fee ₹2,000<br>Annual contribution ₹5,000" data-hi="सदस्यता शुल्क ₹2,000<br>वार्षिक अंशदान ₹5,000">Membership fee ₹2,000<br>Annual contribution ₹5,000</div>
       </div>
       <ul class="side">
         <li><a class="bar" href={u('seniority/')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h12M3 18h7"/></svg><span class="two"><span data-en="Seniority List" data-hi="वरिष्ठता सूची">Seniority List</span><small data-en="Members only" data-hi="केवल सदस्य">Members only</small></span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></li>
@@ -98,7 +101,7 @@ import { links, u } from '../data/site';
       <img class="ph" src={u('img/people/sanjay-singh.webp')} width="320" height="320" alt="Dr. Sanjay Singh">
       <div>
         <div class="sec-head" style="margin-bottom:12px"><h2><small data-en="अध्यक्ष का संदेश" data-hi="President's Message">अध्यक्ष का संदेश</small><span data-en="President's Message" data-hi="अध्यक्ष का संदेश">President's Message</span></h2></div>
-        <blockquote>“[Placeholder] A short message from the President on the association's priorities and an invitation to every officer to join and participate.”</blockquote>
+        <blockquote lang="en">“As we step into the New Year 2027, let us celebrate not merely the arrival of another year, but the beginning of a new era of progressive thinking, institutional transformation, collective aspirations and shared accomplishments.”</blockquote>
         <div class="who"><b data-en="Dr. Sanjay Singh" data-hi="डॉ. संजय सिंह">Dr. Sanjay Singh</b><br><span data-en="President, MPGSTSA · Deputy Commissioner" data-hi="अध्यक्ष, MPGSTSA · उपायुक्त">President, MPGSTSA · Deputy Commissioner</span></div>
         <p style="margin:14px 0 0"><a class="more" href={u('message/')} data-en="Read full message →" data-hi="पूरा संदेश पढ़ें →">Read full message →</a></p>
       </div>
@@ -144,7 +147,7 @@ import { links, u } from '../data/site';
     <div class="sec-head"><h2 style="color:#fff"><small data-en="संघ प्रदर्शन डैशबोर्ड" data-hi="Performance Dashboard">संघ प्रदर्शन डैशबोर्ड</small><span data-en="Performance Dashboard" data-hi="संघ प्रदर्शन डैशबोर्ड">Performance Dashboard</span></h2><a class="more" href={u('dashboard/')} style="color:#FFD978" data-en="Full dashboard →" data-hi="पूर्ण डैशबोर्ड →">Full dashboard →</a></div>
     <div class="grid">
       <div class="stat"><b>265</b><span data-en="Members" data-hi="सदस्य">Members</span></div>
-      <div class="stat"><b>00</b><span data-en="[Placeholder] Meetings held (2026)" data-hi="[Placeholder] बैठकें (2026)">[Placeholder] Meetings held (2026)</span></div>
+      <div class="stat"><b>2</b><span data-en="Meetings on 2 Oct 2026: AGM and Executive Council" data-hi="2 अक्टूबर 2026 की बैठकें: AGM एवं कार्यकारिणी">Meetings on 2 Oct 2026: AGM and Executive Council</span></div>
       <div class="stat"><b>4</b><span data-en="Memoranda submitted (Oct–Dec 2026)" data-hi="ज्ञापन प्रस्तुत (अक्टूबर–दिसंबर 2026)">Memoranda submitted (Oct–Dec 2026)</span></div>
       <div class="stat"><b>00</b><span data-en="[Placeholder] Grievances resolved" data-hi="[Placeholder] शिकायतों का निराकरण">[Placeholder] Grievances resolved</span></div>
     </div>
@@ -155,6 +158,7 @@ import { links, u } from '../data/site';
   <div class="wrap">
     <div class="sec-head"><h2><T as="small" en="पदाधिकारी" hi="Office Bearers" /><T en="Office Bearers" hi="पदाधिकारी" /></h2><a class="more" href={u('leadership/')} data-en="All councils →" data-hi="सभी काउंसिल →">All councils →</a></div>
     <People seats={bearers} />
+    <details class="council"><summary><T en="Guardian Council, proposed (11)" hi="गार्जियन काउंसिल, प्रस्तावित (11)" /></summary><People seats={guardian} /></details>
     <details class="council"><summary><T en="Executive Council members (9)" hi="कार्यकारिणी सदस्य (9)" /></summary><People seats={ecMembers} /></details>
     <details class="council"><summary><T en="Cadre Council (9)" hi="कैडर काउंसिल (9)" /></summary><People seats={cadre} /></details>
   </div>
@@ -165,18 +169,17 @@ import { links, u } from '../data/site';
     <div class="col">
       <h3 data-en="Latest Orders &amp; Circulars" data-hi="नवीनतम आदेश एवं परिपत्र">Latest Orders &amp; Circulars</h3>
       <ul>
-        <li><span data-en="[Sample] Order on time-scale pay" data-hi="[Sample] समयमान वेतनमान संबंधी आदेश">[Sample] Order on time-scale pay</span><small data-en="Department · Date · PDF" data-hi="विभाग · दिनांक · PDF">Department · Date · PDF</small></li>
-        <li><span data-en="[Sample] Leave rules clarification" data-hi="[Sample] अवकाश नियम स्पष्टीकरण">[Sample] Leave rules clarification</span><small data-en="Department · Date · PDF" data-hi="विभाग · दिनांक · PDF">Department · Date · PDF</small></li>
-        <li><span data-en="[Sample] Transfer policy" data-hi="[Sample] स्थानांतरण नीति">[Sample] Transfer policy</span><small data-en="Department · Date · PDF" data-hi="विभाग · दिनांक · PDF">Department · Date · PDF</small></li>
+        {orders.length ? orders.map((d) => <li><a href={u(d.href)} target="_blank">{d.name}</a>{d.date && <small>{d.date}</small>}</li>)
+          : <li><T en="Orders and circulars will be uploaded when available." hi="आदेश एवं परिपत्र उपलब्ध होने पर अपलोड किए जाएँगे।" /></li>}
       </ul>
-      <div class="foot"><a class="more" href={u('members-corner/#orders')} data-en="All orders →" data-hi="सभी आदेश →">All orders →</a></div>
+      <div class="foot"><a class="more" href={u('documents/')} data-en="All documents →" data-hi="सभी दस्तावेज़ →">All documents →</a></div>
     </div>
     <div class="col" id="events">
       <h3 data-en="Upcoming Meetings &amp; Events" data-hi="आगामी बैठकें एवं कार्यक्रम">Upcoming Meetings &amp; Events</h3>
       <ul>
-        <li><span class="date">JAN 2027</span><span data-en="Special General Assembly 2027 (proposed)" data-hi="विशेष आमसभा 2027 (प्रस्तावित)">Special General Assembly 2027 (proposed)</span><small data-en="Final date and venue to be announced" data-hi="अंतिम तिथि एवं स्थान की घोषणा शेष">Final date and venue to be announced</small></li>
-        <li><span data-en="[Sample] Executive Council meeting" data-hi="[Sample] कार्यकारिणी बैठक">[Sample] Executive Council meeting</span><small data-en="Date and venue to be added" data-hi="तिथि एवं स्थान जोड़ा जाना है">Date and venue to be added</small></li>
-        <li><span data-en="[Sample] Annual STS Meet" data-hi="[Sample] वार्षिक STS मीट">[Sample] Annual STS Meet</span><small data-en="Date and venue to be added" data-hi="तिथि एवं स्थान जोड़ा जाना है">Date and venue to be added</small></li>
+        <li><span data-en="SGM-2027 and AGM-2027" data-hi="SGM-2027 एवं AGM-2027">SGM-2027 and AGM-2027</span><small data-en="Under discussion" data-hi="विचाराधीन">Under discussion</small></li>
+        <li><span data-en="STS Meet-2027" data-hi="STS मीट-2027">STS Meet-2027</span><small data-en="Under discussion" data-hi="विचाराधीन">Under discussion</small></li>
+        <li><span data-en="Replies to the request letters" data-hi="अनुरोध पत्रों के उत्तर">Replies to the request letters</span><small data-en="Awaited" data-hi="प्रतीक्षित">Awaited</small></li>
       </ul>
       <div class="foot"><a class="more" href={u('activities/#meetings')} data-en="All events →" data-hi="सभी कार्यक्रम →">All events →</a></div>
     </div>
@@ -185,7 +188,7 @@ import { links, u } from '../data/site';
       <ul>
         <li><span data-en="Letter on 11 key issues to the Hon'ble Chief Minister" data-hi="11 प्रमुख मुद्दों पर माननीय मुख्यमंत्री जी को पत्र">Letter on 11 key issues to the Hon'ble Chief Minister</span><small data-en="10 Dec 2026" data-hi="10 दिसंबर 2026">10 Dec 2026</small></li>
         <li><span data-en="Requests to the Deputy Chief Minister, Principal Secretary and Commissioner" data-hi="उप मुख्यमंत्री, प्रमुख सचिव एवं आयुक्त महोदय को अनुरोध पत्र">Requests to the Deputy Chief Minister, Principal Secretary and Commissioner</span><small data-en="27 Oct 2026" data-hi="27 अक्टूबर 2026">27 Oct 2026</small></li>
-        <li><span data-en="Annual General Meeting (AGM) 2026" data-hi="वार्षिक अधिवेशन (AGM) 2026">Annual General Meeting (AGM) 2026</span><small data-en="2 Oct 2026 · DAVV Auditorium, Indore" data-hi="2 अक्टूबर 2026 · DAVV सभागार, इंदौर">2 Oct 2026 · DAVV Auditorium, Indore</small></li>
+        <li><span data-en="Annual General Meeting (AGM) 2026 and Executive Council meeting" data-hi="वार्षिक अधिवेशन (AGM) 2026 एवं कार्यकारिणी बैठक">Annual General Meeting (AGM) 2026 and Executive Council meeting</span><small data-en="2 Oct 2026 · Indore" data-hi="2 अक्टूबर 2026 · इंदौर">2 Oct 2026 · Indore</small></li>
       </ul>
       <div class="foot"><a class="more" href={u('activities/#recent')} data-en="All activities →" data-hi="सभी गतिविधियाँ →">All activities →</a></div>
     </div>
