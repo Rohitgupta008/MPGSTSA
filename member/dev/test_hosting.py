@@ -105,7 +105,7 @@ def main():
         s = config.read_text(encoding='utf-8')
         for k, v in kv.items(): s = re.sub(rf"'{k}' => '.*?'", f"'{k}' => '{v}'", s)
         config.write_text(s, encoding='utf-8')
-        time.sleep(2.5)  # PHP may keep the earlier file for two seconds
+        time.sleep(3.5)  # PHP may keep the earlier file for up to three seconds
 
     run('docker', 'network', 'create', WEB)
     run('docker', 'run', '-d', '--rm', '--name', DB, '--network', WEB, '-e', 'MARIADB_DATABASE=d', '-e', 'MARIADB_USER=u',
