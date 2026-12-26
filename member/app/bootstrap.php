@@ -58,6 +58,7 @@ set_exception_handler(function (Throwable $e) {
     echo 'Something went wrong. Please try again later. / कुछ गड़बड़ हुई। कृपया बाद में पुनः प्रयास करें।';
 });
 ini_set('display_errors', '0');
+ini_set('log_errors', '1');
 date_default_timezone_set('Asia/Kolkata');
 
 header('Cache-Control: no-store');
