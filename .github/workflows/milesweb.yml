@@ -65,12 +65,18 @@ jobs:
           echo "APACHE_RUN_USER=#$(id -u)" >> "$GITHUB_ENV"
           export APACHE_RUN_USER="#$(id -u)"
           docker compose up -d --build --quiet-pull
-      - run: python3 dev/test_hosting.py
-      - run: python3 dev/test_login.py
-      - run: python3 dev/test_apply.py
-      - run: python3 dev/test_grievance.py
-      - run: python3 dev/test_document.py
-      - run: python3 dev/test_member.py
+      - name: Test the login
+        run: |
+          set -o pipefail
+          for t in hosting login apply grievance document member; do
+            echo "::group::test_$t"
+            if ! python3 -u dev/test_$t.py 2>&1 | tee log.txt; then
+              echo '::endgroup::'
+              echo "::error title=test_$t failed::$( (grep '^FAIL' log.txt; tail -n 12 log.txt) | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+              exit 1
+            fi
+            echo '::endgroup::'
+          done
   test-upload:
     if: github.ref_name != 'main'
     runs-on: ubuntu-latest
