@@ -7,8 +7,9 @@ $applying = $_SESSION['code_purpose'] === 'apply';
 $error = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();
+    $next = $_SESSION['next'] ?? 'index.php';
     $error = verify_code(is_string($_POST['code'] ?? null) ? $_POST['code'] : '');
-    if (!$error) redirect($applying ? 'apply.php' : 'index.php');
+    if (!$error) redirect($applying ? 'apply.php' : $next);
 }
 page_top(t('Enter your code', 'अपना कोड दर्ज करें'));
 show_error($error);

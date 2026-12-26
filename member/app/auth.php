@@ -90,7 +90,12 @@ function current_member(): ?array
 
 function require_member(string ...$roles): array
 {
-    $member = current_member() ?? redirect('login.php');
+    $member = current_member();
+    if (!$member) {
+        // Come back to the page that was asked for, once logged in.
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') $_SESSION['next'] = basename($_SERVER['SCRIPT_NAME']) . ($_GET ? '?' . http_build_query($_GET) : '');
+        redirect('login.php');
+    }
     if ($roles && !in_array($member['role'], $roles, true)) not_allowed();
     return $member;
 }

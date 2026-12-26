@@ -28,6 +28,16 @@ function page_top(string $title, bool $wide = false): void
 <h1><?= h($title) ?></h1>
 <?php }
 
+function role_names(): array
+{
+    return [
+        'member' => t('Member', 'सदस्य'),
+        'treasurer' => t('Treasurer', 'कोषाध्यक्ष'),
+        'general_secretary' => t('General Secretary', 'महासचिव'),
+        'president' => t('President', 'अध्यक्ष'),
+    ];
+}
+
 function lang_link(string $lang): string
 {
     $keep = array_filter($_GET, 'is_string');

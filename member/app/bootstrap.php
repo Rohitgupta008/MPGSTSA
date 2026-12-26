@@ -83,4 +83,5 @@ session_start([
 require __DIR__ . '/mail.php';
 require __DIR__ . '/auth.php';
 require __DIR__ . '/application.php';
+require __DIR__ . '/grievance.php';
 require __DIR__ . '/layout.php';

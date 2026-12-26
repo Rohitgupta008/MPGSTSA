@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/pages.css';
-import { nav, u, loginUrl, contact } from '../data/site';
+import { nav, u, loginUrl, grievanceUrl, contact } from '../data/site';
 import Social from '../components/Social.astro';
 interface Props { title?: string; section?: string; description?: string }
 const { title, section = 'none', description = 'Madhya Pradesh GST and State Taxation Service Association' } = Astro.props;
@@ -77,7 +77,7 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
     </div>
     <div>
       <h4 data-en="For Officers" data-hi="अधिकारियों हेतु">For Officers</h4>
-      <ul><li><a href={u('members-corner/')} data-en="Members' Corner" data-hi="सदस्य कोना">Members' Corner</a></li><li><a href={u('directory/')} data-en="Member Directory" data-hi="सदस्य सूची">Member Directory</a></li><li><a href={u('knowledge/')} data-en="Knowledge Centre" data-hi="ज्ञान केंद्र">Knowledge Centre</a></li><li><a href={u('documents/')} data-en="Documents" data-hi="दस्तावेज़">Documents</a></li><li><a href={u('grievance/')} data-en="Grievance Portal" data-hi="शिकायत पोर्टल">Grievance Portal</a></li><li><a href={u('issues/')} data-en="Key Issues" data-hi="प्रमुख मुद्दे">Key Issues</a></li></ul>
+      <ul><li><a href={u('members-corner/')} data-en="Members' Corner" data-hi="सदस्य कोना">Members' Corner</a></li><li><a href={u('directory/')} data-en="Member Directory" data-hi="सदस्य सूची">Member Directory</a></li><li><a href={u('knowledge/')} data-en="Knowledge Centre" data-hi="ज्ञान केंद्र">Knowledge Centre</a></li><li><a href={u('documents/')} data-en="Documents" data-hi="दस्तावेज़">Documents</a></li><li><a href={grievanceUrl} data-login data-en="Grievance Portal" data-hi="शिकायत पोर्टल">Grievance Portal</a></li><li><a href={u('issues/')} data-en="Key Issues" data-hi="प्रमुख मुद्दे">Key Issues</a></li></ul>
     </div>
     <div>
       <h4 data-en="Contact" data-hi="संपर्क">Contact</h4>
@@ -95,7 +95,7 @@ const { title, section = 'none', description = 'Madhya Pradesh GST and State Tax
   <a href={u('')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-en="Home" data-hi="मुखपृष्ठ">Home</span></a>
   <a href={u('issues/')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span data-en="Issues" data-hi="मुद्दे">Issues</span></a>
   <a href={u('join/')} class="join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg><span data-en="Join" data-hi="जुड़ें">Join</span></a>
-  <a href={u('grievance/')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-en="Grievance" data-hi="शिकायत">Grievance</span></a>
+  <a href={grievanceUrl} data-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-en="Grievance" data-hi="शिकायत">Grievance</span></a>
   <a href={loginUrl} data-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Login" data-hi="लॉगिन">Login</span></a>
 </nav>
 

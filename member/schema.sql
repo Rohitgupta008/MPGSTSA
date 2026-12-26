@@ -65,3 +65,30 @@ CREATE TABLE application_log (
   FOREIGN KEY (application_id) REFERENCES applications (id) ON DELETE CASCADE,
   FOREIGN KEY (member_id) REFERENCES members (id)
 ) DEFAULT CHARSET=utf8mb4;
+
+-- Grievances and suggestions. Only the sender, the General Secretary and the President can open one.
+CREATE TABLE grievances (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  member_id  INT UNSIGNED NOT NULL,
+  kind       ENUM('grievance','suggestion') NOT NULL,
+  topic      VARCHAR(40)  NOT NULL,
+  subject    VARCHAR(150) NOT NULL,
+  status     ENUM('received','in_progress','closed') NOT NULL DEFAULT 'received',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY (status),
+  FOREIGN KEY (member_id) REFERENCES members (id)
+) DEFAULT CHARSET=utf8mb4;
+
+-- The first message, every reply, and every change of status.
+CREATE TABLE grievance_messages (
+  id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  grievance_id INT UNSIGNED NOT NULL,
+  member_id    INT UNSIGNED NOT NULL,
+  author       ENUM('sender','member','treasurer','general_secretary','president') NOT NULL,
+  body         TEXT NOT NULL,
+  new_status   ENUM('received','in_progress','closed') NULL,
+  created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY (member_id, created_at),
+  FOREIGN KEY (grievance_id) REFERENCES grievances (id) ON DELETE CASCADE,
+  FOREIGN KEY (member_id) REFERENCES members (id)
+) DEFAULT CHARSET=utf8mb4;

@@ -53,3 +53,22 @@ summary{cursor:pointer;color:var(--deep);font-weight:600}
 .steps .done{color:var(--ink);font-weight:600}
 .steps .done::before{content:"✓";border-color:var(--green);background:var(--green);color:#fff;font-size:.8rem;line-height:17px;text-align:center}
 button.danger{width:auto;border-color:#b3261e;background:#b3261e}
+select{width:100%;padding:12px;border:1px solid #8a9aa1;border-radius:8px;background:#fff;font:inherit}
+fieldset{display:flex;flex-wrap:wrap;gap:4px 28px;margin:18px 0 0;padding:0;border:0}
+legend{margin-bottom:6px;font-weight:600}
+fieldset .tick{margin:0}
+input[type=radio]{width:20px!important;height:20px;flex:none;margin:2px 0 0;padding:0}
+.button{display:block;padding:13px 24px;border-radius:8px;background:var(--saffron);color:#fff;font-weight:700;text-align:center;text-decoration:none}
+.s-received{background:#E3ECFB;color:#1048A0}
+.s-in_progress{background:#FFEBDC;color:#A34200}
+.s-closed{background:#E0F2DD;color:#0F6E06}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.row b{min-width:0;overflow-wrap:anywhere}
+.row .chip{flex:none}
+.message{margin:14px 0;padding:14px 18px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.message p{margin:0}
+.message .by{margin-bottom:4px;color:var(--muted);font-size:.88rem}
+.message.reply{border-left:4px solid var(--deep);background:#F1F8FB}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+button.done{border-color:var(--green);background:var(--green)}
+h1{overflow-wrap:anywhere}

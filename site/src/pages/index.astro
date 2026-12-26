@@ -6,7 +6,7 @@ import T from '../components/T.astro';
 import { library } from '../data/library';
 import { issues } from '../data/issues';
 import { bearers, ecMembers, cadre, guardian } from '../data/people';
-import { albums, eligible, links, u, loginUrl } from '../data/site';
+import { albums, eligible, links, u, loginUrl, grievanceUrl } from '../data/site';
 const orders = library[0].docs.slice(0, 3);
 // captioned AGM photos lead the home gallery
 const featured = Object.entries(albums[0].captions ?? {});
@@ -91,7 +91,7 @@ const featured = Object.entries(albums[0].captions ?? {});
       </div>
       <ul class="side">
         <li><a class="bar" href={u('seniority/')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h12M3 18h7"/></svg><span class="two"><span data-en="Seniority List" data-hi="वरिष्ठता सूची">Seniority List</span><small data-en="Members only" data-hi="केवल सदस्य">Members only</small></span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></li>
-        <li><a class="bar" href={u('grievance/')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="two"><span data-en="Grievance &amp; Suggestion" data-hi="शिकायत एवं सुझाव">Grievance &amp; Suggestion</span><small data-en="Members only" data-hi="केवल सदस्य">Members only</small></span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></li>
+        <li><a class="bar" href={grievanceUrl} data-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="two"><span data-en="Grievance &amp; Suggestion" data-hi="शिकायत एवं सुझाव">Grievance &amp; Suggestion</span><small data-en="Members only" data-hi="केवल सदस्य">Members only</small></span><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a></li>
       </ul>
     </div>
   </div>

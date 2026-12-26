@@ -2,14 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import PageHead from '../components/PageHead.astro';
 import { issues } from '../data/issues';
-import { nav, albums, soon, u, loginUrl } from '../data/site';
+import { nav, albums, soon, u, loginUrl, grievanceUrl } from '../data/site';
 const more = [['Documents', 'documents/'], ['Organisational Structure', 'structure/'], ['Constitution', 'constitution/'], ['What the 2027 draft would change', 'constitution-changes/'], ['Karishini: concept paper', 'karishini/'], ['Disclaimer', 'disclaimer/'], ['Member Directory', 'directory/'], ['Performance Dashboard', 'dashboard/'], ["President's Message", 'message/'], ['Join The MPGSTSA', 'join/'], ['Photo Gallery', 'gallery/']];
 ---
 <Layout title="Sitemap">
 <PageHead title={['Sitemap', 'साइट मानचित्र']} />
 <section class="band-white"><div class="wrap tiles">
   <div class="tile"><h2>Main pages</h2><ul>{nav.map((n) => <li><a href={u(n.path)}>{n.label[0]}</a></li>)}</ul></div>
-  <div class="tile"><h2>More</h2><ul>{more.map(([t, p]) => <li><a href={u(p)}>{t}</a></li>)}{albums.map((a) => <li><a href={u(`gallery/${a.slug}/`)}>{a.title[0]}</a></li>)}{soon.map((s) => <li><a href={s.slug === 'login' ? loginUrl : u(`${s.slug}/`)} data-login={s.slug === 'login' ? '' : undefined}>{s.title[0]}</a></li>)}</ul></div>
+  <div class="tile"><h2>More</h2><ul>{more.map(([t, p]) => <li><a href={u(p)}>{t}</a></li>)}{albums.map((a) => <li><a href={u(`gallery/${a.slug}/`)}>{a.title[0]}</a></li>)}{soon.map((s) => <li><a href={s.slug === 'login' ? loginUrl : s.slug === 'grievance' ? grievanceUrl : u(`${s.slug}/`)} data-login={['login', 'grievance'].includes(s.slug) ? '' : undefined}>{s.title[0]}</a></li>)}</ul></div>
   <div class="tile"><h2>Key issues</h2><ul>{issues.map((i) => <li><a href={u(`issues/${i.slug}/`)}>{i.title[0]}</a></li>)}</ul></div>
 </div></section>
 </Layout>

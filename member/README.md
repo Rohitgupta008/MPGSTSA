@@ -19,6 +19,7 @@ Made-up members: `member@example.com`, `treasurer@example.com`, `gs@example.com`
 
     python dev/test_login.py          check the login
     python dev/test_apply.py          check the membership application
+    python dev/test_grievance.py      check grievances and suggestions
     docker compose down               stop
     docker compose down -v            stop and erase the test database
 
@@ -31,6 +32,10 @@ Made-up members: `member@example.com`, `treasurer@example.com`, `gs@example.com`
 Either can return the application with a reason; the applicant corrects it on the same page. The General Secretary can also reject it with a reason, and can open a rejected one again by returning it. Applicants follow their progress under "Check application status" on the Join and login pages. A confirmed payment stays confirmed unless its details change. Every step is kept in the history.
 
 After `schema.sql` changes, recreate the test database: `docker compose down -v`, then start again.
+
+## Grievances and suggestions
+
+Any member can send one and gets a number such as `GRV-2026-0001`. Only the sender, the General Secretary and the President can open it. Either of them replies, and marks it in progress or closed; closing needs a reply. The sender can write again, which opens a closed one. The General Secretary is emailed about new ones (the President, when the General Secretary is the sender). Emails carry only the number, never the contents. Topics are in `app/grievance.php`.
 
 ## What is where
 
