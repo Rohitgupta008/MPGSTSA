@@ -31,7 +31,8 @@ import { bank, eligible, fees, upi, u } from '../data/site';
 </div></section>
 <section class="band-pale"><div class="wrap prose">
   <T as="h2" en="Who can join" hi="कौन जुड़ सकता है" />
-  <T as="p" en="All eligible gazetted officers of the GST and State Taxation Service of Madhya Pradesh, including the Administrative Officer, the Technical Officer and those on deputation elsewhere." hi="मध्यप्रदेश जीएसटी एवं राज्य कराधान सेवा के सभी पात्र राजपत्रित अधिकारी, प्रशासकीय अधिकारी, तकनीकी अधिकारी तथा अन्यत्र प्रतिनियुक्ति पर कार्यरत अधिकारी सहित।" />
+  <T as="p" en={eligible[0]} hi={eligible[1]} />
+  <T as="p" en="This includes the Administrative Officer, the Technical Officer and those on deputation elsewhere." hi="इनमें प्रशासकीय अधिकारी, तकनीकी अधिकारी तथा अन्यत्र प्रतिनियुक्ति पर कार्यरत अधिकारी सम्मिलित हैं।" />
   <T as="p" en="Fees paid are not refundable, except an amount paid wrongly, by mistake or in excess." hi="जमा शुल्क वापसी योग्य नहीं है, सिवाय त्रुटिवश या अधिक जमा राशि के।" />
   <p class="btnrow"><a class="btn line" href={u('contact/')}><T en="Contact the association" hi="संघ से संपर्क करें" /></a><a class="btn line" href={u('constitution/')}><T en="Read the constitution" hi="संविधान पढ़ें" /></a></p>
 </div></section>

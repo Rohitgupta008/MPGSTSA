@@ -58,7 +58,7 @@ export const duties: { work: Pair; who: [string, Pair][]; note?: Pair }[] = [
 ];
 
 /** Who can join, in the association's own words. */
-export const eligible: Pair = ['Eligible Cadres: Gazetted Officers not below the rank of Assistant Commissioners and Others U/S: 3 - Membership', 'पात्र संवर्ग: सहायक आयुक्त से अनिम्न स्तर के राजपत्रित अधिकारी एवं धारा 3 (सदस्यता) के अंतर्गत अन्य'];
+export const eligible: Pair = ['Eligible Cadres: Gazetted Officers not below the rank of Assistant Commissioners and Others U/S: 4 - Membership', 'पात्र संवर्ग: सहायक आयुक्त से अनिम्न स्तर के राजपत्रित अधिकारी एवं धारा 4 (सदस्यता) के अंतर्गत अन्य'];
 
 /** Bank account for the membership fee and the annual contribution. */
 export const bank: [Pair, Pair][] = [
