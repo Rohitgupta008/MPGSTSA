@@ -32,7 +32,7 @@ export const people: Record<string, Person> = {
       'Acting In-charge of the Anti-Evasion Bureau (AEB) Indore-B, July 2020 to February 2021, working with the principles of “No Clash with Taxpayer”, “Preserving Taxpayers’ Dignity” and “Well Coordinated Blitz Action”. Recorded revenue outcomes included ₹10.85 crore deposited through GST DRC-03 by a single taxpayer.',
     ],
   },
-  'raksha-dubey-chaubey': { name: ['Smt. Raksha Dubey Chaubey', 'श्रीमती रक्षा दुबे चौबे'], post: DC },
+  'raksha-dubey-chaubey': { name: ['Mrs. Raksha Dubey Chaubey', 'श्रीमती रक्षा दुबे चौबे'], post: DC },
   'balram-dhakad': {
     name: ['Shri Balram Dhakad', 'श्री बलराम धाकड़'], post: AC, photo: true, joined: '3 December 2016',
     office: 'Mandideep Circle', education: 'M.Sc. Computer Science',
@@ -73,13 +73,13 @@ export const people: Record<string, Person> = {
   'indresh-tiwari': { name: ['Shri Indresh Tiwari', 'श्री इंद्रेश तिवारी'], post: AC },
   'raunak-dubey': { name: ['Shri Raunak Dubey', 'श्री रौनक दुबे'], post: AC },
   'monika-patel': {
-    name: ['Sushree Monika Patel', 'सुश्री मोनिका पटेल'], post: AC, photo: true, joined: '29 January 2024',
+    name: ['Monika Patel', 'मोनिका पटेल'], post: AC, photo: true, joined: '29 January 2024',
     office: 'Indore Circle 8', education: 'Bachelor of Engineering in Electronics and Communication',
     interests: 'Technology, innovation and emerging trends; public speaking; painting and creative photography; badminton; dance and performing arts.',
     about: ['I always strive to maintain a balance between professional excellence and personal fulfilment. I am a growth-oriented individual approaching life with optimism, authenticity and an open mind, with a passion for continuous learning.'],
   },
   'varsha-panwar': {
-    name: ['Sushree Varsha Panwar', 'सुश्री वर्षा पंवार'], post: AC, photo: true, joined: '29 January 2024',
+    name: ['Varsha Panwar', 'वर्षा पंवार'], post: AC, photo: true, joined: '29 January 2024',
     office: 'Office of the Deputy Commissioner, Circle 11, Indore', education: 'BE in Electronics and Communication',
     interests: 'Table tennis, AI and technology, speaker/presenter',
   },
@@ -88,7 +88,7 @@ export const people: Record<string, Person> = {
     office: 'Office of the Deputy Commissioner, Commercial Tax, Division-3, Indore', education: 'B.Sc., MA',
   },
   'pincal-jain': {
-    name: ['Sushree Pincal Jain', 'सुश्री पिंकल जैन'], post: AC, photo: true, joined: '29 August 2019',
+    name: ['Pincal Jain', 'पिंकल जैन'], post: AC, photo: true, joined: '29 August 2019',
     office: 'Indore Circle 12', education: 'B.Tech',
   },
   'rajesh-bhabor': {
@@ -110,7 +110,7 @@ export const people: Record<string, Person> = {
     office: 'Circle 14, Indore', education: 'MA, Ph.D.', interests: 'Cricket',
   },
   'anjali-janghela': {
-    name: ['Sushree Anjali Janghela', 'सुश्री अंजली जंघेला'], post: AC, photo: true, joined: '25 February 2025',
+    name: ['Anjali Janghela', 'अंजली जंघेला'], post: AC, photo: true, joined: '25 February 2025',
     office: 'Indore Circle 10', education: 'Post Graduate in Mathematics',
   },
   'praveen-prajapati': { name: ['Shri Praveen Prajapati', 'श्री प्रवीण प्रजापति'], post: AC },
@@ -127,8 +127,8 @@ export const people: Record<string, Person> = {
   'dhoom-singh-chauhan': { name: ['Shri Dhoom Singh Chauhan', 'Shri Dhoom Singh Chauhan'], post: JC },
   'jalaj-rawat': { name: ['Shri Jalaj Rawat', 'Shri Jalaj Rawat'], post: JC },
   'anurag-jain': { name: ['Shri Anurag Jain', 'Shri Anurag Jain'], post: JC },
-  'nisha-chauhan': { name: ['Smt. Nisha Chauhan', 'Smt. Nisha Chauhan'], post: JC },
-  'preeti-johari': { name: ['Smt. Preeti Johari', 'Smt. Preeti Johari'], post: JC },
+  'nisha-chauhan': { name: ['Mrs. Nisha Chauhan', 'Mrs. Nisha Chauhan'], post: JC },
+  'preeti-johari': { name: ['Mrs. Preeti Johari', 'Mrs. Preeti Johari'], post: JC },
   'deep-khare': { name: ['Shri Deep Khare', 'Shri Deep Khare'], post: JC },
 };
 
