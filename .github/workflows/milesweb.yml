@@ -1,5 +1,6 @@
 name: Update MilesWeb
 # Tests the website and the member login, then puts both on the milesweb-live branch, which MilesWeb deploys.
+# website/ is the document root of mpgstsa.org, login/public/ that of members.mpgstsa.org. Never use the folder above them.
 # Never edit that branch by hand. While we test, it is made from milesweb-hosting. When this reaches main, change
 # that name in this file to main.
 #
@@ -15,12 +16,6 @@ permissions:
 concurrency:
   group: milesweb-${{ github.ref_name }}
   cancel-in-progress: false
-env:
-  # What goes on milesweb-live:
-  #   move  the website both at the top and in website/, without the login. Only until the document root of
-  #         mpgstsa.org is deploys/current/website; before that, the login code would be inside the public website.
-  #   both  website/ and login/
-  LAYOUT: move
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -102,12 +97,9 @@ jobs:
         run: |
           mkdir live
           test -f pages/index.html && test -f pages/.htaccess
-          cp -a pages live/website
-          case $LAYOUT in
-            move) cp -a pages/. live/ ;;
-            both) python3 code/member/dev/package.py live/login; test -f live/login/public/.htaccess ;;
-            *) echo "Unknown LAYOUT $LAYOUT"; exit 1 ;;
-          esac
+          mv pages live/website
+          python3 code/member/dev/package.py live/login
+          test -f live/login/public/.htaccess
       - name: Update the milesweb-live branch
         env:
           TOKEN: ${{ github.token }}
