@@ -6,8 +6,10 @@ import T from '../components/T.astro';
 import { library } from '../data/library';
 import { issues } from '../data/issues';
 import { bearers, ecMembers, cadre, guardian } from '../data/people';
-import { eligible, links, u } from '../data/site';
+import { albums, eligible, links, u } from '../data/site';
 const orders = library[0].docs.slice(0, 3);
+// captioned AGM photos lead the home gallery
+const featured = Object.entries(albums[0].captions ?? {});
 ---
 <Layout section="">
 <div class="ticker">
@@ -113,6 +115,7 @@ const orders = library[0].docs.slice(0, 3);
   <div class="wrap">
     <div class="sec-head"><h2><small data-en="फ़ोटो गैलरी" data-hi="Photo Gallery">फ़ोटो गैलरी</small><span data-en="Photo Gallery" data-hi="फ़ोटो गैलरी">Photo Gallery</span></h2><a class="more" href={u('gallery/')} data-en="View gallery →" data-hi="गैलरी देखें →">View gallery →</a></div>
     <div class="gallery">
+      {featured.map(([n, [en, hi]]) => <figure class="lead"><a href={u('gallery/agm-2026/')}><img src={u(`img/albums/agm-2026/${n.padStart(3, '0')}.webp`)} width="1400" height="934" loading="lazy" alt={en} /><T as="figcaption" en={en} hi={hi} /></a></figure>)}
       <figure class="lead"><a href={u('gallery/agm-2026/')}><img src={u('img/gallery/agm-2026-vote.webp')} width="1400" height="934" loading="lazy" alt="Vandana Gupta casting a vote, AGM 2026"><figcaption data-en="Vandana Gupta casting a vote, AGM 2026" data-hi="मतदान करती हुईं वंदना गुप्ता, AGM 2026">Vandana Gupta casting a vote, AGM 2026</figcaption></a></figure>
       <figure><a href={u('gallery/agm-2026/')}><img src={u('img/gallery/agm-2026-speaker-1.webp')} width="720" height="540" loading="lazy" alt="Address to members, AGM 2026"><figcaption data-en="Address to members, AGM 2026" data-hi="सदस्यों को संबोधन, AGM 2026">Address to members, AGM 2026</figcaption></a></figure>
       <figure><a href={u('gallery/agm-2026/')}><img src={u('img/gallery/agm-2026-speaker-2.webp')} width="720" height="540" loading="lazy" alt="Speaking at the AGM 2026"><figcaption data-en="Speaking at the AGM 2026" data-hi="AGM 2026 में उद्बोधन">Speaking at the AGM 2026</figcaption></a></figure>

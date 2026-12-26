@@ -15,15 +15,20 @@ export const nav: { path: string; label: Pair }[] = [
   { path: 'contact/', label: ['Contact', 'संपर्क'] },
 ];
 
-export const albums: { slug: string; title: Pair; info: Pair; cover: number; count: number; groups?: [Pair, number[]][] }[] = [
+export const albums: { slug: string; title: Pair; info: Pair; cover: number; count: number; groups?: [Pair, number[]][]; captions?: Record<number, Pair> }[] = [
   { slug: 'agm-2026', title: ['Annual General Meeting (AGM) 2026', 'वार्षिक अधिवेशन (AGM) 2026'], info: ['2 October 2026 · DAVV Auditorium, Takshashila Parisar, Khandwa Road, Indore', '2 अक्टूबर 2026 · DAVV सभागार, तक्षशिला परिसर, खंडवा रोड, इंदौर'], cover: 20, count: counts['agm-2026'], groups: [
+    [['Featured photos', 'प्रमुख चित्र'], [52, 58, 60]],
     [['Voting and election desk', 'मतदान एवं निर्वाचन डेस्क'], [86, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 35, 49, 1, 2, 3]],
-    [['Speeches and stage', 'उद्बोधन एवं मंच'], [87, 88, 6, 16, 17, 21, 22, 31, 32, 55, 56, 57, 58, 59]],
+    [['Speeches and stage', 'उद्बोधन एवं मंच'], [87, 88, 6, 16, 17, 21, 22, 31, 32, 55, 56, 57, 59]],
     [['Lamp lighting', 'दीप प्रज्वलन'], [8, 9, 10, 11, 12]],
-    [['Welcome and felicitation', 'स्वागत एवं सम्मान'], [13, 14, 15, 26, 50, 51, 52, 53, 54]],
-    [['Certificate presentation', 'प्रमाण-पत्र वितरण'], [60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82]],
+    [['Welcome and felicitation', 'स्वागत एवं सम्मान'], [13, 14, 15, 26, 50, 51, 53, 54]],
+    [['Certificate presentation', 'प्रमाण-पत्र वितरण'], [61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82]],
     [['Members and group photos', 'सदस्य एवं समूह चित्र'], [84, 85, 83, 4, 5, 7, 18, 19, 20, 23, 24, 25, 27, 28, 29, 30]],
-  ] },
+  ], captions: {
+    52: ['Commissioner, Commercial Tax (CCT), being welcomed at the AGM 2026', 'AGM 2026 में आयुक्त, वाणिज्यिक कर (CCT) का स्वागत'],
+    58: ['Shri Ravindra Kumar Sharma, Additional Commissioner, addressing the AGM 2026', 'AGM 2026 को संबोधित करते हुए श्री रवीन्द्र कुमार शर्मा, अपर आयुक्त'],
+    60: ['Dr. Sanjay Singh, President, MPGSTSA, presenting a certificate at the AGM 2026', 'AGM 2026 में प्रमाण-पत्र प्रदान करते हुए डॉ. संजय सिंह, अध्यक्ष, MPGSTSA'],
+  } },
   { slug: 'gcl-2026', title: ['GCL 2026', 'GCL 2026'], info: ['Cricket event for members, 2026', 'सदस्यों हेतु क्रिकेट आयोजन, 2026'], cover: 4, count: counts['gcl-2026'] },
 ];
 

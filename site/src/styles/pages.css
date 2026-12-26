@@ -46,9 +46,10 @@ a.person:hover b{text-decoration:underline}
 .stage li{border-top:6px solid #E1E6E8;padding-top:8px}
 .stage .done{border-color:var(--saffron);color:var(--ink)}
 .stage .now{font-weight:700}
-.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.album button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:10px}
+.album{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.album button{font:inherit;border:0;padding:0;background:none;cursor:zoom-in;border-radius:10px}
 .album img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.album .cap{display:block;margin-top:6px;font-family:inherit;font-weight:600;font-size:.8rem;line-height:1.35;color:var(--deep);text-align:left}
 .album button:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
 .box{border:0;padding:0;background:#0b1c24;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none}
 .box[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
@@ -93,7 +94,7 @@ a.person:hover b{text-decoration:underline}
 .side-pic figcaption{margin-top:8px;font-size:.84rem;color:var(--muted)}
 html:has(dialog[open]){overflow:hidden}
 @media (max-width:900px){.split{grid-template-columns:1fr;gap:28px}}
-/* home gallery: the first photo is shown large */
+/* home gallery: the photos marked "lead" are shown large */
 @media (min-width:761px){
   .gallery .lead{grid-column:span 2;grid-row:span 2}
   .gallery .lead a{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%}

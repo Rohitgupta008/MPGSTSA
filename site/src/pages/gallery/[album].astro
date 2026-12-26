@@ -14,14 +14,14 @@ const src = (n: number) => u(`img/albums/${a.slug}/${String(n).padStart(3, '0')}
 ---
 <Layout title={a.title[0]} section="activities/">
 <PageHead title={a.title} intro={a.info} trail={[['activities/', ['Activities', 'गतिविधियाँ']], ['gallery/', ['Photo Gallery', 'फ़ोटो गैलरी']]]} />
-<section class="band-white"><div class="wrap">{groups.map(([title, list]) => <>{title && <T as="h2" class="h2" en={title[0]} hi={title[1]} />}<div class="album">{list.map((n) => <button type="button" data-full={`${src(n)}.webp`} aria-label={`Open photo ${all.indexOf(n) + 1} of ${a.count}`}><img src={`${src(n)}-t.webp`} width="480" height="360" loading="lazy" alt="" /></button>)}</div></>)}</div></section>
+<section class="band-white"><div class="wrap">{groups.map(([title, list]) => <>{title && <T as="h2" class="h2" en={title[0]} hi={title[1]} />}<div class="album">{list.map((n) => <button type="button" data-full={`${src(n)}.webp`} aria-label={`Open photo ${all.indexOf(n) + 1} of ${a.count}${a.captions?.[n] ? `: ${a.captions[n][0]}` : ''}`}><img src={`${src(n)}-t.webp`} width="480" height="360" loading="lazy" alt="" />{a.captions?.[n] && <T class="cap" en={a.captions[n][0]} hi={a.captions[n][1]} />}</button>)}</div></>)}</div></section>
 <dialog class="box" id="box" aria-label="Photo viewer"><div class="bar2"><span id="pos"></span><button type="button" id="prev" aria-label="Previous photo">←</button><button type="button" id="next" aria-label="Next photo">→</button><button type="button" id="shut">Close</button></div><img id="big" alt="" /></dialog>
 </Layout>
 <script is:inline>
 {
   const all = [...document.querySelectorAll('[data-full]')], box = document.getElementById('box'), big = document.getElementById('big');
   let at = 0;
-  const show = i => { at = (i + all.length) % all.length; big.src = all[at].dataset.full; big.alt = all[at].getAttribute('aria-label').replace('Open p', 'P'); document.getElementById('pos').textContent = (at + 1) + ' / ' + all.length; };
+  const show = i => { at = (i + all.length) % all.length; big.src = all[at].dataset.full; big.alt = all[at].getAttribute('aria-label').replace('Open p', 'P'); document.getElementById('pos').textContent = (at + 1) + ' / ' + all.length + (all[at].querySelector('.cap') ? ' · ' + all[at].querySelector('.cap').textContent : ''); };
   all.forEach((b, i) => b.addEventListener('click', () => { show(i); box.showModal(); }));
   document.getElementById('prev').onclick = () => show(at - 1);
   document.getElementById('next').onclick = () => show(at + 1);
