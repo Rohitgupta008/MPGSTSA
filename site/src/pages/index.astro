@@ -158,9 +158,9 @@ const orders = library[0].docs.slice(0, 3);
   <div class="wrap">
     <div class="sec-head"><h2><T as="small" en="पदाधिकारी" hi="Office Bearers" /><T en="Office Bearers" hi="पदाधिकारी" /></h2><a class="more" href={u('leadership/')} data-en="All councils →" data-hi="सभी काउंसिल →">All councils →</a></div>
     <People seats={bearers} />
-    <details class="council"><summary><T en="Guardian Council, proposed (11)" hi="गार्जियन काउंसिल, प्रस्तावित (11)" /></summary><People seats={guardian} /></details>
-    <details class="council"><summary><T en="Executive Council members (9)" hi="कार्यकारिणी सदस्य (9)" /></summary><People seats={ecMembers} /></details>
-    <details class="council"><summary><T en="Cadre Council (9)" hi="कैडर काउंसिल (9)" /></summary><People seats={cadre} /></details>
+    <details class="council c-guardian"><summary><T en="Guardian Council, proposed (11)" hi="गार्जियन काउंसिल, प्रस्तावित (11)" /></summary><People seats={guardian} /></details>
+    <details class="council c-executive"><summary><T en="Executive Council members (9)" hi="कार्यकारिणी सदस्य (9)" /></summary><People seats={ecMembers} /></details>
+    <details class="council c-cadre"><summary><T en="Cadre Council (9)" hi="कैडर काउंसिल (9)" /></summary><People seats={cadre} /></details>
   </div>
 </section>
 

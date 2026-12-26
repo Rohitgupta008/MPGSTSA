@@ -153,6 +153,10 @@ section{padding:44px 0}
 .council summary{cursor:pointer;color:var(--deep);font-weight:700;padding:4px 0}
 .council summary:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
 .council .people{padding:14px 0 6px}
+/* council colours: tricolour, in shades dark enough to read as text */
+.c-guardian{--council:#B84A00;--tint:#FFEBDC} .c-executive{--council:#1048A0;--tint:#E3ECFB} .c-cadre{--council:#0F6E06;--tint:#E0F2DD}
+.council[class*=" c-"] summary,[class*=" c-"] .h2,[class*=" c-"] .people :is(.role,b,small,.pic){color:var(--council)}
+[class*=" c-"] .people .pic{background:var(--tint)}
 .soon{margin:16px 0 0;color:var(--muted);font-size:.88rem}
 [id]{scroll-margin-top:100px}
 
