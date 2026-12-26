@@ -1,0 +1,3 @@
+# real settings and test emails never go to GitHub
+app/config.local.php
+dev/outbox/

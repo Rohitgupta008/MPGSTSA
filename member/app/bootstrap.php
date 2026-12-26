@@ -1,0 +1,80 @@
+<?php
+declare(strict_types=1);
+
+// Settings come from app/config.local.php on the hosting (never committed), or from compose.yaml locally.
+function config(string $key): string
+{
+    static $file = null;
+    $file ??= is_file(__DIR__ . '/config.local.php') ? require __DIR__ . '/config.local.php' : [];
+    $value = $file[$key] ?? getenv($key);
+    if ($value === false || $value === '') throw new RuntimeException("Setting $key is missing");
+    return (string) $value;
+}
+
+function is_local(): bool { return config('APP_ENV') === 'local'; }
+
+function db(): PDO
+{
+    static $pdo = null;
+    return $pdo ??= new PDO(config('DB_DSN'), config('DB_USER'), config('DB_PASS'), [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ]);
+}
+
+function query(string $sql, array $params = []): PDOStatement
+{
+    $st = db()->prepare($sql);
+    $st->execute($params);
+    return $st;
+}
+
+function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES); }
+
+function lang(): string { return ($_COOKIE['lang'] ?? '') === 'hi' ? 'hi' : 'en'; }
+function t(string $en, string $hi): string { return lang() === 'hi' ? $hi : $en; }
+
+function redirect(string $to): never { header("Location: $to", true, 303); exit; }
+
+function csrf_field(): string
+{
+    $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+    return '<input type="hidden" name="csrf" value="' . $_SESSION['csrf'] . '">';
+}
+
+function check_csrf(): void
+{
+    $sent = $_POST['csrf'] ?? '';
+    if (!is_string($sent) || !hash_equals($_SESSION['csrf'] ?? random_bytes(32), $sent)) {
+        redirect('login.php?expired=1');
+    }
+}
+
+set_exception_handler(function (Throwable $e) {
+    error_log((string) $e);
+    http_response_code(500);
+    echo 'Something went wrong. Please try again later. / कुछ गड़बड़ हुई। कृपया बाद में पुनः प्रयास करें।';
+});
+ini_set('display_errors', '0');
+
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: same-origin');
+header("Content-Security-Policy: default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+
+if (isset($_GET['lang'])) {
+    setcookie('lang', $_GET['lang'] === 'hi' ? 'hi' : 'en', ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax']);
+    redirect(basename($_SERVER['SCRIPT_NAME']));
+}
+
+session_name('mpgstsa');
+session_start([
+    'cookie_httponly' => true,
+    'cookie_samesite' => 'Lax',
+    'cookie_secure' => !is_local(),
+    'use_strict_mode' => true,
+]);
+
+require __DIR__ . '/auth.php';
+require __DIR__ . '/layout.php';
